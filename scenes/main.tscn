@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/island.gd" id="1_island"]
+[ext_resource type="Script" path="res://scripts/npc.gd" id="2_npc"]
+[ext_resource type="Script" path="res://scripts/camera_controller.gd" id="3_cam"]
+
+[node name="Main" type="Node2D"]
+
+[node name="Island" type="Node2D" parent="."]
+script = ExtResource("1_island")
+
+[node name="NPC" type="Node2D" parent="." node_paths=PackedStringArray("island")]
+script = ExtResource("2_npc")
+island = NodePath("../Island")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+script = ExtResource("3_cam")

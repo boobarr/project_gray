@@ -1,0 +1,6 @@
+# Godot cache
+.godot/
+*.tmp
+
+# Our private, self-contained copy of the Godot editor (see tools/setup_godot.ps1)
+tools/godot/
