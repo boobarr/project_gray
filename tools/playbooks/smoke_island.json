@@ -1,0 +1,18 @@
+{
+  "name": "smoke_island",
+  "description": "Full-game baseline playable smoke test on production main_scene: verifies island rendering, live wandering NPC, and real mouse right-drag pan + scroll-wheel zoom.",
+  "duration_sec": 6,
+  "fps": 30,
+  "auto_snapshots": 4,
+  "expected_nodes": ["Island", "NPC", "Camera2D"],
+  "actions": [
+    { "t": 0.3, "type": "snapshot", "tag": "startup_island" },
+    { "t": 1.0, "type": "mouse_drag", "button": "right", "from": [640, 360], "to": [500, 290], "duration": 0.9 },
+    { "t": 2.1, "type": "snapshot", "tag": "after_pan" },
+    { "t": 2.5, "type": "mouse_wheel", "dir": "up", "steps": 4, "x": 640, "y": 360, "interval": 0.12 },
+    { "t": 3.3, "type": "snapshot", "tag": "after_zoom_in" },
+    { "t": 3.8, "type": "mouse_drag", "button": "right", "from": [500, 290], "to": [660, 375], "duration": 0.9 },
+    { "t": 4.9, "type": "mouse_wheel", "dir": "down", "steps": 3, "x": 640, "y": 360, "interval": 0.12 },
+    { "t": 5.6, "type": "snapshot", "tag": "final_state" }
+  ]
+}

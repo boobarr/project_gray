@@ -1,0 +1,128 @@
+# Project Gray: Handoff
+
+Status as of 2026-12-19. This file is for whoever picks up this project next, human or AI. Read it all before acting.
+
+---
+
+## 1. Who you're working with, and how
+
+**Brent** is a technical designer with 20 years in AAA game development. He has built the complex design systems behind several large, well-known titles. This is a **commercial game**, built to a professional standard. It is not a prototype for fun or vibe-coded output.
+
+What he expects:
+
+- **Researched answers, not defaults.** For anything about security, credentials, tooling, infrastructure, third-party services or architecture, look up the vendor's official, current route first. Then lay out the options with their tradeoffs before recommending one. An off-the-shelf "just put it in a file" answer is not acceptable. See section 7 for what happened when that rule was broken.
+- **No work without an explicit go.** Don't build, generate or spend anything until he approves that specific step, and that includes paid API credits. Approval for one step doesn't carry over to the next.
+- **Stop at each milestone.** Finish the approved scope, report back, and wait.
+- **Stay inside `C:\projects\project_gray`.** Don't ask for access to other folders. He will deny it, and it annoys him.
+- **Never touch his other Godot setup.** His machine has a separate Godot install, customized by another AI for another game project. Nothing we do may use it, change it, or share settings with it (section 4).
+- **Secrets:** never read, print or display the contents of any secrets file, not even to check its format. Checking that the file exists and that git ignores it is the only allowed check.
+- **Communication:** be direct and senior-level. Lead with the result and back up claims with what you checked.
+
+---
+
+## 2. Game concept
+
+A god game where **the character creator is the core of the game**. Players often put more time into character creators than into the games around them, and this game is built around that.
+
+- **Setting:** an empty island paradise, shown from a god's-eye view. Think *Black & White*, but with an empty island.
+- **Core loop:** the player designs **one character at a time** in a character creator and releases each one onto the island.
+- **Point budget:** the player has a limited number of points to spend on strengths and weaknesses, so no character is perfect. Each one struggles on their own, which pushes the player to make a second and third character quickly.
+- **Emergent personality:** each character's **personality traits grow out of the strengths and weaknesses** the player gave them at birth. Those personalities clash. Characters act selfishly, stupidly, or out of line with a perfect society. The tone is the *Garden of Eden*: you make a couple, and they immediately break the rules and wreck things.
+- **Divine intervention, by smiting:** the player can kill a character, but **the survivors see it happen and are affected by it**.
+- **Divine intervention, by laws in stone:** the player can write laws for the island. **The more laws there are, the less likely characters are to follow them.** Too few laws is just as bad, because then they follow the one or two they have **far too rigidly**.
+- **Talking to them:** the player types into a text box to speak to characters or write laws. The characters are simple creatures, so they **reply only in emojis and emoji chains**.
+- **Children:** characters have children who **inherit traits** from their parents.
+- **Structure:** open-ended sandbox, in the vein of *SimCity* and *The Sims*. There's no win condition. The player's own goal is a harmonious, stable island that they can show their friends, the way people share their Sims families or their cities.
+- **Player goal, in short:** create characters one by one, release them into paradise, and try to stop them dying, killing each other or behaving stupidly.
+
+---
+
+## 3. Decisions made
+
+| Area | Decision |
+|---|---|
+| Platform | PC only. Browser was considered and rejected in favor of Godot, to leave room to grow. |
+| Engine | Godot **4.8-stable**, official standard build (not .NET). This was the latest stable release on 2026-12-19. |
+| Engine isolation | Private copy in `tools/godot/`, in self-contained mode (section 4) |
+| Language | GDScript |
+| View | 2D isometric |
+| Renderer | Compatibility (OpenGL 3.3) |
+| Art | Placeholder for now. Brent has an art plan and will come back to it. |
+| Repo | `boobarr/project_gray` on GitHub, local clone at `C:\projects\project_gray`, work on `main` |
+
+---
+
+## 4. Godot isolation (important)
+
+- The engine lives in `C:\projects\project_gray\tools\godot\`, which git ignores. A `_sc_` marker file next to the executable turns on **self-contained mode**. That makes editor settings, caches, export templates and the game's runtime `user://` data all live in `tools/godot/editor_data/` instead of the shared `%APPDATA%\Godot`. So this project and Brent's other Godot project can't affect each other. I checked after the first import that `editor_data/` was created inside that folder.
+- The pinned version is in `tools/GODOT_VERSION`.
+- `tools/setup_godot.ps1` reinstalls it. It downloads the pinned release from the official `godotengine/godot` GitHub release, **checks it against the official SHA512-SUMS.txt**, extracts it, and creates `_sc_`.
+- Any plugins or addons go inside this repo. Never install them anywhere else.
+- To upgrade Godot: change `tools/GODOT_VERSION`, delete `tools/godot/` except `editor_data/` if you want to keep editor settings, run the setup script again, then open the project and let it re-import.
+
+---
+
+## 5. Current state of the repo
+
+Branch `main` on GitHub, at `37f4fff`:
+
+| Commit | What |
+|---|---|
+| `726d3c3` | Access test note. It adds a file that a later commit removes. |
+| `b1af30d` | Milestone 1: Godot 4.8 project, placeholder iso island, one villager wandering at random |
+| `037281b` | `run.bat` launcher |
+| `e95623f` | Ignores `.env`, adds `.env.example` |
+| `37f4fff` | Ignores any `*.env` |
+
+**Milestone 1, done:** an island generated fresh each run (a 24×24 grid with radial falloff and FastNoiseLite, making water, sand and grass), drawn as flat-colored diamonds with `_draw()`, so there are no art assets yet. One placeholder villager (a capsule with a head and eyes) waits a random time, picks one of 8 directions, and walks 1 to 4 cells while the ground is dry, with a simple walk bob. The camera zooms with the mouse wheel and pans with a right or middle drag. I tested it headless with no errors, and checked rendered frames to confirm the villager moves and stays on land. A screenshot is at `docs/milestone1.png`.
+
+Layout:
+
+```
+project.godot              Godot config (main scene, 1280x720, canvas_items stretch, clear color)
+run.bat                    Double-click to run; installs Godot first if missing
+scenes/main.tscn           Main scene: Island, NPC, Camera2D
+scripts/island.gd          class_name Island: generation, grid_to_world, is_walkable, random_walkable_cell, drawing
+scripts/npc.gd             Random wandering villager
+scripts/camera_controller.gd  Zoom and pan
+scripts/*.gd.uid           Godot UID files (commit them)
+tools/GODOT_VERSION        Pinned engine version
+tools/setup_godot.ps1      Isolated engine installer, checksum-verified
+tools/godot/               (git-ignored) private engine plus editor_data
+docs/milestone1.png        Screenshot
+.env.example               Template; real secrets files are git-ignored
+README.md                  Run instructions
+```
+
+Running and testing:
+
+```powershell
+# Play
+.\run.bat
+# Editor
+tools\godot\Godot_v4.8-stable_win64.exe --path . -e
+# Headless smoke test (look for script errors)
+tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path . --quit-after 600
+# Capture frames to check the visuals (opens a window for a few seconds)
+tools\godot\Godot_v4.8-stable_win64_console.exe --path . --write-movie tools\godot\shots\f.png --fixed-fps 30 --quit-after 150
+```
+
+Note: the current island and NPC are throwaway scaffolding drawn directly in code. When real art arrives, expect to move the island to a `TileMapLayer` with an isometric `TileSet`, and the villager to a sprite with Y-sorting.
+
+---
+
+## 6. Open items, waiting on Brent
+
+1. **GitHub default branch.** Because the test branch was pushed first, GitHub made `claude/project-thread-ybhmdi`, the access test branch at `726d3c3`, the repo's default branch. Switch the default to `main` in the repo settings, then delete that branch. This hasn't been done; I'm waiting on Brent's call.
+2. **Art style sampling with Scenario.com.** Brent has plenty of Scenario credit. The plan is to generate sample images that capture a candidate art style, then discuss how to bring that style into the game. Nothing has been generated, and he hasn't given the go. Directions proposed but **not approved**: cozy painterly, crisp pixel-art iso, clean flat vector, storybook watercolor. Each sample would show island tiles and a simple villager. Plan: a few small batches, then pick favorites before spending more.
+3. **Scenario access route.** Scenario has an **official MCP server**: https://docs.scenario.com/get-started/mcp/mcp (I confirmed the page is live). Using it as a connector means no raw key or secret sits in a file an agent reads, so it's the recommended route. Before choosing, research it properly and give Brent the options with tradeoffs (MCP connector, or the REST API with key and secret from env vars or the Windows Credential Manager).
+4. **`scenario.env`** is in the repo root. Git ignores it through `*.env`, and it is not tracked. **Its values were exposed** in a local tool log on 2026-12-19 (section 7). **I've recommended Brent rotate the secret** in Scenario, and delete this file if the MCP route is adopted. Don't open it.
+
+---
+
+## 7. Lessons from this session
+
+- When Brent asked how to hand over his Scenario API key and secret, I answered with a generic "put them in a `.env` file" instead of researching Scenario's official access options first. Scenario offers an MCP server that avoids handling raw secrets at all. That shortcut didn't meet his standard. **For any credential, security or third-party integration question, research first and present options with their tradeoffs.**
+- While checking the format of `scenario.env`, I ran a command meant to print only the variable names. The file held two raw values with no names, so both were printed in full to local tool output. They weren't posted in chat or committed. **Never read a secrets file, even partly. Check only that it exists and that git ignores it.**
+- Brent was frustrated by having to approve folder access outside the project. **Stay inside the project folder.**
+- Brent also found that the project coordinator chat runs at a capped low reasoning effort, and he's moving to a setup where his main conversation runs at a higher effort.

@@ -12,9 +12,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		match event.button_index:
 			MOUSE_BUTTON_WHEEL_UP:
-				_set_zoom(zoom.x * zoom_step)
+				if event.pressed:
+					_set_zoom(zoom.x * zoom_step)
 			MOUSE_BUTTON_WHEEL_DOWN:
-				_set_zoom(zoom.x / zoom_step)
+				if event.pressed:
+					_set_zoom(zoom.x / zoom_step)
 			MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE:
 				_dragging = event.pressed
 	elif event is InputEventMouseMotion and _dragging:

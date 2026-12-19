@@ -10,3 +10,9 @@
 
 # Our private, self-contained copy of the Godot editor (see tools/setup_godot.ps1)
 tools/godot/
+
+# Generated Beast golden-bench & sprite validation outputs
+tools/out/
+
+# Permanent local full-game playable sign-off recordings & ledgers (stored local, never committed)
+tools/signoffs/

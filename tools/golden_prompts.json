@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "description": "Locked 6-archetype Golden-Seed Suite + 2 chained i2i stop-motion pose-transfer checks for Project Gray C3-B LoRA regression testing on The Beast (FLUX.2-klein-4B, Apache 2.0).",
+  "defaults": {
+    "unet": "flux-2-klein-4b.safetensors",
+    "clip": "qwen_3_4b.safetensors",
+    "vae": "flux2-vae.safetensors",
+    "lora": "pgray_c3b_flux2_klein_4b_v1_s1750.safetensors",
+    "lora_strength": 1.0,
+    "steps": 4,
+    "cfg": 1.0,
+    "sampler": "euler"
+  },
+  "cases": [
+    {
+      "id": "01_turntable_tall",
+      "kind": "t2i",
+      "label": "Turntable ~15° Tall Woman",
+      "width": 512,
+      "height": 512,
+      "seed": 42,
+      "prompt": "pgray_clay, low-angle three-quarter view, front-three-quarter facing, an extremely tall thin cheerful woman with bright purple hair in pigtails wearing a belted teal tunic and brown boots, standing proudly, isolated on a seamless plain light gray background"
+    },
+    {
+      "id": "02_iso35_mohawk_walk",
+      "kind": "t2i",
+      "label": "Iso 35° Mohawk Walk (Hero Ref)",
+      "width": 512,
+      "height": 512,
+      "seed": 42,
+      "prompt": "pgray_clay, elevated 35-degree isometric view, front-three-quarter facing, a very wide round grumpy man with a red mohawk wearing a belted mustard tunic, dark trousers, and boots, walking mid-stride toward the left, isolated on a seamless plain light gray background"
+    },
+    {
+      "id": "03_iso35_rear_backpack",
+      "kind": "t2i",
+      "label": "Iso 35° Rear-3/4 Backpack",
+      "width": 512,
+      "height": 512,
+      "seed": 42,
+      "prompt": "pgray_clay, elevated 35-degree isometric view, rear-three-quarter facing, a short plump woman with a green backpack wearing a coral tunic, brown trousers, and brown boots, walking away toward the upper right, isolated on a seamless plain light gray background"
+    },
+    {
+      "id": "04_iso35_panic_sprint",
+      "kind": "t2i",
+      "label": "Iso 35° Panicked Sprint",
+      "width": 512,
+      "height": 512,
+      "seed": 42,
+      "prompt": "pgray_clay, elevated 35-degree isometric view, front-three-quarter facing, a tiny skinny panicked man with round glasses wearing a blue shirt and tan pants, running with arms flung up in terror, isolated on a seamless plain light gray background"
+    },
+    {
+      "id": "05_iso35_terrain_slab",
+      "kind": "t2i",
+      "label": "Iso 35° Terrain Cutaway Slab",
+      "width": 512,
+      "height": 512,
+      "seed": 42,
+      "prompt": "pgray_clay, elevated 35-degree isometric view of a square tropical island terrain cutaway tile with layered soil edges, a wooden dock, a stone campfire ring, a palm tree, and a grassy hill, isolated on a seamless plain light gray background"
+    },
+    {
+      "id": "06_iso35_island_scene",
+      "kind": "t2i",
+      "label": "Iso 35° Island Monolith Scene",
+      "width": 1024,
+      "height": 576,
+      "seed": 42,
+      "prompt": "pgray_clay, elevated 35-degree isometric view of a sunny tropical island hillside beside turquoise ocean waves with a thatched hut, apple trees, and four villagers of contrasting builds arguing around a blank gray stone monolith"
+    },
+    {
+      "id": "07_i2i_mohawk_punch",
+      "kind": "i2i",
+      "ref_case": "02_iso35_mohawk_walk",
+      "label": "i2i Same Char: Punch",
+      "width": 512,
+      "height": 512,
+      "seed": 42,
+      "prompt": "pgray_clay, elevated 35-degree isometric view, front-three-quarter facing, the exact same wide round grumpy man with a red mohawk wearing the same belted mustard tunic, dark trousers, and boots, lunging forward throwing a punch to the left, isolated on a seamless plain light gray background"
+    },
+    {
+      "id": "08_i2i_mohawk_rear",
+      "kind": "i2i",
+      "ref_case": "02_iso35_mohawk_walk",
+      "label": "i2i Same Char: Rear-3/4",
+      "width": 512,
+      "height": 512,
+      "seed": 42,
+      "prompt": "pgray_clay, elevated 35-degree isometric view, rear-three-quarter facing, the exact same wide round grumpy man with a red mohawk wearing the same belted mustard tunic, dark trousers, and boots, walking away toward the upper right, isolated on a seamless plain light gray background"
+    }
+  ]
+}
