@@ -6,6 +6,8 @@ $ErrorActionPreference = 'Stop'
 if ($LASTEXITCODE -ne 0) { throw 'Character pipeline tests failed' }
 & python -B (Join-Path $PSScriptRoot 'test_bake.py')
 if ($LASTEXITCODE -ne 0) { throw 'Sprite bake tests failed' }
+& python -B (Join-Path $PSScriptRoot 'test_quality.py')
+if ($LASTEXITCODE -ne 0) { throw 'Character quality checks failed' }
 
 $build = Join-Path $PSScriptRoot 'build.py'
 if ($Write) {

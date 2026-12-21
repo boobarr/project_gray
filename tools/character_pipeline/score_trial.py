@@ -10,7 +10,7 @@ import sys
 import tempfile
 import zlib
 
-from bake import VALIDATOR, assemble, assess, candidates, identity, validate
+from bake import VALIDATOR, FrameContext, assemble, assess, candidates, context_for, identity, validate
 from build import compile_all, digest, encoded
 from definition import DIRECTIONS, PHASES, ROOT, read_json, require
 from guides import CACHE, atomic, render_guides, sha
@@ -34,13 +34,13 @@ def counts(attempts):
     }
 
 
-def walk_checks(sprites, bible, temp):
+def walk_checks(sprites, bible, temp, context=FrameContext()):
     loops = {}
     for side in DIRECTIONS:
         names = [f"walk_{side}_{phase}" for phase in PHASES]
         if not all(k in sprites for k in names):
             break
-        result = validate([sprites[k] for k in names], temp / side, bible=bible, loop=True)
+        result = validate([sprites[k] for k in names], temp / side, bible=bible, loop=True, context=context)
         loops[side] = {k: result[k] for k in ("pass", "failures", "sequence")}
         if not result["pass"]:
             break
@@ -75,7 +75,8 @@ def inspect_run(bundle):
             anchor = raw_frames[job["anchor"]] if job["anchor"] else None
             for take in candidates(job):
                 raw = ws.render(CACHE, plan["render"], take, guides[key], anchor)
-                sprite, report, checksum = assess(CACHE, raw, heights[key], bible, validator, verify=True)
+                sprite, report, checksum = assess(CACHE, raw, heights[key], bible, validator, verify=True,
+                                                  context=context_for(bundle, job, sprites))
                 attempts[key].append({
                     "seed": take["seed"], "denoise": take["denoise"], "render": raw.parent.name,
                     "evaluation": sprite.parent.name, "result_sha256": checksum,
@@ -95,7 +96,7 @@ def inspect_run(bundle):
             if key not in sprites:
                 break
         if len(sprites) == len(attempts):
-            loops = walk_checks(sprites, bible, Path(tmp))
+            loops = walk_checks(sprites, bible, Path(tmp), context_for(bundle))
     manifest = None
     if len(loops) == len(DIRECTIONS) and all(row["pass"] for row in loops.values()):
         with contextlib.redirect_stdout(io.StringIO()):

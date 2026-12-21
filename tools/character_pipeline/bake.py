@@ -1,6 +1,7 @@
 """Bake a character from its definition. Only --live can submit workstation jobs."""
 
 import argparse
+from dataclasses import dataclass
 import hashlib
 from pathlib import Path
 import subprocess
@@ -18,11 +19,52 @@ LIMITS = ["-Biped", "-MaxHaloRatio", "0.02", "-MaxBibleHeightDrift", "0.12", "-M
           "-MaxHeightDrift", "0.14", "-MinMotionDelta", "0.05"]
 
 
-def validate(paths, dest, *, height=None, bible=None, loop=False):
+# Only cues intended to put a movable object in the hand can opt into the
+# accessory check. All characters still run biped and detached-object checks.
+CARRIED = {"woven_gift_basket", "oversized_wooden_spoon", "tiny_measuring_cup"}
+
+
+@dataclass(frozen=True)
+class FrameContext:
+    held: bool = False
+    role: str = ""
+    anchor: Path | None = None
+    prior: tuple = ()
+
+    def inputs(self):
+        return {"held": self.held, "role": self.role, "anchor": png(self.anchor) if self.anchor else None,
+                "prior": [png(frame) for frame in self.prior]}
+
+    def arguments(self):
+        args = ["-HeldProps"] if self.held else []
+        if self.role:
+            args.extend(["-PoseCheck", self.role, "-PoseAnchor", self.anchor])
+        if self.prior:
+            args.extend(["-PriorPhases", ",".join(str(frame) for frame in self.prior)])
+        return args
+
+
+def context_for(bundle, job=None, sprites=None):
+    held = not CARRIED.isdisjoint(bundle["profile"]["soul"].values())
+    if job is not None:
+        if job["id"] in ("iso_rear", "back"):
+            return FrameContext(held, "Rear", sprites["iso_front"])
+        if job["id"] == "side":
+            return FrameContext(held, "Side", sprites["iso_front"])
+        if job["id"].startswith("walk_"):
+            side = job["id"].split("_")[1]
+            phase = job["pose"]
+            prior = tuple(sprites[f"walk_{side}_{p}"] for p in PHASES[:PHASES.index(phase)])
+            role = "Contact" if "contact" in phase else "Passing"
+            return FrameContext(held, role, sprites[job["anchor"]], prior)
+    return FrameContext(held)
+
+
+def validate(paths, dest, *, height=None, bible=None, loop=False, context=FrameContext()):
     dest.mkdir(parents=True, exist_ok=True)
     report = dest / "validation.json"
     cmd = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", VALIDATOR,
-           "-InputPaths", ",".join(str(p) for p in paths), "-ReportPath", report, *LIMITS]
+           "-InputPaths", ",".join(str(p) for p in paths), "-ReportPath", report, *LIMITS, *context.arguments()]
     if loop:
         require(len(paths) == 4, "A walk needs four phases")
         cmd.extend(["-Sequence", "-Loop"])
@@ -65,9 +107,9 @@ def candidates(job):
             yield dict(job, seed=(job["seed"] + offset) % (2**53), denoise=strength)
 
 
-def assess(cache, raw, height, bible, validator_hash, *, verify):
+def assess(cache, raw, height, bible, validator_hash, *, verify, context=FrameContext()):
     inputs = {"raw": png(raw), "height": height, "validator": validator_hash,
-              "limits": LIMITS, "identity": sha(bible) if bible else None}
+              "limits": LIMITS, "identity": sha(bible) if bible else None, "context": context.inputs()}
     folder = cache / "checks" / digest(inputs)
     receipt = folder / "result.json"
     sprite = folder / raw.name
@@ -75,7 +117,7 @@ def assess(cache, raw, height, bible, validator_hash, *, verify):
         require(not verify, f"Missing evaluation for {raw}")
         folder.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=folder) as tmp:
-            result = validate([raw], Path(tmp), height=height, bible=bible)
+            result = validate([raw], Path(tmp), height=height, bible=bible, context=context)
             if result["pass"]:
                 atomic(sprite, (Path(tmp) / raw.name).read_bytes())
         record = {"inputs": inputs, "report": result, "png": png(sprite) if result["pass"] else None}
@@ -110,10 +152,12 @@ def assemble(bundle, guides, cache, workstation, *, verify=False):
         for job in plan["jobs"]:
             key = job["id"]
             anchor = sources[job["anchor"]] if job["anchor"] else None
+            context = context_for(bundle, job, sprites)
             attempts[key] = []
             for candidate in candidates(job):
                 raw = workstation.render(cache, plan["render"], candidate, guides[key], anchor)
-                sprite, report, checksum = assess(cache, raw, heights[key], bible, validator_hash, verify=verify)
+                sprite, report, checksum = assess(cache, raw, heights[key], bible, validator_hash,
+                                                  verify=verify, context=context)
                 attempts[key].append({"seed": candidate["seed"], "denoise": candidate["denoise"],
                                       "render": raw.parent.name, "evaluation": sprite.parent.name,
                                       "result_sha256": checksum, "pass": report["pass"]})
@@ -137,7 +181,7 @@ def assemble(bundle, guides, cache, workstation, *, verify=False):
         loops = {}
         for side in DIRECTIONS:
             frames = [sprites[f"walk_{side}_{phase}"] for phase in PHASES]
-            result = validate(frames, temp / side, bible=bible, loop=True)
+            result = validate(frames, temp / side, bible=bible, loop=True, context=context_for(bundle))
             if not result["pass"]:
                 if not verify:
                     atomic(cache / "failures" / name / (digest(provenance) + ".json"),

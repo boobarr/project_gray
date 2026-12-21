@@ -3,6 +3,7 @@
 import subprocess
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -10,6 +11,7 @@ from bake import CACHE, assemble, candidates, identity, validate
 from build import compile_all, encoded
 from definition import PHASES, ROOT
 from guides import atomic, guide_request
+from pack_replay import write_zip
 from score_trial import audit, blind_seed, counts, walk_checks
 from workstation import Workstation, workflow
 
@@ -31,6 +33,19 @@ class BakeTests(unittest.TestCase):
         self.assertEqual(before, guide_request(self.plan))
         self.plan["jobs"][0]["yaw"] += 10
         self.assertNotEqual(before, guide_request(self.plan))
+
+    def test_replay_zip_is_stable_and_includes_only_offline_receipt_fields(self):
+        ticket = {"graph": "abc", "prompt_id": "completed", "sha256": "123"}
+        receipt = self.cache / "queue.json"
+        atomic(receipt, encoded(dict(ticket, client_id="local", server="local")))
+        first, second = self.cache / "one.zip", self.cache / "two.zip"
+        write_zip(first, [receipt, self.raw], ["bram"])
+        write_zip(second, [self.raw, receipt], ["bram"])
+        self.assertEqual(first.read_bytes(), second.read_bytes())
+        with zipfile.ZipFile(first) as archive:
+            queue, = (p for p in archive.namelist() if p.endswith("/queue.json"))
+            self.assertEqual(archive.read(queue), encoded(ticket))
+            self.assertEqual(len(archive.namelist()), 3)
 
     def test_trial_accounts_for_retries_and_blocked_work(self):
         accepted, rejected = {"pass": True}, {"pass": False}

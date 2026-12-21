@@ -4,6 +4,8 @@ Each villager has one JSON definition. The offline compiler turns it into a prof
 
 The [first blind production trial](trials/blind-01/README.md) covers Mara, Ivo and Nell. Keep their original definitions unchanged when reproducing the baseline. The report includes blocked jobs, visual failures, the limited follow-up and offline replay instructions.
 
+The [regression report](quality/README.md) compares the same characters after hardening. It includes the before and after images, remaining art defects and steps to reproduce the results. The normal offline check now verifies 41 real workstation inputs by hash and tests their cutouts, held props, view direction, clothing and motion.
+
 ## Run from the repository root
 
 ```powershell
@@ -53,7 +55,8 @@ python -B tools/character_pipeline/review.py tilda
 Only `--live` permits workstation requests. Use the project ComfyUI server with the models named in [golden_prompts.json](../golden_prompts.json). The URL defaults to The Beast and can be set with `PGRAY_BEAST_URL`. The worker receives the visual prompt, image inputs and workflow. There is no cloud fallback. The cap counts new submissions across all requested characters, including retries. It defaults to 40. With `--limit 0` a live run can still fetch a previously submitted job. Use `--verify` for a fully offline check.
 
 - **Rendering.** Each graph references the guide and, when needed, a previously accepted raw identity image. Model filenames, the prompt, seed, sampler settings and image hashes determine reuse. Keep model files fixed under those names. A different workstation or model build can produce different pixels. Keep the raw results to reproduce an exact set.
-- **Validation.** The [validator](../validate_sprites.ps1) removes the backdrop, aligns the feet and checks coverage, clipping, residual gray, likely extra feet and height within 10% of the guide. It checks rear anchor height and palette against the front, then compares the remaining frames with the average of those two anchors. A failed frame gets a bounded sequence of alternate settings. Exhaustion stops the run.
+- **Validation.** The [validator](../validate_sprites.ps1) removes the backdrop, aligns the feet and checks coverage, clipping, residual gray, detached objects, likely extra feet and height within 10% of the guide. A declared spoon, basket or measuring cup allows a separate color and position check at ankle height. The validator compares the rear anchor with the front, then measures height and palette against the average of the two anchors.
+- **Pose checks.** Rear views must differ from the front at the head and neck. The side view and walk frames are checked for reversed facing. Each walk frame is compared to its own standing view and earlier phases in that direction. The cache records the anchor, earlier phase hashes and prop setting. A failed candidate gets a bounded sequence of alternate settings before dependent work starts. Exhaustion stops the run.
 - **Animation.** Each direction needs four valid frames. Check the foot baseline, height variation and silhouette motion across adjacent frames, including 4 to 1, and opposite phases. A failed loop stops publication. Read its report under `tools/out/bakes/failures/`, change the relevant job override and rerun.
 - **Review.** Only a complete set gets a manifest. `--verify` reconstructs the plan from the current definition, checks receipts, hashes and published files, then reruns both loop checks. The contact sheets repeat the anchor beside each walk for comparison. Check the actual gait, facing, hands, costume, hair and trait details yourself. A numerical pass can miss an accessory moving to the other hand or a head turning the wrong way.
 
@@ -78,12 +81,17 @@ All derived files live under the ignored `tools/out/bakes/` directory. Keep this
 | `checks/<hash>/` | Inputs, validation report and a transparent PNG only on success |
 | `sets/<id>/<hash>/` | Thirteen transparent PNGs and a final `manifest.json` with the plan, all attempts, checksums and loop results |
 | `reviews/<id>/<hash>/` | `sheet.png` and named comparisons with JSON recording the source paths |
+| `replays/<sha256>.zip` | Self-contained offline verification and review for the selected sets |
 
 After a budget stop or connection loss, rerun the same command. Completed work is checked before reuse. A saved prompt ID resumes polling on the original workstation. If `queue.json` has a client ID but no prompt ID, submission may have succeeded. The tool stops to prevent a duplicate. Match that client ID and graph in ComfyUI history or the queue. If found, record its `prompt_id` in the receipt. Only archive the incomplete receipt and retry after establishing that no job was submitted. A damaged completed artifact stops the bake. Restore it from a known copy before resuming.
 
 The state stays `AWAITING_ART_REVIEW`. For any integration on the island, follow the [full-game sign-off](../../AGENTS.md).
 
 Run `python -B tools/character_pipeline/test_replay.py bram tilda` after a bake to test recovery offline. It copies only the required guides, renders and validation receipts into a temporary workspace, rebuilds each set and requires a byte-identical manifest. It also confirms that replacing a published frame or a raw input with another valid PNG stops verification. All substitutions happen in the temporary copy.
+
+### Export a verified replay
+
+Run `python -B tools/character_pipeline/pack_replay.py bram tilda mara ivo nell` to save all five sets. Use a shorter list to export just the characters you need. The command verifies each set, packages the scripts, definitions, guide inputs, raw candidates including retries, receipts and outputs, then verifies a clean extraction before publishing the zip. It omits unrelated cached jobs, workstation connection data from queue receipts, model weights and the engine. The zip includes its own instructions. Keep a copy with the production assets before changing code, inputs or cache contents.
 
 ## Bram and Tilda reference
 

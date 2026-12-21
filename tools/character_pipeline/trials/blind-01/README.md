@@ -45,6 +45,8 @@ Use these same images to test background removal on pale hair and masks and dist
 
 ## Repeat the checks
 
+Use the source at `2db6ad0` or the local `blind-01-replay-2db6ad0.zip` for these historical commands. Newer validators deliberately use separate receipts. See the [regression comparison](../../quality/README.md) to replay the same characters with the updated checks.
+
 The [baseline audit](audit.json) records graph and evaluation IDs, validator and definition hashes, every attempted recipe, rejection reasons and loop results. The original logs and working files are under the ignored `tools/out/bakes/trials/blind-01/`. Run from the repository root with the trial cache present, or from a fresh extraction of the local replay bundle. The following commands are offline.
 
 ```powershell

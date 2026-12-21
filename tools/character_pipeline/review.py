@@ -6,7 +6,7 @@ import subprocess
 import sys
 import tempfile
 
-from bake import assemble, assess, validate
+from bake import assemble, assess, context_for, validate
 from build import compile_all, digest, encoded
 from definition import DIRECTIONS, PHASES, ROOT, read_json, require
 from guides import CACHE, atomic, render_guides
@@ -22,10 +22,11 @@ def rows_for_set(folder):
         yield [cell(f"iso_{side}")] + [cell(f"walk_{side}_{phase}") for phase in PHASES]
 
 
-def variants(manifest, guides, keys, takes, ws):
+def variants(bundle, manifest, guides, keys, takes, ws):
     data = read_json(manifest)
     plan = data["plan"]
     jobs = {j["id"]: j for j in plan["jobs"]}
+    sprites = {key: manifest.parent / (key + ".png") for key in jobs}
     heights = read_json(guides["iso_front"].parent / "heights.json")
     valid = {f"walk_{side}_{phase}" for side in DIRECTIONS for phase in PHASES}
     require(set(keys) <= valid, "Only walk frames can be compared")
@@ -44,13 +45,14 @@ def variants(manifest, guides, keys, takes, ws):
                 raw = ws.render(CACHE, plan["render"], candidate, guides[key],
                                 CACHE / "renders" / anchor / "raw.png")
                 sprite, report, _ = assess(CACHE, raw, heights[key], bible, data["provenance"]["validator"],
-                                          verify=False)
+                                          verify=False, context=context_for(bundle, job, sprites))
                 shown = sprite if report["pass"] else raw
                 if report["pass"]:
                     side = key.split("_")[1]
                     frames = [manifest.parent / f"walk_{side}_{p}.png" for p in PHASES]
                     frames[frames.index(main)] = sprite
-                    report = validate(frames, Path(tmp) / f"{index}-{len(row)}", bible=bible, loop=True)
+                    report = validate(frames, Path(tmp) / f"{index}-{len(row)}", bible=bible, loop=True,
+                                      context=context_for(bundle))
                 status = "PASS" if report["pass"] else "REJECT"
                 print(f"{key} {seed} {strength} {status} {report['failures']}", flush=True)
                 row.append({"file": str(shown), "label": f"{seed} / {strength}   {status}",
@@ -76,7 +78,7 @@ def main():
     manifest = assemble(bundle, guides, CACHE, offline, verify=True)
     if takes:
         ws = Workstation(len(args.frame) * len(takes)) if args.live else offline
-        rows = list(variants(manifest, guides, args.frame, takes, ws))
+        rows = list(variants(bundle, manifest, guides, args.frame, takes, ws))
         print(f"New submissions: {ws.submitted}")
     else:
         rows = list(rows_for_set(manifest.parent))
