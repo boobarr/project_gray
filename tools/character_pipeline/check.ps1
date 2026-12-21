@@ -24,6 +24,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Reference approval checks failed' }
 if ($LASTEXITCODE -ne 0) { throw 'Accessory and clothing checks failed' }
 & python -B (Join-Path $PSScriptRoot 'test_camera.py')
 if ($LASTEXITCODE -ne 0) { throw 'Camera reference checks failed' }
+& python -B (Join-Path $PSScriptRoot 'test_pouch.py')
+if ($LASTEXITCODE -ne 0) { throw 'Standing pouch fitting checks failed' }
 
 $build = Join-Path $PSScriptRoot 'build.py'
 if ($Write) {

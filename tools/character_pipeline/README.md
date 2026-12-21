@@ -98,6 +98,25 @@ The limit counts new queue entries. Each item uses one studio job with eight vie
 
 Omit `--live` to use the local render cache. The `--pack` flag archives new pixels alongside their reports. Use `--replay $ExportDir --sheet` to verify a copy with the matching pipeline and original `assets-01` trial. The new archive intentionally omits the images already present there.
 
+## Fit a pouch to Ivo
+
+The [standing study](trials/pouch-01/README.md) uses six registered Ivo cutouts and one reusable chestnut pouch. This Windows command verifies both saved archives, rebuilds the layers, repeats the artwork checks and draws three sheets without a worker or previous local renders.
+
+```powershell
+python -B tools/character_pipeline/pouch_study.py --trial --sheet
+```
+
+The printed folder under `tools/out/bakes/pouch_fits/` contains the per-view PNGs, report, archives and optional sheets. Use `--replay $ExportDir --sheet` in place of `--trial --sheet` to check an exported folder with the same pipeline and upstream trials. Both modes compare regenerated measurements and archive hashes with the saved results. The regular `check.ps1` starts the fitting in an empty cache and checks that two independent sheet renders agree on this machine.
+
+To reproduce the studio step on The Beast when the render cache is missing, run the first command below. It requests one shader job with six outputs. The second command uses that cache locally and exports the result.
+
+```powershell
+python -B tools/character_pipeline/pouch_study.py --live --wait 600 --poses
+python -B tools/character_pipeline/pouch_study.py --pack --sheet
+```
+
+[The fitting file](asset_library/ivo_hip.json) pins the asset identity and wearer review. Pixel coordinates refer to the six specific 512 px cutouts. Each view supplies a belt point and waist bounds. Optional row spans protect the foreground arm or body and describe where to reconstruct clothing under painted accessories. Recheck these traces for any changed sprite. Keep the clean body, shadow and pouch separate, using each view's layer order in `study.json`. This trial leaves reference selection, approvals, walk jobs and the game unchanged.
+
 ## Author a character
 
 Start with [Bram](characters/bram.json) or [Tilda](characters/tilda.json). They double as regression examples. For a new character, copy one into `characters/` and change the filename, `id` and `name`. Use a lowercase ID that matches the filename stem. Choose a new `art.seed` and start with empty `art.overrides`. Each definition owns the following choices.

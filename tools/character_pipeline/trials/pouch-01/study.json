@@ -1,0 +1,471 @@
+{
+  "character": "ivo",
+  "count": 1,
+  "hip_windows": {
+    "body": {
+      "a_back": [
+        2,
+        2
+      ],
+      "a_front": [
+        0,
+        0
+      ],
+      "a_left": [
+        0,
+        0
+      ],
+      "a_right": [
+        0,
+        0
+      ],
+      "walk_front_f1_contact_L": [
+        21,
+        18
+      ],
+      "walk_front_f2_passing_L": [
+        2,
+        28
+      ],
+      "walk_front_f3_contact_R": [
+        68,
+        2
+      ],
+      "walk_front_f4_passing_R": [
+        29,
+        14
+      ],
+      "walk_rear_f1_contact_L": [
+        49,
+        79
+      ],
+      "walk_rear_f2_passing_L": [
+        58,
+        33
+      ],
+      "walk_rear_f3_contact_R": [
+        58,
+        14
+      ],
+      "walk_rear_f4_passing_R": [
+        58,
+        40
+      ]
+    },
+    "fit": {
+      "a_back": [
+        2,
+        588
+      ],
+      "a_front": [
+        783,
+        0
+      ],
+      "a_left": [
+        47,
+        0
+      ],
+      "a_right": [
+        0,
+        0
+      ],
+      "walk_front_f1_contact_L": [
+        686,
+        18
+      ],
+      "walk_front_f2_passing_L": [
+        578,
+        28
+      ],
+      "walk_front_f3_contact_R": [
+        767,
+        2
+      ],
+      "walk_front_f4_passing_R": [
+        713,
+        14
+      ],
+      "walk_rear_f1_contact_L": [
+        49,
+        522
+      ],
+      "walk_rear_f2_passing_L": [
+        58,
+        614
+      ],
+      "walk_rear_f3_contact_R": [
+        58,
+        561
+      ],
+      "walk_rear_f4_passing_R": [
+        58,
+        606
+      ]
+    },
+    "original": {
+      "a_back": [
+        2,
+        670
+      ],
+      "a_front": [
+        847,
+        0
+      ],
+      "a_left": [
+        0,
+        0
+      ],
+      "a_right": [
+        0,
+        0
+      ],
+      "walk_front_f1_contact_L": [
+        677,
+        430
+      ],
+      "walk_front_f2_passing_L": [
+        644,
+        371
+      ],
+      "walk_front_f3_contact_R": [
+        623,
+        501
+      ],
+      "walk_front_f4_passing_R": [
+        676,
+        444
+      ],
+      "walk_rear_f1_contact_L": [
+        49,
+        535
+      ],
+      "walk_rear_f2_passing_L": [
+        58,
+        685
+      ],
+      "walk_rear_f3_contact_R": [
+        58,
+        733
+      ],
+      "walk_rear_f4_passing_R": [
+        58,
+        685
+      ]
+    }
+  },
+  "inputs": {
+    "asset": "c4848380f0ec177a11d3cf9df4248e920bde88feb8a5c97a41ef1788924ccf60",
+    "book_review": "8c7da234c2f6c493cee6ad99b3dbe4ff12193a032f0b1ece567c34afeea217e5",
+    "originals": {
+      "a_back": "b468100c6baf2db21fec020b9917dce50953a042d85b9d1a2aee2d1b5c523553",
+      "a_front": "ee074092b213080918cedd1ee513c9726eb78008254d62e28960d9e654992cd2",
+      "a_left": "404c61a02656e20d309e52f63a0e74961acdb008b4c6334f7aff43eb96335527",
+      "a_right": "953ae12e7f5c36f8480384237cfe29541c992a188193682d02edb2f0b445d38c",
+      "iso_front": "fcf50103f5c383752623ee336052a7c22525e7c314f202428922b75700107d38",
+      "iso_rear": "3815f7867776a4af507e02982ee102db07ed2c6fa7c5dd64c00df8b287d6fd13"
+    },
+    "renders": {
+      "files": {
+        "a_back": "17959a56bb2095261496f97d524bf26ee47e49e2b30df93dbbfda95204caca62",
+        "a_front": "c246caa681770fdda6af053c72a281018f3ac3c8e9aa6c9cf24b6cd0da12b321",
+        "a_left": "c771b943573c9a3d1927515d1f591a96a7ef97fec0674fc5c88785857648c30e",
+        "a_right": "3b7ed7cd2759fe61b901f1825578e7bee0f7cc94093f5b14bb2687a507db33ff",
+        "iso_front": "d8f28dafc87cb9d76f398d48bc6d3f42dea98625b9d637867d08b6811f92fee4",
+        "iso_rear": "7a9e5b7391f81d57523fc58dd4a285bd0d0f156f1232774b620ac141c808d9f4"
+      },
+      "graph": "dc6ca8307ca163a8ef36dcc45d53e22dd0bb01830f9e406731d47d65858053b6",
+      "worker": {
+        "comfyui": "0.47.0",
+        "device": "cuda:0 NVIDIA GeForce RTX 5080 : cudaMallocAsync",
+        "host": "beast",
+        "os": "win32"
+      }
+    },
+    "rig": "7c21ac5a17f60355e161a28477f2824b8838efa91513f7b723b8d63f6b423741"
+  },
+  "layers": {
+    "a_back/body.png": "6f7be8c3c49238dffae1354b056b6c327b124f5da55dcdbce6c3d8fb9645f275",
+    "a_back/changes.png": "304ce153dadea9ff88d3604732e2a0efbbfd29a9afcdd596f69e2908786fb29f",
+    "a_back/coverage.png": "4dd866cd89d292718b20232e72a193c58b2cafa10a8e89c471d2df832607c643",
+    "a_back/fit.png": "1b22427abed48f0ff3b46f1992fba83b9db1af2ed4ee7b7d28e5bfabe337c6ee",
+    "a_back/pouch.png": "772bf0207eacefa558d4032c561bf30db9ab6c78d470391c0f2d0fb344d67590",
+    "a_back/projected.png": "3df326ee3ffca0ad1c3d0ed18bc85a4a29a29cfed4c8a606f37b999c25f4ec7f",
+    "a_back/shadow.png": "b97f8f4918121b72b4eac5f8f2b91098f19d6cc610311aa6daa622749a8e6d27",
+    "a_front/body.png": "881568400e85021e911b0c7caf96522e55bbb121f5dc6acb75d16f6fe5de4698",
+    "a_front/changes.png": "93ac92b071db019b79a875998711c3e1b2d93485be7c8437580a5bee94166df3",
+    "a_front/coverage.png": "7cc6a134d6dc6f300d88012a8598d2f61074032e1566437f34383dc765eba872",
+    "a_front/fit.png": "aee0f23c160a11b0bb2987cc744f84e0c42f0f34c30c6cc271951670169f9747",
+    "a_front/pouch.png": "867191556d8a679b50bc3d1319a6f6911de867e0e5633808f365c4e037dd6d26",
+    "a_front/projected.png": "867191556d8a679b50bc3d1319a6f6911de867e0e5633808f365c4e037dd6d26",
+    "a_front/shadow.png": "80f0203be9574d93cf9ebaa8e48293ec1a4df53e3b4a23e023d43ea11c1a76f1",
+    "a_left/body.png": "404c61a02656e20d309e52f63a0e74961acdb008b4c6334f7aff43eb96335527",
+    "a_left/changes.png": "cece03e59218505f4bb1a4b941628f869137935f5b4a3f2276a5b5dfea5d09ea",
+    "a_left/coverage.png": "d8c81f93268f56de2379f8eccf8f5bb4990be19d01a887eaf38b5a9880a76e12",
+    "a_left/fit.png": "2304017edd2ace6434e569cb3122c21bb44e1e5906d1f89adc4aa02d7ed2b33d",
+    "a_left/pouch.png": "2300f6592822613bc1ef934cfb6d8d6065b2f1a23e4466d02eea1e5329bb6d1f",
+    "a_left/projected.png": "ba27a8d7543e257fb02ecdfff74ee0597a572c72774766099d72fcc50a2f5ec4",
+    "a_left/shadow.png": "20afc18f71889c9c173afeb90c8c99215cac42533ecfec0284e7914538b9e54a",
+    "a_right/body.png": "953ae12e7f5c36f8480384237cfe29541c992a188193682d02edb2f0b445d38c",
+    "a_right/changes.png": "18d10cf7c4b6506a3cf7edc94f19d6b23b62bda3ef2ec1d8be6a25eab44bba4a",
+    "a_right/coverage.png": "31a6161d82662f893f88e271f46f380d5d23c6c73d89a81f1cf93cf7706f0571",
+    "a_right/fit.png": "319fba97fc3a225d807575ca62445d5e2f4394ec0d85b6636224cb70dcd92015",
+    "a_right/palm.png": "dc62a7250c36022c30550ac1654b57fecf559edbda4935b2f9fccbb57bf43248",
+    "a_right/palm_check.png": "0ec9931f5888bcb34973b80ba928d15865a381ea3c3f3d0d13b047ca941428d0",
+    "a_right/pouch.png": "754a40f31f2e7b642e536590841b8c9d2cb847356b7d243f83224a73886717c7",
+    "a_right/projected.png": "9add8668b8b99279bd4fabbcac32f24663e307f0353edcbd1556d087092f38fb",
+    "a_right/shadow.png": "0154ac428701d8c69e7411f86546bfb1e6dcfb0bbae118bddfc288bace01e8d4",
+    "iso_front/body.png": "1de3933ec9dd9aa99cbd1d1056539c41818abc9210ea2fd52303ecbad7705ee0",
+    "iso_front/changes.png": "9d1106da9c4ea870a030775a9405c9778e33c4613da213d7f970a00ba4d35b28",
+    "iso_front/coverage.png": "9ed11c13a6e80d7ceb4d0a26533768e34017f1efa75addafa8e6d4db6a4ba439",
+    "iso_front/fit.png": "7058d588e2381c8d47b49a1f766ffad961d3b043bb751a6ccdf765a28fb0eca9",
+    "iso_front/pouch.png": "e3f65f1ea895888d63be8a5dac942c812f0b6749b231ff43781b32a0533d4018",
+    "iso_front/projected.png": "e3f65f1ea895888d63be8a5dac942c812f0b6749b231ff43781b32a0533d4018",
+    "iso_front/shadow.png": "33461a53cfe681744b53d5bb5801a811d24c5ab52366a362b3c9b9264b5a229f",
+    "iso_rear/body.png": "51b0be75ecd84fdb4d8d0102544bc2ac699ff8dd9e711e61d6cd49b38362b9f8",
+    "iso_rear/changes.png": "a8a7f0fabcd56b88d48ec139e6f4b0fdbb37eeec48a0f0fd587eaa8d7d67930d",
+    "iso_rear/coverage.png": "2c716494bf50988e5bc4833f324f11643a2361274cd71342a440069c20fb9825",
+    "iso_rear/fit.png": "efeccfa0b145199d3ded4245ba9c0971a31039c0c4a1f7e40a864b70717c7ceb",
+    "iso_rear/pouch.png": "c1027054055936b6a8223444e2bbecae3cfebbfa98368a915ee9ea7434445441",
+    "iso_rear/projected.png": "969e68c58529dc0716e2cbb713d88780e24f679a80faf5af1a3dfe332c595d59",
+    "iso_rear/shadow.png": "5baedebad608f80cb6e0856e96fc6b132ddcddac237aadc9bdd96a451bfdd953"
+  },
+  "material_minimum": 150,
+  "slot": "right_hip",
+  "state": "EXPERIMENT_ONLY",
+  "views": {
+    "a_back": {
+      "area": 1398,
+      "behind_arm": 0,
+      "behind_body": 423,
+      "behind_hand": 0,
+      "belt": 49,
+      "camera": [
+        -124,
+        12
+      ],
+      "center": [
+        296.44955,
+        268.57792
+      ],
+      "changed": 1331,
+      "clean_pixels": 912,
+      "fraction": 0.69742,
+      "loop_contact": 49,
+      "order": [
+        "body",
+        "shadow",
+        "pouch"
+      ],
+      "outside": 0,
+      "palm_changes": 0,
+      "palm_occluded": 0,
+      "protected_changes": 0,
+      "reassembly_errors": 0,
+      "socket": [
+        288,
+        257
+      ],
+      "visible": 975,
+      "width_ratio": 0.5139,
+      "x0": 279,
+      "x1": 316,
+      "y0": 246,
+      "y1": 292
+    },
+    "a_front": {
+      "area": 1444,
+      "behind_arm": 0,
+      "behind_body": 0,
+      "behind_hand": 0,
+      "belt": 42,
+      "camera": [
+        56,
+        12
+      ],
+      "center": [
+        213.55045,
+        267.94782
+      ],
+      "changed": 2063,
+      "clean_pixels": 1420,
+      "fraction": 1.0,
+      "loop_contact": 42,
+      "order": [
+        "body",
+        "shadow",
+        "pouch"
+      ],
+      "outside": 0,
+      "palm_changes": 0,
+      "palm_occluded": 0,
+      "protected_changes": 0,
+      "reassembly_errors": 0,
+      "socket": [
+        222,
+        254
+      ],
+      "visible": 1444,
+      "width_ratio": 0.5139,
+      "x0": 194,
+      "x1": 231,
+      "y0": 243,
+      "y1": 291
+    },
+    "a_left": {
+      "area": 1567,
+      "behind_arm": 0,
+      "behind_body": 1499,
+      "behind_hand": 0,
+      "belt": 18,
+      "camera": [
+        146,
+        12
+      ],
+      "center": [
+        248.30071,
+        253.00611
+      ],
+      "changed": 100,
+      "clean_pixels": 0,
+      "fraction": 0.0434,
+      "loop_contact": 18,
+      "order": [
+        "pouch",
+        "body",
+        "shadow"
+      ],
+      "outside": 0,
+      "palm_changes": 0,
+      "palm_occluded": 0,
+      "protected_changes": 0,
+      "reassembly_errors": 0,
+      "socket": [
+        254,
+        242
+      ],
+      "visible": 68,
+      "width_ratio": 0.5694,
+      "x0": 227,
+      "x1": 268,
+      "y0": 231,
+      "y1": 276
+    },
+    "a_right": {
+      "area": 1615,
+      "behind_arm": 466,
+      "behind_body": 0,
+      "behind_hand": 0,
+      "belt": 49,
+      "camera": [
+        -34,
+        12
+      ],
+      "center": [
+        256.69929,
+        254.51963
+      ],
+      "changed": 1283,
+      "clean_pixels": 0,
+      "fraction": 0.71146,
+      "loop_contact": 49,
+      "order": [
+        "body",
+        "shadow",
+        "pouch"
+      ],
+      "outside": 0,
+      "palm_changes": 0,
+      "palm_occluded": 781,
+      "protected_changes": 0,
+      "reassembly_errors": 0,
+      "socket": [
+        251,
+        240
+      ],
+      "visible": 1149,
+      "width_ratio": 0.5694,
+      "x0": 237,
+      "x1": 278,
+      "y0": 230,
+      "y1": 277
+    },
+    "iso_front": {
+      "area": 1631,
+      "behind_arm": 0,
+      "behind_body": 0,
+      "behind_hand": 0,
+      "belt": 49,
+      "camera": [
+        24,
+        25
+      ],
+      "center": [
+        227.85454,
+        285.76044
+      ],
+      "changed": 2736,
+      "clean_pixels": 1785,
+      "fraction": 1.0,
+      "loop_contact": 49,
+      "order": [
+        "body",
+        "shadow",
+        "pouch"
+      ],
+      "outside": 0,
+      "palm_changes": 0,
+      "palm_occluded": 0,
+      "protected_changes": 0,
+      "reassembly_errors": 0,
+      "socket": [
+        232,
+        270
+      ],
+      "visible": 1631,
+      "width_ratio": 0.5694,
+      "x0": 207,
+      "x1": 248,
+      "y0": 260,
+      "y1": 309
+    },
+    "iso_rear": {
+      "area": 1132,
+      "behind_arm": 361,
+      "behind_body": 0,
+      "behind_hand": 0,
+      "belt": 40,
+      "camera": [
+        -92,
+        25
+      ],
+      "center": [
+        290.18579,
+        292.67518
+      ],
+      "changed": 1203,
+      "clean_pixels": 1060,
+      "fraction": 0.6811,
+      "loop_contact": 38,
+      "order": [
+        "body",
+        "shadow",
+        "pouch"
+      ],
+      "outside": 0,
+      "palm_changes": 0,
+      "palm_occluded": 0,
+      "protected_changes": 0,
+      "reassembly_errors": 0,
+      "socket": [
+        280,
+        281
+      ],
+      "visible": 771,
+      "width_ratio": 0.3889,
+      "x0": 276,
+      "x1": 304,
+      "y0": 269,
+      "y1": 317
+    }
+  }
+}
