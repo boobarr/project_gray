@@ -2,6 +2,8 @@
 
 Each villager has one JSON definition. The offline compiler turns it into a profile, a list of art jobs and an example decision. The asset tools can then generate and check a candidate set of 13 transparent sprites. Nothing here changes the island or trains a model.
 
+The [first blind production trial](trials/blind-01/README.md) covers Mara, Ivo and Nell. Keep their original definitions unchanged when reproducing the baseline. The report includes blocked jobs, visual failures, the limited follow-up and offline replay instructions.
+
 ## Run from the repository root
 
 ```powershell

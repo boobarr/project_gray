@@ -1,4 +1,4 @@
-# Internal contact-sheet renderer. review.py verifies the source set first.
+# Contact sheets for verified sets and explicitly labeled trial evidence.
 param([Parameter(Mandatory=$true)][string]$Spec)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
@@ -11,7 +11,8 @@ $canvas = [Drawing.Bitmap]::new($width, $height)
 $g = [Drawing.Graphics]::FromImage($canvas)
 $ink = [Drawing.SolidBrush]::new([Drawing.ColorTranslator]::FromHtml('#233630'))
 $muted = [Drawing.SolidBrush]::new([Drawing.ColorTranslator]::FromHtml('#4A655B'))
-$paper = [Drawing.SolidBrush]::new([Drawing.ColorTranslator]::FromHtml('#DBE6D9'))
+$background = if ($sheet.contrast) { '#4B775F' } else { '#DBE6D9' }
+$paper = [Drawing.SolidBrush]::new([Drawing.ColorTranslator]::FromHtml($background))
 $base = [Drawing.Pen]::new([Drawing.ColorTranslator]::FromHtml('#AEC5B5'))
 $title = [Drawing.Font]::new('Segoe UI', 21, [Drawing.FontStyle]::Bold)
 $section = [Drawing.Font]::new('Segoe UI', 13, [Drawing.FontStyle]::Bold)
@@ -21,7 +22,9 @@ try {
     $g.InterpolationMode = [Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
     $g.TextRenderingHint = [Drawing.Text.TextRenderingHint]::AntiAliasGridFit
     $g.DrawString($sheet.name, $title, $ink, 24, 18)
-    $g.DrawString('PROJECT GRAY    /    ART REVIEW', $section, $muted, ($width - 321), 27)
+    if ($g.MeasureString($sheet.name, $title).Width + 60 -lt ($width - 321)) {
+        $g.DrawString('PROJECT GRAY    /    ART REVIEW', $section, $muted, ($width - 321), 27)
+    }
     for ($i = 0; $i -lt $sheet.rows.Count; $i++) {
         $y = 106 + $pitch * $i
         $g.DrawString(($sheet.titles[$i] -replace '_',' '), $section, $ink, 24, ($y - 31))

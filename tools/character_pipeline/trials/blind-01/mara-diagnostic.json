@@ -1,0 +1,279 @@
+{
+  "cleared_first_blocker": true,
+  "overrides": {
+    "walk_front_f1_contact_L": {
+      "denoise": 0.64,
+      "seed": 1549715669
+    },
+    "walk_front_f2_passing_L": {
+      "denoise": 0.55,
+      "seed": 1549715669
+    }
+  },
+  "resumed": {
+    "art_sha256": "f31d54c69ede8024cc6bd8bf3bf7e48b8ec945be58e0cda95b24751f02bcf0a7",
+    "attempts": {
+      "back": [
+        {
+          "denoise": 0.7,
+          "evaluation": "f50dac17e547f3782c4e58ce1589b214621cec8507c262a74617ac08ed85718e",
+          "failures": [],
+          "pass": true,
+          "render": "24e0d8f2f3254b272e258afa221b404324412a41e601f7ac0fcd704e76f43bd2",
+          "result_sha256": "ad1bcf990c8588bbd92204bc6d54436de4e244e1c7743ca2c345d1647ad3aaba",
+          "seed": 1549715558
+        }
+      ],
+      "front": [
+        {
+          "denoise": 0.68,
+          "evaluation": "b662aeef0060e961701c11d143a66899b0af13ff61fc179dd57ffbd997201203",
+          "failures": [],
+          "pass": true,
+          "render": "34c14ff43cc89abb32e22fbdaf72799b8933bbfe433c6d5ebf5341a9b4b05369",
+          "result_sha256": "53015a3b3f29f29036264c36e2b3d100cab60eb5083543503d3fed378453761e",
+          "seed": 1549715558
+        }
+      ],
+      "iso_front": [
+        {
+          "denoise": 0.86,
+          "evaluation": "c667d633db2e4a2c228bea7f21f2d9ef4662a19a2ce1fd9efce559380335300c",
+          "failures": [
+            "raw.png: silhouette height 407px outside tolerance of 297px pose guide"
+          ],
+          "pass": false,
+          "render": "f9a9083dd7611aadd35dfc735cd4528e3eee5c40150db8b5497e6b3b0bb6b78a",
+          "result_sha256": "164c223ebdc74ff68b8c7afba758a75a7b3f31a0b0852ea8b88448f4418e0a15",
+          "seed": 1549715558
+        },
+        {
+          "denoise": 0.68,
+          "evaluation": "601818c60ced66879bea6a1e8b2fbdb609b21a1013affba938346399899ad515",
+          "failures": [],
+          "pass": true,
+          "render": "a01765bbf6f3ffba209fa1d66eee0747b00104516b2c6239096b02164c4b27cd",
+          "result_sha256": "52befff4e1fb20bfe8a96f29cc7369aae9f0aa3f178b00a7bf00fd261d3511cc",
+          "seed": 1549715558
+        }
+      ],
+      "iso_rear": [
+        {
+          "denoise": 0.7,
+          "evaluation": "b0d8cbac29ef91451c4c15e69c142446d0444518996ab81183fa0b69adb25eba",
+          "failures": [],
+          "pass": true,
+          "render": "e4e4613e2273bc85e8f8cb06e05273c0fabee1bae517dce0e8bfbe15bd19b7d1",
+          "result_sha256": "19dbb0802cfac742bb8a531d58df5988d01ff0bcff0125d2fa6acabe5f2437bb",
+          "seed": 1549715558
+        }
+      ],
+      "side": [
+        {
+          "denoise": 0.68,
+          "evaluation": "31bf9eb5797cd247959722ff4ec3b7234fd99f645bfb9f048643c6d75804a412",
+          "failures": [],
+          "pass": true,
+          "render": "ab5bed521683f12783141050916e87bfa5ed9fd89dbbbb5204341f0fe75cd1c5",
+          "result_sha256": "273fda00fe821d9cda772891fa80795b63f5d25aed6aa27371ecd1da5e5dcbb3",
+          "seed": 1549715558
+        }
+      ],
+      "walk_front_f1_contact_L": [
+        {
+          "denoise": 0.64,
+          "evaluation": "43155a7dfe512a7bc894deb9f0d4cc5d6ffc33122c7d3e31dde11d9622c523d4",
+          "failures": [],
+          "pass": true,
+          "render": "7b151fe77967ce915789e67b5c082f2a46340ce770f4591f16429f1dd6c3c309",
+          "result_sha256": "ce17d319e9c6adad20832ffd58c0c452c050dd6a507889867abab0f441763a59",
+          "seed": 1549715669
+        }
+      ],
+      "walk_front_f2_passing_L": [
+        {
+          "denoise": 0.55,
+          "evaluation": "80bdaab39c8a7fdd9cc064113fa51de9b43c67580ba03ec5f79bd4821972bc9d",
+          "failures": [],
+          "pass": true,
+          "render": "b4ed534bfe1d10ca670aedc1d0abfb991591cf2c0f8e57ff5ded3b4154916624",
+          "result_sha256": "978013478ce6ee7148af7a5842435dc2a3a3bf7f454c388987480119460cbf26",
+          "seed": 1549715669
+        }
+      ],
+      "walk_front_f3_contact_R": [
+        {
+          "denoise": 0.68,
+          "evaluation": "a56ff9dd1b3d77ca010b318ce07249f0c22ffd810f3d545303d301c9398fab12",
+          "failures": [],
+          "pass": true,
+          "render": "1033543f31b090d1b559eda4ffa5ff877246f1be8becddcc954bd4d910acab55",
+          "result_sha256": "753650471e398d41e37bcefc9ffb5533b7bef7b160e0e7c84ea22cedeaf8ef63",
+          "seed": 1549715558
+        }
+      ],
+      "walk_front_f4_passing_R": [
+        {
+          "denoise": 0.68,
+          "evaluation": "b38cd0559181799b6e06deb6ba2b85c78529613ad79abd42bb8199773b49ae27",
+          "failures": [],
+          "pass": true,
+          "render": "7abc56c8f67b62ba866b44d7600ddf51b1bc28751985b5eaeea3c815ba11dd9e",
+          "result_sha256": "881c4ee210e800eab73078083e1c584d2202a3fe6305e0f7ec79e3e53019a90e",
+          "seed": 1549715558
+        }
+      ],
+      "walk_rear_f1_contact_L": [
+        {
+          "denoise": 0.68,
+          "evaluation": "076a9c160f24264a81a3c081960d0ab56245dbfa3ec0d0e1a2b0ce33dc11d876",
+          "failures": [],
+          "pass": true,
+          "render": "bf3456145a24630ed577120fcda02e70cfcc35455561dd30716b43d18756a0a0",
+          "result_sha256": "080ab50d69d243095695a7abfb7260aab3e7d31c994aa5f9866f5dd6e5d7783b",
+          "seed": 1549715558
+        }
+      ],
+      "walk_rear_f2_passing_L": [
+        {
+          "denoise": 0.68,
+          "evaluation": "172d024e84bfb7b8825423aaf964f3738f1f2adc9eb17346928a39ea09bf97ad",
+          "failures": [],
+          "pass": true,
+          "render": "d349ebd7851f4c0c632d2fc30d996a08e51a8327b13457c67fa24f1c820e2f84",
+          "result_sha256": "5b5ca0c036b91557dcf0f2fdac5dd2af2365a58883e58d882cf84bc07b3030ee",
+          "seed": 1549715558
+        }
+      ],
+      "walk_rear_f3_contact_R": [
+        {
+          "denoise": 0.68,
+          "evaluation": "0a45ac24c58f4578d45462ba40f1b1810865152bd7ee9c773283c4c253a98615",
+          "failures": [],
+          "pass": true,
+          "render": "e02b9280cdb4c80b84a76386f1c3d1142af333e624fd2304efa50b2471da3aac",
+          "result_sha256": "dc397f35884a7781eb5ad667450ca6618f4dd6a1528f45c60a72dec870c84bf3",
+          "seed": 1549715558
+        }
+      ],
+      "walk_rear_f4_passing_R": [
+        {
+          "denoise": 0.68,
+          "evaluation": "09472b417150b5b7da64bae3166d697b2b545b13b03aba400b99191a5d99a176",
+          "failures": [],
+          "pass": true,
+          "render": "baebd673fb138c87e451344145a53f29f65171628e28d6fc268d91c03f22c500",
+          "result_sha256": "ed0a2781f89b8452db3b2a561210758b04ac11e78003c12a5b74cea291ec93a7",
+          "seed": 1549715558
+        }
+      ]
+    },
+    "character": "mara",
+    "counts": {
+      "blocked": 0,
+      "candidates": 14,
+      "exhausted": 0,
+      "first_pass": 12,
+      "reached": 13,
+      "recovered": 1,
+      "requested": 13
+    },
+    "definition": "a55511fbde9566905ea772acab3083c959ec1133692d2946de391f5b9b089eca",
+    "guides": "39e3b52c7627c175b75a167c5aff7c4faa21100a089873570f154b6f753c6d51",
+    "loops": {
+      "front": {
+        "failures": [],
+        "pass": true,
+        "sequence": {
+          "foot_jitter_px": 0,
+          "height_drift": 0.0342,
+          "motion_deltas": [
+            0.4326,
+            0.2921,
+            0.1436,
+            0.3461
+          ],
+          "opposite_deltas": [
+            0.3694,
+            0.2432
+          ]
+        }
+      },
+      "rear": {
+        "failures": [
+          "Near-duplicate opposite walk phases 2 and 4"
+        ],
+        "pass": false,
+        "sequence": {
+          "foot_jitter_px": 0,
+          "height_drift": 0.0842,
+          "motion_deltas": [
+            0.2978,
+            0.0546,
+            0.0548,
+            0.2981
+          ],
+          "opposite_deltas": [
+            0.3216,
+            0.0018
+          ]
+        }
+      }
+    },
+    "manifest": null,
+    "seed": 1549715558,
+    "validator": "f99bf69914da276a474896397d6c81a1de3004a8f01044eaeeeb38abd525eac4"
+  },
+  "trials": [
+    {
+      "denoise": 0.64,
+      "evaluation": "43155a7dfe512a7bc894deb9f0d4cc5d6ffc33122c7d3e31dde11d9622c523d4",
+      "failures": [
+        "Near-duplicate opposite walk phases 2 and 4"
+      ],
+      "job": "walk_front_f1_contact_L",
+      "keep": true,
+      "render": "7b151fe77967ce915789e67b5c082f2a46340ce770f4591f16429f1dd6c3c309",
+      "result_sha256": "ce17d319e9c6adad20832ffd58c0c452c050dd6a507889867abab0f441763a59",
+      "seed": 1549715669,
+      "sequence": {
+        "foot_jitter_px": 0,
+        "height_drift": 0.0273,
+        "motion_deltas": [
+          0.3447,
+          0.1612,
+          0.1436,
+          0.3461
+        ],
+        "opposite_deltas": [
+          0.3694,
+          0.0253
+        ]
+      }
+    },
+    {
+      "denoise": 0.55,
+      "evaluation": "80bdaab39c8a7fdd9cc064113fa51de9b43c67580ba03ec5f79bd4821972bc9d",
+      "failures": [],
+      "job": "walk_front_f2_passing_L",
+      "keep": true,
+      "render": "b4ed534bfe1d10ca670aedc1d0abfb991591cf2c0f8e57ff5ded3b4154916624",
+      "result_sha256": "978013478ce6ee7148af7a5842435dc2a3a3bf7f454c388987480119460cbf26",
+      "seed": 1549715669,
+      "sequence": {
+        "foot_jitter_px": 0,
+        "height_drift": 0.0342,
+        "motion_deltas": [
+          0.4326,
+          0.2921,
+          0.1436,
+          0.3461
+        ],
+        "opposite_deltas": [
+          0.3694,
+          0.2432
+        ]
+      }
+    }
+  ]
+}

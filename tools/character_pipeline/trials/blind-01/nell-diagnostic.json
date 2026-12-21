@@ -1,0 +1,209 @@
+{
+  "cleared_first_blocker": true,
+  "overrides": {
+    "front": {
+      "denoise": 0.64,
+      "seed": 3809643685
+    }
+  },
+  "resumed": {
+    "art_sha256": "7809d94686540146cf8a835f737b918d08ca769d12ac2b5ab6f64253980e379d",
+    "attempts": {
+      "back": [
+        {
+          "denoise": 0.7,
+          "evaluation": "43ade1aa77b2b1831c913a64ab0b1ddf58eee1683df84fe141e8f0937ef62056",
+          "failures": [
+            "raw.png: possible third foot across 25 rows"
+          ],
+          "pass": false,
+          "render": "6e22d03d37f2bd92afa07229849ec6a5e030f49a3d38606f116da630bdd36b8d",
+          "result_sha256": "dd15ed7769081df974d5a019a54c62e718f40a5c472cb5ea8d4af7b3469ff480",
+          "seed": 3809643574
+        },
+        {
+          "denoise": 0.68,
+          "evaluation": "d59146027b698609760192164e27434ac48e67c76eea8b7f0705c4b6f99629ff",
+          "failures": [
+            "raw.png: possible third foot across 25 rows"
+          ],
+          "pass": false,
+          "render": "dcc57bf67eee5ba10ec2dc6e7d4cd3bddb1431378639b06b4cd4226b30a42d23",
+          "result_sha256": "b1b43f92fc44022dbcb928e6ca3c4a72cf8849614dd7786b8e2dbe0020e68616",
+          "seed": 3809643574
+        },
+        {
+          "denoise": 0.64,
+          "evaluation": "d5c55418741783155ca4d0f1939ad7c5430bc418f91f82182182eaa5c4469d64",
+          "failures": [
+            "raw.png: possible third foot across 65 rows"
+          ],
+          "pass": false,
+          "render": "5d0a2fc0a714511d2f865941fd340ba292063c1f4fe18789ce331f487ec5c857",
+          "result_sha256": "9c8e871f48c2c156360bb8e4bb247665836f3e735c638bc5abe09b60ce629212",
+          "seed": 3809643611
+        },
+        {
+          "denoise": 0.55,
+          "evaluation": "a7e38e66cf563d5d5da7dc0cd5b43fdd3b1cb64cb267a9ce875365bfb802a28e",
+          "failures": [
+            "raw.png: possible third foot across 21 rows"
+          ],
+          "pass": false,
+          "render": "6465eb0ba01a800d1314eff7622985cf97e6af9c86f3126498617497fe356b1d",
+          "result_sha256": "6bcba76ee7c8ff7535074dbf819533d676a674f34e8dce512cc772e61b1f0bda",
+          "seed": 3809643574
+        },
+        {
+          "denoise": 0.55,
+          "evaluation": "fd88eb9ccba7170851274aa2f52179053cca759f582f320ef576d682ecb0077d",
+          "failures": [
+            "raw.png: possible third foot across 21 rows"
+          ],
+          "pass": false,
+          "render": "20836a29d23f7e89faca2d40b96b81874278157dbc6dc682b2367f0a3c9d66a3",
+          "result_sha256": "e9915bf62bf39becabc3c511cfa2ca452a3ab558e02af0b2ef30e67eecf8e50c",
+          "seed": 3809643648
+        }
+      ],
+      "front": [
+        {
+          "denoise": 0.64,
+          "evaluation": "d792e53539fcad35afc8703a6f9beb6cc81e92a5bd530921bf1ce9477545e345",
+          "failures": [],
+          "pass": true,
+          "render": "a8170938eb77564e08134c1f98c49bbebb79c0d9985f99f79c7822fe2059ec66",
+          "result_sha256": "e40115ec81e4b443d41e6a7b8dc447f1b8082a772ef1b5fa054d05275b6f0139",
+          "seed": 3809643685
+        }
+      ],
+      "iso_front": [
+        {
+          "denoise": 0.86,
+          "evaluation": "9b2f288710f64885c3991e7df6d4412149b2a8cf6a9e922c22a07fb727d9bdc1",
+          "failures": [
+            "raw.png: possible third foot across 26 rows",
+            "raw.png: silhouette height 433px outside tolerance of 338px pose guide",
+            "raw.png: studio-gray halo bleed 6.6% exceeds 2%"
+          ],
+          "pass": false,
+          "render": "40363b50756e5dbd8e8fd1154a326d01ed311beac96dc8983ca1f893a5b4fa1f",
+          "result_sha256": "cc93de40d82a2f52393e4650c4c27d4b0a49106d8287bdcad2b92257b140e0c3",
+          "seed": 3809643574
+        },
+        {
+          "denoise": 0.68,
+          "evaluation": "687b4b0711b1c4a04c17720bfcf9575af0a705afa55601b966af77293cbc9f57",
+          "failures": [
+            "raw.png: possible third foot across 17 rows",
+            "raw.png: silhouette height 374px outside tolerance of 338px pose guide"
+          ],
+          "pass": false,
+          "render": "299abf2d4565d0fbff7b3302812d571cd88e555ba22f442d02a7668a577d3435",
+          "result_sha256": "13b7b932931eaacf7701e93838864a2f2756d7e3eb6c1b1a30c95e91caa6dc79",
+          "seed": 3809643574
+        },
+        {
+          "denoise": 0.64,
+          "evaluation": "608c67c96c61138948ca36869354dd93fba2f2734eb9e20ea6834c1d4f8fabca",
+          "failures": [
+            "raw.png: silhouette height 400px outside tolerance of 338px pose guide"
+          ],
+          "pass": false,
+          "render": "dbed103ad40312e23ec8ad0790c2536395fcd15bb0d78c676492a8d0c5c21261",
+          "result_sha256": "0a0d72f940099bcb2f5657c1174d719ec4f3ebeebaa230a2538e455bebdcb35c",
+          "seed": 3809643611
+        },
+        {
+          "denoise": 0.55,
+          "evaluation": "4a5ef9ca4deaf4c15323a14e23dd16f014a61f63fb771e8964fdfa15298e384d",
+          "failures": [],
+          "pass": true,
+          "render": "fff42c271dd2f2f6304da52b01a4065ca27f1c2ec39ed838280c58eee1bdbf90",
+          "result_sha256": "fbd4257464ae13f7a10b68cd0e649e80159225e4decb349180a83ca81b5a7381",
+          "seed": 3809643574
+        }
+      ],
+      "iso_rear": [
+        {
+          "denoise": 0.7,
+          "evaluation": "a8afa19a22f2f7dba2419fd65d534600cdeb412c0051cbdbabd794b0effc008a",
+          "failures": [
+            "raw.png: possible third foot across 22 rows"
+          ],
+          "pass": false,
+          "render": "f281cb3894c3ca303a9014b8f9d90bb380013a2b2fa91e9488d366788191fe02",
+          "result_sha256": "e7253e9a2d3f102b0bc0d1c1f51561e36bc9fb5aa7ae517ff57e102e6a9b5763",
+          "seed": 3809643574
+        },
+        {
+          "denoise": 0.68,
+          "evaluation": "56a04c7585ae8d069ddf93cf50189e5aa7f11e9fabf9d935fe0fb5ca04702f31",
+          "failures": [
+            "raw.png: possible third foot across 22 rows"
+          ],
+          "pass": false,
+          "render": "4eecbbbb458d1d014c751b358406cbdc3d1b166ba6a388589b1eeeeb4dbf8e2f",
+          "result_sha256": "3d44700f76f83263460b9333e935878ff581c2f143097e6f2e89caedd6ce956b",
+          "seed": 3809643574
+        },
+        {
+          "denoise": 0.64,
+          "evaluation": "289409fa7d0ae0bc8765cdffae23cc37d56614acd4d0928ef1240f5bb826ae01",
+          "failures": [],
+          "pass": true,
+          "render": "bf33b6ce267bc1ad1ee62630238bde2e02fb98e0c6f8497e3beca0509d2d87bd",
+          "result_sha256": "76166767e5343a5a01ac205424003d28b217556dc5fa520fce82082202467258",
+          "seed": 3809643611
+        }
+      ],
+      "side": [
+        {
+          "denoise": 0.68,
+          "evaluation": "193d27888920fd01c84ed01c62827e626534e8af49dcd2d2e577f8eca871da34",
+          "failures": [],
+          "pass": true,
+          "render": "b8200c47e5b5b21183f381acfcd12446cc5a74d6d104fd6f36d446537c92e388",
+          "result_sha256": "b847152f3436e2dfca78c655b23cd7b083f3a2967d3e83c34685c497f1a14542",
+          "seed": 3809643574
+        }
+      ],
+      "walk_front_f1_contact_L": [],
+      "walk_front_f2_passing_L": [],
+      "walk_front_f3_contact_R": [],
+      "walk_front_f4_passing_R": [],
+      "walk_rear_f1_contact_L": [],
+      "walk_rear_f2_passing_L": [],
+      "walk_rear_f3_contact_R": [],
+      "walk_rear_f4_passing_R": []
+    },
+    "character": "nell",
+    "counts": {
+      "blocked": 8,
+      "candidates": 14,
+      "exhausted": 1,
+      "first_pass": 2,
+      "reached": 5,
+      "recovered": 2,
+      "requested": 13
+    },
+    "definition": "945497877b6e51c9346f31050975f07541a585e078748fbf3567a21fdb2e6c2e",
+    "guides": "253c5e4649e33f0c6a2a3740c8252b9e2e0a8fa5baef900c8ca964f9ddf3ac24",
+    "loops": {},
+    "manifest": null,
+    "seed": 3809643574,
+    "validator": "f99bf69914da276a474896397d6c81a1de3004a8f01044eaeeeb38abd525eac4"
+  },
+  "trials": [
+    {
+      "denoise": 0.64,
+      "evaluation": "d792e53539fcad35afc8703a6f9beb6cc81e92a5bd530921bf1ce9477545e345",
+      "failures": [],
+      "job": "front",
+      "keep": true,
+      "render": "a8170938eb77564e08134c1f98c49bbebb79c0d9985f99f79c7822fe2059ec66",
+      "result_sha256": "e40115ec81e4b443d41e6a7b8dc447f1b8082a772ef1b5fa054d05275b6f0139",
+      "seed": 3809643685
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Project Gray: Handoff
 
+**Blind production trial.** Read the [results and replay steps](tools/character_pipeline/trials/blind-01/README.md) before planning more character generation. Only Ivo passed technical validation. All three characters need art corrections. Keep Mara, Ivo and Nell as frozen examples. The saved images expose silver hair and mask loss during background removal, props counted as extra feet, a wrong-facing rear anchor and repeated walk poses.
+
 **Update, December 21, 2026.** Start with the [creator design](docs/character-creation.md) and [character pipeline](tools/character_pipeline/README.md). The point budget below is an earlier design. The new CLI builds mannequin guides, renders missing sprites on The Beast, checks the mattes and walk loops, and saves candidate sets for art review. Run `python -B tools/character_pipeline/bake.py bram tilda --verify` to check the current local sets offline. Inspect the review sheets for changes to props, hairstyle and gait. The game still uses its original placeholder. Follow [AGENTS.md](AGENTS.md) for gameplay sign-off.
 
 Status as of 2026-12-19. This file is for whoever picks up this project next, human or AI. Read it all before acting.

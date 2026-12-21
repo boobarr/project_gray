@@ -10,6 +10,7 @@ from bake import CACHE, assemble, candidates, identity, validate
 from build import compile_all, encoded
 from definition import PHASES, ROOT
 from guides import atomic, guide_request
+from score_trial import audit, blind_seed, counts, walk_checks
 from workstation import Workstation, workflow
 
 
@@ -30,6 +31,29 @@ class BakeTests(unittest.TestCase):
         self.assertEqual(before, guide_request(self.plan))
         self.plan["jobs"][0]["yaw"] += 10
         self.assertNotEqual(before, guide_request(self.plan))
+
+    def test_trial_accounts_for_retries_and_blocked_work(self):
+        accepted, rejected = {"pass": True}, {"pass": False}
+        attempts = {"one": [accepted], "two": [rejected, accepted],
+                    "three": [rejected, rejected], "four": []}
+        self.assertEqual(counts(attempts), {
+            "requested": 4, "reached": 3, "first_pass": 1, "recovered": 1,
+            "exhausted": 1, "blocked": 1, "candidates": 5})
+
+    def test_blind_trial_rejects_an_override_even_if_the_seed_matches(self):
+        for job in self.plan["jobs"]:
+            job["seed"] = blind_seed("example", "bram")
+            job["override"] = False
+        self.plan["jobs"][-1]["override"] = True
+        with self.assertRaisesRegex(ValueError, "frame override"):
+            audit(self.bram, "example")
+
+    def test_trial_does_not_count_a_skipped_loop(self):
+        sprites = {j["id"]: self.raw for j in self.plan["jobs"]}
+        failed = {"pass": False, "failures": ["duplicate"], "sequence": {}}
+        with patch("score_trial.validate", return_value=failed) as validator:
+            self.assertEqual(walk_checks(sprites, None, self.cache), {"front": failed})
+        validator.assert_called_once()
 
     def test_author_overrides_and_workflow(self):
         job = self.plan["jobs"][5]
