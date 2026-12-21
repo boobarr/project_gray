@@ -12,6 +12,7 @@ from artwork.measure import run, scan
 from artwork.review import compare, targets, ROSE
 from audit_props import SOURCES, publish, technical_checks
 from bake import VALIDATOR
+from bible import retake_map
 from build import compile_all, digest, encoded
 from definition import ROOT, read_json, require
 from guides import CACHE, atomic, png, sha
@@ -80,7 +81,9 @@ def evaluate(bundle, plan, inputs, sprites, report, geometry, masks, temp):
             "patches": patches, "checks": checks, "state": "EXPERIMENT_ONLY"}
 
 
-def audit(bundle, policy, *, trial=False, archive=None, wardrobe=None, pack=False, verify=False, sheet=False):
+def audit(bundle, policy, *, trial=False, archive=None, wardrobe=None, pack=False, verify=False, sheet=False,
+          retakes=None):
+    require(not retakes or not (trial or archive), "Retakes select cached walks only")
     name = bundle["profile"]["id"]
     plan = make_plan(bundle)
     if not wardrobe:
@@ -93,7 +96,8 @@ def audit(bundle, policy, *, trial=False, archive=None, wardrobe=None, pack=Fals
     with tempfile.TemporaryDirectory(dir=CACHE.parent) as tmp:
         temp = Path(tmp)
         report, geometry, masks = sources.layers(plan, wardrobe, temp)
-        inputs, sprites = (sources.unpack(archive, geometry, temp) if archive else sources.cached(bundle, policy))
+        inputs, sprites = (sources.unpack(archive, geometry, temp) if archive
+                           else sources.cached(bundle, policy, retakes))
         sources.validate(inputs, sprites, name, policy, plan, report)
         result = evaluate(bundle, plan, inputs, sprites, report, geometry, masks, temp)
         sources.validate(inputs, sprites, name, policy, plan, report)
@@ -112,6 +116,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("character")
     parser.add_argument("--policy", choices=("combined", "turnaround"), default="combined")
+    parser.add_argument("--retake", action="append", default=[], metavar="VIEW=N")
     data = parser.add_mutually_exclusive_group()
     data.add_argument("--trial", action="store_true", help="Use the pinned cutouts from this checkout")
     data.add_argument("--archive", type=Path, help="Replay an artwork ZIP made with --pack")
@@ -123,7 +128,7 @@ def main():
     try:
         bundle = {b["profile"]["id"]: b for b in compile_all()}[args.character]
         audit(bundle, args.policy, trial=args.trial, archive=args.archive, wardrobe=args.wardrobe,
-              pack=args.pack, verify=args.verify, sheet=args.sheet)
+              pack=args.pack, verify=args.verify, sheet=args.sheet, retakes=retake_map(args.retake))
     except (OSError, ValueError, KeyError, zipfile.BadZipFile) as error:
         print(f"Artwork comparison stopped: {error}", file=sys.stderr)
         return 1

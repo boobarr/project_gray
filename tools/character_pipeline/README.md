@@ -69,9 +69,41 @@ The [fittings catalog](fittings.json) maps all 28 visual choices to body locatio
 
 After changes to the catalog or rig, run `python -B tools/character_pipeline/test_fittings.py` with the isolated Godot studio available. It exercises every attachment on temporary legal character combinations, checks the projected landmarks for all 12 poses and makes no model requests.
 
+### Approve the walk references
+
+Every live fitted walk requires a verified book and a separate human decision on the selected inputs. This review works before the first walk exists. The [trial and review sheets](trials/references-01/README.md) show both blocked and reviewable cases. Start with the policy you intend to use. For a new character run the [wardrobe pass](#check-hair-clothing-and-accessories) first and add `--wardrobe PATH_TO_ZIP` to the review, approval, verification and live walk commands. The three trial characters default to their pinned layer archives.
+
+```powershell
+python -B tools/character_pipeline/reference_review.py mara --policy combined --sheet
+```
+
+Inspect `selected.png` and `review.json` under the printed `tools/out/bakes/reference_reviews/<id>/<review-id>/` directory. The top row shows the raw images used to generate the walk. The second row shows their cutouts. Check the face, hair, clothing, accessory count and anatomical side across views. Inspect every item listed under `inspect`, including uncalibrated details. A new appearance without a material profile leaves its visible surfaces for manual review. Hand checks still apply.
+
+- `BLOCKED` exits 2. Resolve the listed conflicts before approval. A different policy may omit a conflicting view. Review that policy separately.
+- `NEEDS_ART_REVIEW` means the automated screening found no blocking conflict on the selected route. The review command exits 0. The live gate remains closed.
+- Only after a human accepts the selected images, record their decision using the full review ID and reviewer name. Run the following commands with those values. Use `--withdraw` with the same ID and reviewer to permanently withdraw that packet. Keep the decision files with the review.
+
+```powershell
+python -B tools/character_pipeline/reference_review.py mara --policy combined --approve REVIEW_ID --reviewer "Reviewer name"
+python -B tools/character_pipeline/reference_review.py mara --policy combined --verify
+```
+
+The approval covers the exact book, raw and cutout hashes, ordered references for all eight phases, policy, fitted layers and measurement rules. A changed input or decision stops reuse. The live command repeats the checks before any walk submission and freezes the approved raw files for the run. A human decision is local project metadata. It does not approve a walk or a game asset.
+
+#### Replace a single A-pose
+
+Use a take number from 1 through 9999. The number determines a new seed. For side-specific temple and hip items, front and back retakes also specify the projected side. Reuse the same number to resume. The unchanged views come from cache. The new book is separate under `bibles/<id>/retakes/<digest>/`. Repeat `--retake VIEW=N` for multiple replacements, including any previous ones you want to retain.
+
+```powershell
+python -B tools/character_pipeline/bible.py ivo --live --retake a_back=1 --limit 2
+python -B tools/character_pipeline/reference_review.py ivo --policy turnaround --retake a_back=1 --sheet
+```
+
+The first command can submit new work. The retake worker checks the Windows RTX 5080 and waits up to three minutes for a free slot before the first upload. It rechecks the queue immediately before submission. Use `--cached` in place of `--live` to rebuild from completed local jobs. Carry the exact retake options through approval, the live walk, offline verification and `compare_art.py`. Omitting them selects the original book. Isometric references come from the standing design. A back retake cannot change an isometric view.
+
 ### Compare reference choices
 
-After inspecting the book, [check any held objects](#check-held-objects) before generating a walk experiment. It cannot replace a normal candidate set.
+After [reference approval](#approve-the-walk-references), generate a fitted walk experiment. The example assumes an approved combined review for Mara.
 
 ```powershell
 python -B tools/character_pipeline/bible.py mara --walks --live --limit 24 --sheets
@@ -93,7 +125,7 @@ For characters carrying an object, run the offline check against a verified bibl
 python -B tools/character_pipeline/audit_props.py nell --references --policy turnaround
 ```
 
-`bible.py --live --walks` repeats this check after the turnaround stage, before the first fitted walk job. It stops with exit 1 if a selected view lacks a projected hand, the hands overlap in profile, the item has no detector, or the expected prop lacks clear evidence on the assigned side. The current combined policy uses both unprojected isometric views and an overlapping profile. It will stop for characters carrying items. Try the matching A-pose policy after inspecting those views. Characters with free hands follow the existing route. Historical `--cached` and `--verify` runs remain available. The original `bake.py` control pipeline is unchanged.
+`bible.py --live --walks` repeats this check after the turnaround stage, before the first fitted walk job. It stops with exit 1 if a selected view lacks a projected hand, the hands overlap in profile, the item has no detector, or the expected prop lacks clear evidence on the assigned side. The current combined policy uses both unprojected isometric views and an overlapping profile. It will stop for characters carrying items. Try the matching A-pose policy after inspecting those views. All characters also need reference approval. Historical `--cached` and `--verify` runs remain available. The original `bake.py` control pipeline is unchanged.
 
 Once a fitted walk exists, run the audit for that policy. Use `--policy both` only when both experiments exist.
 

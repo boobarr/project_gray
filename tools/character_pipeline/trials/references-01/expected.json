@@ -1,0 +1,95 @@
+{
+  "archive": "1d0b56ce38dd695f93c9d6b030c068d7177f055cf9d86fdfa4318599b0322aa7",
+  "outcomes": {
+    "ivo-retake/combined": {
+      "bible": "575430639bcbc66fe29cb085bfb728fbc4749b7d8d5d41bdf411f96edb6bd02d",
+      "blocked": [
+        "iso_front"
+      ],
+      "id": "901743152e510a70cd3ef3b2bfb62efefe69fc8dc838014a000edf89232d0bb2",
+      "state": "BLOCKED"
+    },
+    "ivo-retake/turnaround": {
+      "bible": "575430639bcbc66fe29cb085bfb728fbc4749b7d8d5d41bdf411f96edb6bd02d",
+      "blocked": [],
+      "id": "8c7da234c2f6c493cee6ad99b3dbe4ff12193a032f0b1ece567c34afeea217e5",
+      "state": "NEEDS_ART_REVIEW"
+    },
+    "ivo/combined": {
+      "bible": "a424ba6ffd3f68392f09e8f060868601cc5af2939dff659b896d120216bd8137",
+      "blocked": [
+        "a_back",
+        "iso_front"
+      ],
+      "id": "ef58ffc2c12a72d9f10d5158ed45de89b362b9973559fe62fd0e6546d912f85b",
+      "state": "BLOCKED"
+    },
+    "ivo/turnaround": {
+      "bible": "a424ba6ffd3f68392f09e8f060868601cc5af2939dff659b896d120216bd8137",
+      "blocked": [
+        "a_back"
+      ],
+      "id": "60d2486927043f50092a1fd3918f0672f3f12c4f96ce18a84c428348b664b244",
+      "state": "BLOCKED"
+    },
+    "mara/combined": {
+      "bible": "49b8f0c2b2df17db58dd71cc019356e4f77dcc9ba994f7c2d3b3584ac2895677",
+      "blocked": [],
+      "id": "6f6d07dd2afeccbc44a903ac83786fc5812aed05e728b9574792836984c02f2d",
+      "state": "NEEDS_ART_REVIEW"
+    },
+    "mara/turnaround": {
+      "bible": "49b8f0c2b2df17db58dd71cc019356e4f77dcc9ba994f7c2d3b3584ac2895677",
+      "blocked": [],
+      "id": "80db159db3d3f7483a633ad56067a6dd1069d1641cde8ac9faa3eec733525fb9",
+      "state": "NEEDS_ART_REVIEW"
+    },
+    "nell-retake/combined": {
+      "bible": "2eee391a3de7fc7e0de8074ed0f4703dc94e0ba42e5e1a540c1e85113916512b",
+      "blocked": [
+        "a_right",
+        "iso_front",
+        "iso_rear"
+      ],
+      "id": "e4ccb52e03d6fd4b7af2a6c0c31855c5252cf5b0b2cf43bf92b8801a317fc7c6",
+      "state": "BLOCKED"
+    },
+    "nell-retake/turnaround": {
+      "bible": "2eee391a3de7fc7e0de8074ed0f4703dc94e0ba42e5e1a540c1e85113916512b",
+      "blocked": [],
+      "id": "7eb1f6c42f9d24e2e81e6ade80359fc8e7dbf576e569050fced39b4be3414633",
+      "state": "NEEDS_ART_REVIEW"
+    },
+    "nell/combined": {
+      "bible": "7a9102445524d70fb0f7c8c9ff0c8f90a95e5d5b1b600f429af07b5b4db61a9e",
+      "blocked": [
+        "a_back",
+        "a_right",
+        "iso_front",
+        "iso_rear"
+      ],
+      "id": "d2a78485450391df67408fe517566b2f97c69cc1e8a5ce1d7d2f29282dd7020c",
+      "state": "BLOCKED"
+    },
+    "nell/turnaround": {
+      "bible": "7a9102445524d70fb0f7c8c9ff0c8f90a95e5d5b1b600f429af07b5b4db61a9e",
+      "blocked": [
+        "a_back"
+      ],
+      "id": "ae156a870e9bd9e79902d5de329bdde6bfe84e707ee4abbf3bbcd1f3f88165a3",
+      "state": "BLOCKED"
+    }
+  },
+  "reviews": {
+    "ivo-retake/combined": "4147fbb92087a54aca1542b634542ce4367aa977d8ef603e845e95314ae72721",
+    "ivo-retake/turnaround": "1c8820d81726147f45de96a0aa0ffb64820581ccb22a6a7005b76e8dcbae38b8",
+    "ivo/combined": "edd4c296933f052fa1646c1d54e690b7c1a1cd031fa2a0aef2d0d32618631857",
+    "ivo/turnaround": "02107e8b8192d7cc65d6d68acf7ec32959a033c7a86b498a25cb3b1a6617b832",
+    "mara/combined": "cd738631b130347dd932a393d26d03be9aa1289994161c7d5ee8b782d785be06",
+    "mara/turnaround": "b34243028db7c307b08d402fc940a941b2663468ad96564d9b7c30835b43133b",
+    "nell-retake/combined": "72050a2ab7bc281337b136107f8e2a755d59b472139fb22e1d8789aea7b9e0d0",
+    "nell-retake/turnaround": "91a6195f1eec43eb57d8e02e77b785a32de9c7a3d4091a087b1e26ffa7b8ab2d",
+    "nell/combined": "15f9a783938caa6193e1e40157ab0a5975292156b03d2fc165cb387eb787a668",
+    "nell/turnaround": "d89c7d70a944e813870f06494ed377633267bc4ba2918276f0a22ab20ad86870"
+  }
+}

@@ -1,0 +1,524 @@
+{
+  "blocked": [],
+  "inputs": {
+    "bible": "49b8f0c2b2df17db58dd71cc019356e4f77dcc9ba994f7c2d3b3584ac2895677",
+    "character": "mara",
+    "images": {
+      "a_back": {
+        "cutout": "044ced656a2e3971c2d6fa40b2f89382020ba79b846b66aae830d6c085bb31cc",
+        "raw": "aca5499dfad71365d52d9b9c914dfe3d0a8d57e094acd185392d5c610707d8c6"
+      },
+      "a_front": {
+        "cutout": "7b5700d4a7ba327e9c4efe0ddadbfd33a0929b66f287cb43c5ef2e51ed39df8b",
+        "raw": "d5a47f3c7e40786744069e740d684d8a55e937f317063b8c2d5190ed816fca7f"
+      },
+      "a_left": {
+        "cutout": "93638ebb206716b656f617aab5a7744bb313816feb7bac23a5821ab9efdcc785",
+        "raw": "afe5feb42369cdffee7b8108e850012208c97ba7fb4e32eba1b08a50e763e416"
+      },
+      "a_right": {
+        "cutout": "ba936801e38a28b6a93c3be073a91a909894dcfb3a3bbd96d8867f663ad888fa",
+        "raw": "018b57f64738da015fb50c5ab812c45d0b996c0104b1ec93da63a33c488e8665"
+      },
+      "iso_front": {
+        "cutout": "dfff81362e18168ee8b274e1f83a6780eb31f6931c3d94d5511b105375c97cf6",
+        "raw": "0a0cbec04ef5da2951e1fe100798469adc8eb0ec530eac22c1cedb2486d89209"
+      },
+      "iso_rear": {
+        "cutout": "2751eff06dcd83b724abbe6c961b22eda126afbf01e4bdf805da343fbd3c95b0",
+        "raw": "8d17195254e60ef7f3ba9c7f6ffe400e76af6bf0469593c1b422d9b92eaca40b"
+      }
+    },
+    "plan": "759e5a46f263a57d6cf545decf09eb39f81013b36eb42a84f77350c65926325a",
+    "retakes": {},
+    "rules": {
+      "artwork/Art.cs": "cdd6411faec5287f21c4211125e3f0dc3e59fa4595069effd99d319b8c5ff998",
+      "artwork/measure.ps1": "950dba0332bb50440c3757e835e3d9bfc387f320d5fa71ad9ecd766668d8c921",
+      "artwork/measure.py": "5698aabc19f12bb59f3cbf5d0c43b281409fb76122776dd8b6c4b9042d086f32",
+      "artwork/review.py": "9d32fbdccac496c821301b3016b7995ad99f25e3e144f38c25dee01bb2258225",
+      "artwork/sources.py": "fc2ec05eb2acc7625ea4e42d8cbc2ca5ac9ba63ed2e617abc56e40f866be93e1",
+      "attachments/HandProps.cs": "58889f7e9e786f8290ac596454f47673654d882df825c759ac6cf4e6b8a89695",
+      "attachments/probe.ps1": "f6efc327d0f408b57500667628e61f56ac0368ea5cec1153ebe7e0d20cfc9fdf",
+      "hand_props.py": "dc8eece8dbe231e34c12e3f38f474c5ce5d081a9b31b786f3c9f558cf87c3600",
+      "reference_review.py": "a89ced0be84cc94f741ad89b19556f1ab4ccd979420962a67a3a038db9796e83",
+      "visibility/Measure.cs": "7dfed1cdab95fd1d0ca4d1c1da82207e82522299488595004484721289b23f0d",
+      "visibility/compare.py": "d43d031d306a24b723e9ae2cb7c0445255c578b042bf2126fdc94eebf7da68ca",
+      "visibility/wardrobe.py": "2c0420abc6424847b238124ff962499c8e5a54642133ece1e8d4cab9e3a6b0b0",
+      "visibility_pass.py": "b1671502eda20d5c838b57a523a25eaed39c48a0ba34cbe90206921933558023",
+      "workstation.py": "738586c678c8a54bea2949171aa06a72057a00de2d881b22b1dbcbfcc3393a09"
+    },
+    "wardrobe": "a92db2fedf1e85ae194b12f091af2cd4dd39ac1ffebaeffde869bab953278662"
+  },
+  "policy": "combined",
+  "routes": {
+    "walk_front_f1_contact_L": [
+      "iso_front",
+      "a_front",
+      "a_right"
+    ],
+    "walk_front_f2_passing_L": [
+      "iso_front",
+      "a_front",
+      "a_right"
+    ],
+    "walk_front_f3_contact_R": [
+      "iso_front",
+      "a_front",
+      "a_right"
+    ],
+    "walk_front_f4_passing_R": [
+      "iso_front",
+      "a_front",
+      "a_right"
+    ],
+    "walk_rear_f1_contact_L": [
+      "iso_rear",
+      "a_back",
+      "a_right"
+    ],
+    "walk_rear_f2_passing_L": [
+      "iso_rear",
+      "a_back",
+      "a_right"
+    ],
+    "walk_rear_f3_contact_R": [
+      "iso_rear",
+      "a_back",
+      "a_right"
+    ],
+    "walk_rear_f4_passing_R": [
+      "iso_rear",
+      "a_back",
+      "a_right"
+    ]
+  },
+  "state": "NEEDS_ART_REVIEW",
+  "views": {
+    "a_back": {
+      "conflicts": {},
+      "inspect": [
+        "daisy_chain"
+      ],
+      "measurements": {
+        "daisy_chain": {
+          "box": [
+            300,
+            370,
+            310,
+            384
+          ],
+          "overlap": 0.0,
+          "pixels": 72,
+          "projected": [
+            196,
+            350,
+            310,
+            367
+          ],
+          "status": "partial_view",
+          "visibility": 0.34255
+        },
+        "hair": {
+          "area": 0.08526,
+          "box": [
+            195,
+            196,
+            312,
+            274
+          ],
+          "overlap": 0.9401,
+          "pixels": 7121,
+          "projected": [
+            203,
+            195,
+            303,
+            262
+          ],
+          "status": "reference",
+          "visibility": 0.99354
+        },
+        "knotted_red_scarf": {
+          "box": [
+            200,
+            282,
+            308,
+            315
+          ],
+          "overlap": 0.1981,
+          "pixels": 2132,
+          "projected": [
+            207,
+            273,
+            299,
+            299
+          ],
+          "status": "consistent",
+          "visibility": 0.69493
+        },
+        "skirt": {
+          "area": 0.12729,
+          "box": [
+            178,
+            353,
+            332,
+            443
+          ],
+          "overlap": 0.8617,
+          "pixels": 10631,
+          "projected": [
+            188,
+            369,
+            318,
+            427
+          ],
+          "status": "reference",
+          "visibility": 0.82935
+        },
+        "top": {
+          "area": 0.10986,
+          "box": [
+            163,
+            288,
+            347,
+            392
+          ],
+          "overlap": 0.542,
+          "pixels": 9176,
+          "projected": [
+            152,
+            285,
+            354,
+            376
+          ],
+          "status": "reference",
+          "visibility": 0.75538
+        }
+      },
+      "selected": true
+    },
+    "a_front": {
+      "conflicts": {},
+      "inspect": [
+        "daisy_chain"
+      ],
+      "measurements": {
+        "daisy_chain": {
+          "box": [
+            235,
+            367,
+            247,
+            379
+          ],
+          "overlap": 0.0509,
+          "pixels": 45,
+          "projected": [
+            195,
+            349,
+            309,
+            365
+          ],
+          "status": "partial_view",
+          "visibility": 0.33806
+        },
+        "hair": {
+          "area": 0.05823,
+          "box": [
+            185,
+            193,
+            317,
+            253
+          ],
+          "overlap": 0.95,
+          "pixels": 4965,
+          "projected": [
+            202,
+            192,
+            302,
+            241
+          ],
+          "status": "reference",
+          "visibility": 0.80964
+        },
+        "knotted_red_scarf": {
+          "box": [
+            205,
+            263,
+            310,
+            335
+          ],
+          "overlap": 0.0875,
+          "pixels": 1695,
+          "projected": [
+            207,
+            273,
+            297,
+            319
+          ],
+          "status": "consistent",
+          "visibility": 0.81642
+        },
+        "skirt": {
+          "area": 0.10024,
+          "box": [
+            177,
+            352,
+            334,
+            430
+          ],
+          "overlap": 0.9668,
+          "pixels": 8547,
+          "projected": [
+            187,
+            368,
+            317,
+            425
+          ],
+          "status": "reference",
+          "visibility": 0.81156
+        },
+        "top": {
+          "area": 0.12309,
+          "box": [
+            165,
+            268,
+            348,
+            392
+          ],
+          "overlap": 0.5528,
+          "pixels": 10495,
+          "projected": [
+            152,
+            284,
+            352,
+            376
+          ],
+          "status": "reference",
+          "visibility": 0.71804
+        }
+      },
+      "selected": true
+    },
+    "a_left": {
+      "conflicts": {},
+      "inspect": [
+        "daisy_chain",
+        "knotted_red_scarf"
+      ],
+      "measurements": {
+        "daisy_chain": {
+          "box": [
+            211,
+            347,
+            217,
+            359
+          ],
+          "overlap": 0.0555,
+          "pixels": 38,
+          "projected": [
+            200,
+            336,
+            295,
+            357
+          ],
+          "status": "profile_review",
+          "visibility": 0.21334
+        },
+        "hair": {
+          "area": 0.05274,
+          "box": [
+            198,
+            178,
+            300,
+            254
+          ],
+          "overlap": 0.8249,
+          "pixels": 4971,
+          "projected": [
+            201,
+            177,
+            299,
+            242
+          ],
+          "status": "reference",
+          "visibility": 0.97646
+        },
+        "knotted_red_scarf": {
+          "box": [
+            210,
+            264,
+            304,
+            319
+          ],
+          "overlap": 0.3384,
+          "pixels": 1404,
+          "projected": [
+            202,
+            260,
+            288,
+            303
+          ],
+          "status": "profile_review",
+          "visibility": 0.74008
+        },
+        "skirt": {
+          "area": 0.06557,
+          "box": [
+            188,
+            336,
+            326,
+            421
+          ],
+          "overlap": 0.6996,
+          "pixels": 6180,
+          "projected": [
+            184,
+            352,
+            318,
+            418
+          ],
+          "status": "reference",
+          "visibility": 0.7177
+        },
+        "top": {
+          "area": 0.0747,
+          "box": [
+            188,
+            282,
+            315,
+            384
+          ],
+          "overlap": 0.7561,
+          "pixels": 7040,
+          "projected": [
+            200,
+            279,
+            295,
+            368
+          ],
+          "status": "reference",
+          "visibility": 0.61719
+        }
+      },
+      "selected": false
+    },
+    "a_right": {
+      "conflicts": {},
+      "inspect": [
+        "daisy_chain",
+        "knotted_red_scarf"
+      ],
+      "measurements": {
+        "daisy_chain": {
+          "box": [
+            311,
+            335,
+            317,
+            342
+          ],
+          "overlap": 0.0,
+          "pixels": 20,
+          "projected": [
+            204,
+            330,
+            303,
+            352
+          ],
+          "status": "profile_review",
+          "visibility": 0.21334
+        },
+        "hair": {
+          "area": 0.04489,
+          "box": [
+            203,
+            166,
+            302,
+            246
+          ],
+          "overlap": 0.745,
+          "pixels": 4539,
+          "projected": [
+            200,
+            166,
+            302,
+            234
+          ],
+          "status": "reference",
+          "visibility": 0.97646
+        },
+        "knotted_red_scarf": {
+          "box": [
+            219,
+            255,
+            309,
+            306
+          ],
+          "overlap": 0.3318,
+          "pixels": 895,
+          "projected": [
+            212,
+            252,
+            301,
+            290
+          ],
+          "status": "profile_review",
+          "visibility": 0.71682
+        },
+        "skirt": {
+          "area": 0.06469,
+          "box": [
+            194,
+            331,
+            322,
+            420
+          ],
+          "overlap": 0.7802,
+          "pixels": 6542,
+          "projected": [
+            180,
+            347,
+            320,
+            415
+          ],
+          "status": "reference",
+          "visibility": 0.7177
+        },
+        "top": {
+          "area": 0.06879,
+          "box": [
+            202,
+            264,
+            319,
+            379
+          ],
+          "overlap": 0.7203,
+          "pixels": 6956,
+          "projected": [
+            204,
+            272,
+            303,
+            363
+          ],
+          "status": "reference",
+          "visibility": 0.6306
+        }
+      },
+      "selected": true
+    },
+    "iso_front": {
+      "conflicts": {},
+      "inspect": [
+        "isometric view without exact depth"
+      ],
+      "measurements": {},
+      "selected": true
+    },
+    "iso_rear": {
+      "conflicts": {},
+      "inspect": [
+        "isometric view without exact depth"
+      ],
+      "measurements": {},
+      "selected": true
+    }
+  }
+}

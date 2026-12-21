@@ -124,7 +124,37 @@ def save_frames(folder, names, sprites, verify):
     return hashes
 
 
-def run(bundle, ws, *, walks=False, verify=False, policy="combined"):
+def retake_map(values):
+    retakes = {}
+    for value in values:
+        key, _, number = value.partition("=")
+        require(key in VIEWS and key not in retakes and number.isascii() and number.isdecimal()
+                and 1 <= int(number) <= 9999, "Use a unique A-pose and take number, e.g. a_back=1")
+        retakes[key] = int(number)
+    return retakes
+
+
+def retake_job(job, plan, number):
+    require(job["id"] in VIEWS and 1 <= number <= 9999, "Invalid retake")
+    prompt = job["prompt"]
+    if job["id"] in ("a_front", "a_back"):
+        for item, slot in plan["fittings"]["items"].items():
+            if slot not in ("right_hip", "right_temple", "left_hip", "left_temple"):
+                continue
+            right = slot.startswith("right") == (job["id"] == "a_back")
+            side = "right" if right else "left"
+            label = item.replace("_", " ")
+            prompt = prompt.replace(label + " at " + slot.replace("_", " "),
+                                    f"exactly one {label} at {slot.replace('_', ' ')} on the viewer's {side} only")
+    return dict(job, prompt=prompt, seed=(job["seed"] + 1009 * number) % (2**53))
+
+
+def run(bundle, ws, *, walks=False, verify=False, policy="combined", retakes=None, wardrobe=None):
+    retakes = retakes or {}
+    live_walk = walks and not ws.offline
+    # A live walk may not generate a replacement during preflight. A targeted
+    # retake can only submit the requested A-pose(s).
+    reader = Workstation(0, offline=True) if live_walk or retakes else ws
     base = baseline(bundle)
     data = read_json(base)
     name = data["character"]
@@ -143,6 +173,10 @@ def run(bundle, ws, *, walks=False, verify=False, policy="combined"):
                  "fittings": plan["fittings"], "validator": data["provenance"]["validator"],
                  "views": {}, "design_inputs": {k: png(p) for k, p in sources.items()}}
     jobs = {job["id"]: job for job in plan["jobs"]}
+    if retakes:
+        reference["retakes"] = retakes
+        for key, number in retakes.items():
+            jobs[key] = retake_job(jobs[key], plan, number)
     with tempfile.TemporaryDirectory(dir=CACHE) as tmp:
         identity = Path(tmp) / "identity.json"
         atomic(identity, encoded(data["identity"]))
@@ -152,24 +186,29 @@ def run(bundle, ws, *, walks=False, verify=False, policy="combined"):
             if key in VIEWS:
                 match = Path(tmp) / (key + ".json")
                 atomic(match, encoded(view_identity(data, key)))
-            return select(bundle, plan, jobs[key], ws, guides[key], heights[key], landmarks[key], match,
-                          reference["validator"], sources, sprites, verify, policy)
+            frozen = key in VIEWS and (live_walk or (retakes and key not in retakes))
+            return select(bundle, plan, jobs[key], reader if frozen else ws, guides[key], heights[key],
+                          landmarks[key], match, reference["validator"], sources, sprites,
+                          verify or (live_walk and key in VIEWS), policy)
 
         for key in VIEWS:
             reference["views"][key] = evaluate(key)
         ready = all(k in sources for k in VIEWS)
         reference["state"] = "AWAITING_ART_REVIEW" if ready else "INCOMPLETE"
-        folder = CACHE / "bibles" / name / digest(reference)
-        reference["frames"] = save_frames(folder, [*VIEWS, "iso_front", "iso_rear"], sprites, verify)
-        bible = record(folder, "bible.json", reference, verify)
+        root = CACHE / "bibles" / name
+        folder = (root / "retakes" if retakes else root) / digest(reference)
+        reference["frames"] = save_frames(folder, [*VIEWS, "iso_front", "iso_rear"], sprites, verify or live_walk)
+        bible = record(folder, "bible.json", reference, verify or live_walk)
         print(f"{reference['state']} {bible}", flush=True)
         if not walks or not ready:
             return bible, ready
 
-        # Historical comparisons remain reproducible. Screen all selected
-        # references before the first live walk job, including rear views.
-        if not ws.offline:
+        # Check both directions before the first live job, then condition
+        # every phase on private copies of the approved bytes.
+        if live_walk:
+            from reference_review import authorize
             check_references(plan, sprites, landmarks, heights, policy, Path(tmp))
+            sources.update(authorize(bundle, bible, policy, wardrobe, Path(tmp)))
 
         test = {"character": name, "bible": sha(bible), "policy": policy, "walks": {}}
         for side in DIRECTIONS:
@@ -198,19 +237,29 @@ def main():
     mode.add_argument("--verify", action="store_true")
     mode.add_argument("--cached", action="store_true", help="Build records offline from completed cached renders")
     parser.add_argument("--walks", action="store_true", help="Also evaluate experimental walks")
+    parser.add_argument("--retake", action="append", default=[], metavar="VIEW=N",
+                        help="Replace only a named A-pose in a separate book. Repeat for more views.")
+    parser.add_argument("--wardrobe", type=Path, help="Matching visibility ZIP for live walk approval")
     parser.add_argument("--policy", choices=("combined", "turnaround"), default="combined",
                         help="Use three views or only the facing-matched A-pose to condition each walk frame")
     parser.add_argument("--sheets", action="store_true", help="Write turnaround, detail and comparison sheets")
     parser.add_argument("--compare", action="store_true", help="Include an existing verified control walk in sheets")
     parser.add_argument("--limit", type=int, default=24, help="Maximum new submissions across all characters")
     args = parser.parse_args()
-    ws = Workstation(args.limit if args.live else 0, offline=not args.live)
+    if args.live and args.retake and not args.walks:
+        from retake_worker import RetakeWorker
+        ws = RetakeWorker(args.limit)
+    else:
+        ws = Workstation(args.limit if args.live else 0, offline=not args.live)
     try:
         catalog = {b["profile"]["id"]: b for b in compile_all()}
         require(args.limit >= 0 and set(args.characters) <= catalog.keys(), "Unknown character or invalid limit")
         require(not (args.guides and (args.walks or args.sheets)), "Guide mode only renders mannequins")
         require(not args.compare or args.sheets and args.walks, "Comparison requires --walks and --sheets")
         require(args.walks or args.policy == "combined", "Choose a reference policy with --walks")
+        retakes = retake_map(args.retake)
+        require(not retakes or not args.guides, "Retakes reuse the original guides")
+        require(not args.wardrobe or (args.live and args.walks), "Use --wardrobe with --live --walks")
         rows, titles = [], []
         complete = True
         for name in dict.fromkeys(args.characters):
@@ -220,7 +269,8 @@ def main():
                 render_guides(make_plan(bundle))
             else:
                 control = baseline(bundle, standing=False).parent if args.compare else None
-                path, ok = run(bundle, ws, walks=args.walks, verify=args.verify, policy=args.policy)
+                path, ok = run(bundle, ws, walks=args.walks, verify=args.verify, policy=args.policy,
+                               retakes=retakes, wardrobe=args.wardrobe)
                 if args.sheets:
                     titles.append(bundle["profile"]["name"])
                     rows.append(boards(titles[-1], path, control))

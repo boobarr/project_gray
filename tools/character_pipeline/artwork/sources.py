@@ -30,8 +30,8 @@ def layers(plan, archive, temp):
     return report, poses, masks
 
 
-def cached(bundle, policy):
-    walk, ready = run(bundle, Workstation(0, offline=True), verify=True, walks=True, policy=policy)
+def cached(bundle, policy, retakes=None):
+    walk, ready = run(bundle, Workstation(0, offline=True), verify=True, walks=True, policy=policy, retakes=retakes)
     require(ready, f"Incomplete walk {walk}")
     book = walk.parents[2] / "bible.json"
     base, steps = read_json(book), read_json(walk)
