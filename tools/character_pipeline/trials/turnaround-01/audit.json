@@ -1,0 +1,282 @@
+[
+  {
+    "baseline": {
+      "candidates": 12,
+      "first_pass": 5
+    },
+    "bible": "525e3e32e76d3a2b8400c2a8be66ce0d40f32c55bd1608d5f03055ad6ac3a102",
+    "design": "7e0879e46b41c387ec49e2c79f817448686ebb1c971470f98075cb45282a5ed9",
+    "loop_metrics": {
+      "front": {
+        "failures": [],
+        "pass": true,
+        "sequence": {
+          "foot_jitter_px": 0,
+          "height_drift": 0.1075,
+          "motion_deltas": [
+            0.2604,
+            0.1627,
+            0.2723,
+            0.2741
+          ],
+          "opposite_deltas": [
+            0.3525,
+            0.1893
+          ]
+        }
+      },
+      "rear": {
+        "failures": [],
+        "pass": true,
+        "sequence": {
+          "foot_jitter_px": 0,
+          "height_drift": 0.1116,
+          "motion_deltas": [
+            0.3189,
+            0.1733,
+            0.1557,
+            0.3131
+          ],
+          "opposite_deltas": [
+            0.3859,
+            0.0902
+          ]
+        }
+      }
+    },
+    "name": "mara",
+    "policy": "combined",
+    "source_sha256": "ab7df0bdb7dd4ea2daf4d05bd49e323c053ca8db1e79be426686016f2d49b6e3",
+    "turnaround": {
+      "candidates": 5,
+      "first_pass": 3
+    },
+    "view_refs": {
+      "front": [
+        "iso_front",
+        "a_front",
+        "a_right"
+      ],
+      "rear": [
+        "iso_rear",
+        "a_back",
+        "a_right"
+      ]
+    },
+    "walk": {
+      "candidates": 9,
+      "first_pass": 7
+    },
+    "walks": "c0cb8e80015df59ca6acb40b730d9222c84b047bb7ea48443bc66d30523c016e",
+    "walks_sha256": "d0665ad47661edc32b8012eb313287af40d587730cb357bd0d374bfddb918925"
+  },
+  {
+    "baseline": {
+      "candidates": 8,
+      "first_pass": 8
+    },
+    "bible": "6fc8c75cee7a29291d530bac8b75d8b32720083b53c2ce67ff2bd4120cbf6aa0",
+    "design": "01e29d64143f62e6b39e24f35ff65ede66d0915956b2e6404943335936e2862f",
+    "loop_metrics": {
+      "front": {
+        "failures": [],
+        "pass": true,
+        "sequence": {
+          "foot_jitter_px": 0,
+          "height_drift": 0.0215,
+          "motion_deltas": [
+            0.4241,
+            0.4187,
+            0.4543,
+            0.3828
+          ],
+          "opposite_deltas": [
+            0.5467,
+            0.1095
+          ]
+        }
+      },
+      "rear": {
+        "failures": [],
+        "pass": true,
+        "sequence": {
+          "foot_jitter_px": 0,
+          "height_drift": 0.0385,
+          "motion_deltas": [
+            0.4506,
+            0.5769,
+            0.5013,
+            0.4243
+          ],
+          "opposite_deltas": [
+            0.5945,
+            0.4448
+          ]
+        }
+      }
+    },
+    "name": "ivo",
+    "policy": "combined",
+    "source_sha256": "48c022f65c56de1e83e293ce65d5261de1ca30ce2fd328a2c0ef3486c8b02704",
+    "turnaround": {
+      "candidates": 4,
+      "first_pass": 4
+    },
+    "view_refs": {
+      "front": [
+        "iso_front",
+        "a_front",
+        "a_right"
+      ],
+      "rear": [
+        "iso_rear",
+        "a_back",
+        "a_right"
+      ]
+    },
+    "walk": {
+      "candidates": 8,
+      "first_pass": 8
+    },
+    "walks": "37b9a2c74718b8728c8f20cf69f2ce22ef019ca9fef6cbdae6f641876a6acd38",
+    "walks_sha256": "db6837a78402eef7c946ba61454f274572aa07af77860cc2650581690cd1d8aa"
+  },
+  {
+    "baseline": {
+      "candidates": 10,
+      "first_pass": 7
+    },
+    "bible": "f99d5d8de30d732bab1da18aca64d06b0e969637986dcb98c09f648841937c68",
+    "design": "a8b63dafc634b8f0b3fa17269b582c545a656d05b248c463ca6da7d6f38ae5bb",
+    "loop_metrics": {
+      "front": {
+        "failures": [],
+        "pass": true,
+        "sequence": {
+          "foot_jitter_px": 0,
+          "height_drift": 0.0362,
+          "motion_deltas": [
+            0.6096,
+            0.3959,
+            0.3803,
+            0.6289
+          ],
+          "opposite_deltas": [
+            0.6313,
+            0.1994
+          ]
+        }
+      },
+      "rear": {
+        "failures": [],
+        "pass": true,
+        "sequence": {
+          "foot_jitter_px": 0,
+          "height_drift": 0.0431,
+          "motion_deltas": [
+            0.564,
+            0.3052,
+            0.5856,
+            0.1715
+          ],
+          "opposite_deltas": [
+            0.581,
+            0.5651
+          ]
+        }
+      }
+    },
+    "name": "nell",
+    "policy": "combined",
+    "source_sha256": "f991a00df021a45c5046fd51bbdce921829baeef1802e965815731d08a430159",
+    "turnaround": {
+      "candidates": 10,
+      "first_pass": 1
+    },
+    "view_refs": {
+      "front": [
+        "iso_front",
+        "a_front",
+        "a_right"
+      ],
+      "rear": [
+        "iso_rear",
+        "a_back",
+        "a_right"
+      ]
+    },
+    "walk": {
+      "candidates": 13,
+      "first_pass": 4
+    },
+    "walks": "a7d211fd18d4d8948792ff295d3f447e43dc23a022cfbd43104b3e34f845d2e3",
+    "walks_sha256": "37922b39a06732be88d2a1dfa00950929b0a956e25a6532218c96dd2ad00294a"
+  },
+  {
+    "baseline": {
+      "candidates": 10,
+      "first_pass": 7
+    },
+    "bible": "f99d5d8de30d732bab1da18aca64d06b0e969637986dcb98c09f648841937c68",
+    "design": "a8b63dafc634b8f0b3fa17269b582c545a656d05b248c463ca6da7d6f38ae5bb",
+    "loop_metrics": {
+      "front": {
+        "failures": [],
+        "pass": true,
+        "sequence": {
+          "foot_jitter_px": 0,
+          "height_drift": 0.0776,
+          "motion_deltas": [
+            0.3676,
+            0.2478,
+            0.2686,
+            0.3908
+          ],
+          "opposite_deltas": [
+            0.35,
+            0.1266
+          ]
+        }
+      },
+      "rear": {
+        "failures": [],
+        "pass": true,
+        "sequence": {
+          "foot_jitter_px": 0,
+          "height_drift": 0.0522,
+          "motion_deltas": [
+            0.3626,
+            0.6261,
+            0.7095,
+            0.5285
+          ],
+          "opposite_deltas": [
+            0.6468,
+            0.4019
+          ]
+        }
+      }
+    },
+    "name": "nell",
+    "policy": "turnaround",
+    "source_sha256": "f991a00df021a45c5046fd51bbdce921829baeef1802e965815731d08a430159",
+    "turnaround": {
+      "candidates": 10,
+      "first_pass": 1
+    },
+    "view_refs": {
+      "front": [
+        "a_front"
+      ],
+      "rear": [
+        "a_back"
+      ]
+    },
+    "walk": {
+      "candidates": 14,
+      "first_pass": 4
+    },
+    "walks": "42c4b0d1797143d9c43be7fc7dfaf42ab3ca580553cab2344eda90b9a8630dc2",
+    "walks_sha256": "506df5a7abd26363ee76f071a6defa1e3b81179411fb9f887ca1b343676372a2"
+  }
+]

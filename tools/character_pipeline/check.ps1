@@ -8,6 +8,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Character pipeline tests failed' }
 if ($LASTEXITCODE -ne 0) { throw 'Sprite bake tests failed' }
 & python -B (Join-Path $PSScriptRoot 'test_quality.py')
 if ($LASTEXITCODE -ne 0) { throw 'Character quality checks failed' }
+& python -B (Join-Path $PSScriptRoot 'test_bible.py')
+if ($LASTEXITCODE -ne 0) { throw 'Turnaround and attachment checks failed' }
 
 $build = Join-Path $PSScriptRoot 'build.py'
 if ($Write) {

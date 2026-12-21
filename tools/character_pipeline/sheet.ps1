@@ -34,7 +34,15 @@ try {
             $cell = $sheet.rows[$i][$j]
             $x = 24 + $tile * $j
             $img = [Drawing.Image]::FromFile($cell.file)
-            try { $g.DrawImage($img, $x, $y, $tile, $tile) } finally { $img.Dispose() }
+            try {
+                if ($cell.crop) {
+                    $dst = [Drawing.Rectangle]::new($x, $y, $tile, $tile)
+                    $src = [Drawing.Rectangle]::new($cell.crop[0], $cell.crop[1], $cell.crop[2], $cell.crop[2])
+                    $g.DrawImage($img, $dst, $src, [Drawing.GraphicsUnit]::Pixel)
+                } else {
+                    $g.DrawImage($img, $x, $y, $tile, $tile)
+                }
+            } finally { $img.Dispose() }
             $w = $g.MeasureString($cell.label, $body).Width
             $g.DrawString($cell.label, $body, $muted, ($x + ($tile - $w) / 2), ($y + $tile + 5))
         }

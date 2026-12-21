@@ -5,6 +5,7 @@ extends SceneTree
 var _studio := Node3D.new()
 var _cam: Camera3D
 var _rig_root: Node3D
+var _landmarks := {}
 
 
 func _initialize() -> void:
@@ -46,6 +47,13 @@ func _render() -> void:
 		return
 	metrics.store_string(JSON.stringify(heights))
 	metrics.close()
+	if plan.has("fittings"):
+		var points := FileAccess.open(args[1].path_join("landmarks.json"), FileAccess.WRITE)
+		if points == null:
+			quit(1)
+			return
+		points.store_string(JSON.stringify(_landmarks))
+		points.close()
 	quit(0)
 
 
@@ -228,6 +236,8 @@ func _build_pose_scene(plan: Dictionary, job: Dictionary) -> int:
 	var lower_l := leg_len * 0.48
 	var leg_r := float(b["leg_r"])
 	var hip_x := float(b["hip_x"])
+	if job["pose"] == "a_pose":
+		hip_x *= 1.25
 	var lowest := INF
 	var boots: Array[MeshInstance3D] = []
 
@@ -256,11 +266,13 @@ func _build_pose_scene(plan: Dictionary, job: Dictionary) -> int:
 	var arm_r := float(b["arm_r"])
 	var sh_x := float(b["sh_x"])
 	var sh_y := torso_h * 0.86
+	var joints := {"torso": pelvis, "head": head}
+	var spread := float(p.get("spread", 14.0))
 	for side: int in [-1, 1]:
 		var is_left: bool = (side == 1)
 		var sh := Node3D.new()
 		sh.position = Vector3(side * sh_x, sh_y, 0.0)
-		sh.rotation_degrees = Vector3(-float(p["l_sh"] if is_left else p["r_sh"]), 0.0, side * 14.0)
+		sh.rotation_degrees = Vector3(-float(p["l_sh"] if is_left else p["r_sh"]), 0.0, side * spread)
 		pelvis.add_child(sh)
 		_add_capsule(sh, arm_r, arm_len * 0.54 + arm_r, Vector3(0.0, -arm_len * 0.27, 0.0), Vector3.ZERO, mat_arm)
 
@@ -269,11 +281,19 @@ func _build_pose_scene(plan: Dictionary, job: Dictionary) -> int:
 		elbow.rotation_degrees.x = float(p["l_el"] if is_left else p["r_el"])
 		sh.add_child(elbow)
 		_add_capsule(elbow, arm_r * 0.90, arm_len * 0.46 + arm_r * 0.45, Vector3(0.0, -arm_len * 0.23, 0.0), Vector3.ZERO, mat_arm)
-		_add_sphere(elbow, arm_r * 1.18, Vector3.ONE, Vector3(0.0, -arm_len * 0.47, 0.0), mat_arm)
+		var hand := _add_sphere(elbow, arm_r * 1.18, Vector3.ONE, Vector3(0.0, -arm_len * 0.47, 0.0), mat_arm)
+		var prefix := "left_" if is_left else "right_"
+		joints[prefix + "hand"] = hand
+		joints[prefix + "elbow"] = elbow
 
 	root.position.y -= lowest
 	# Project the actual skull and boot extents. Exclude the floor and its shadow.
 	var top := _cam.unproject_position(skull.global_position).y - _vertical_radius(skull, head_r)
+	if plan.has("fittings"):
+		var fitter = load("res://fittings.gd").new()
+		var points := {}
+		_landmarks[job["id"]] = points
+		top = minf(top, fitter.place(self, _cam, b, joints, boots, plan["fittings"], points))
 	var bottom := -INF
 	for boot in boots:
 		var foot := _cam.unproject_position(boot.global_position).y + _vertical_radius(boot, leg_r * 1.15)

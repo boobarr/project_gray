@@ -6,6 +6,8 @@ The [first blind production trial](trials/blind-01/README.md) covers Mara, Ivo a
 
 The [regression report](quality/README.md) compares the same characters after hardening. It includes the before and after images, remaining art defects and steps to reproduce the results. The normal offline check now verifies 41 real workstation inputs by hash and tests their cutouts, held props, view direction, clothing and motion.
 
+The [turnaround trial](trials/turnaround-01/README.md) compares walks with and without a four-view A-pose reference. Nell also has a separate comparison using just the matching A-pose.
+
 ## Run from the repository root
 
 ```powershell
@@ -39,6 +41,47 @@ Start with [Bram](characters/bram.json) or [Tilda](characters/tilda.json). They 
 - `art_sha256` covers only the art plan. Changing the greeting or desire can change the example decision while keeping this digest identical. `inputs` records digests of the parsed JSON used by the compiler.
 
 The trial uses dimensions from the last saved guide renderer and a 25° island elevation for both poses and prompts. The cues, pairings and behavior rules are editable design examples. The historical renders predate these choices. Matching old seeds and denoise values does not imply identical pictures.
+
+## Build a character bible
+
+Use this staged path for a new character. Each command below shows one character to make the submission limit clear. Replace `mara` with the desired ID. Start from the repository root after the offline checks. The two `--live` rendering stages and the optional live walk require the project workstation.
+
+```powershell
+python -B tools/character_pipeline/bible.py mara --guides
+python -B tools/character_pipeline/bake.py mara --standing --live --limit 16
+python -B tools/character_pipeline/bake.py mara --standing --verify
+```
+
+The first command uses the project's pinned Godot asset studio to render the normal and fitted guides. The second makes only the five standing pictures. Review them under `tools/out/bakes/designs/<id>/<hash>/`. Check both isometric angles, front, right-facing profile and back. The design record is separate from a completed walk set. If a definition already has cached standing renders, use `--cached` in place of `--live` to build the record offline.
+
+```powershell
+python -B tools/character_pipeline/bible.py mara --live --limit 16 --sheets
+python -B tools/character_pipeline/bible.py mara --verify --sheets
+```
+
+This stage first verifies the standing design. It renders the front, right-facing, back and left-facing A-pose views separately. Look under `tools/out/bakes/bibles/<id>/<hash>/` for `bible.json`, the four cutouts, two isometric views, `turnaround.png` and `accessories.png`. The face and accessory close-ups sample the raw front image at projected guide locations. They make missing details visible for review. They are not object detections. Incomplete books keep their rejection history and block walks. A technically complete book stays `AWAITING_ART_REVIEW`.
+
+The [fittings catalog](fittings.json) maps all 28 visual choices to body locations. Left and right always refer to the character. The mannequin uses simplified shapes and stores the projected hands, boots, head and attachment centers in `guides/<hash>/landmarks.json`. Hair descriptions matching a catalog phrase get a volume proxy. New phrases fall back to the plain skull. Check the guides for clipping, occlusion and incorrect placement. A pocket or a painted detail can share a location with other details.
+
+After changes to the catalog or rig, run `python -B tools/character_pipeline/test_fittings.py` with the isolated Godot studio available. It exercises every attachment on temporary legal character combinations, checks the projected landmarks for all 12 poses and makes no model requests.
+
+### Compare reference choices
+
+After inspecting the book, generate a walk experiment. It cannot replace a normal candidate set.
+
+```powershell
+python -B tools/character_pipeline/bible.py mara --walks --live --limit 24 --sheets
+python -B tools/character_pipeline/bible.py mara --walks --verify --sheets
+```
+
+- `--policy combined` is the default. Each walk job receives the original isometric view, matching front or back A-pose and a yaw-selected profile in that order. Both current isometric cameras see a villager facing screen right. A left-facing camera selects the other profile.
+- `--policy turnaround` conditions each walk render on the matching front or back A-pose alone. It retains the original isometric validation checks. Each policy has a separate record under the bible's `walks/<hash>/` directory.
+- `--compare` adds a verified original 13-frame control set to the walk sheet. Use it together with `--walks --sheets`. A new character can generate walks without a control set.
+- `--cached` rebuilds validation results and missing records from completed local renders without contacting the workstation. `--verify` requires intact existing outputs and receipts. Both modes require cached guides. A live submission budget covers all requested characters and retries. Rerun after a budget stop to reuse completed work.
+
+The CLI exits 0 on technical completion, 2 for a recorded incomplete turnaround or walk and 1 on an execution error. Each retained walk lists the exact ordered reference hashes, candidates and final loop results. Successful experiments stay `EXPERIMENT_ONLY`. Reference images can disagree about hand placement or fine details. Review both directions before considering game integration.
+
+To retain an experiment together with its full control, add `--bibles` to the replay export below. Use `--also-turnaround nell` to include Nell's single-reference comparison. The [trial report](trials/turnaround-01/README.md) includes the offline rebuild test and the exact commands used for the comparison.
 
 ## Generate a candidate set
 

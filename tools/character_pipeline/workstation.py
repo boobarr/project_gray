@@ -14,6 +14,13 @@ from definition import read_json, require
 from guides import atomic, png
 
 
+def references(value):
+    if isinstance(value, (tuple, list)):
+        require(1 <= len(value) <= 4 and len(set(value)) == len(value), "Expected 1-4 distinct references")
+        return tuple(value)
+    return (value,) if value else ()
+
+
 def workflow(settings, job, pose, anchor):
     # Same ComfyUI nodes as the golden bench. Only the pose and optional identity
     # image are uploaded. The server never receives the character's private profile.
@@ -38,11 +45,12 @@ def workflow(settings, job, pose, anchor):
     if job["denoise"] < 1:
         node("81", "SplitSigmasDenoise", sigmas=sigmas, denoise=job["denoise"])
         sigmas = ["81", 1]
-    if anchor:
-        ref = node("20", "LoadImage", image=anchor)
-        identity = node("21", "VAEEncode", pixels=ref, vae=vae)
-        pos = node("22", "ReferenceLatent", conditioning=pos, latent=identity)
-        neg = node("23", "ReferenceLatent", conditioning=neg, latent=identity)
+    for index, name in enumerate(references(anchor)):
+        start = 20 + 4 * index
+        ref = node(str(start), "LoadImage", image=name)
+        identity = node(str(start + 1), "VAEEncode", pixels=ref, vae=vae)
+        pos = node(str(start + 2), "ReferenceLatent", conditioning=pos, latent=identity)
+        neg = node(str(start + 3), "ReferenceLatent", conditioning=neg, latent=identity)
     guide = node("11", "CFGGuider", model=model, positive=pos, negative=neg, cfg=settings["cfg"])
     sample = node("12", "SamplerCustomAdvanced", noise=noise, guider=guide, sampler=sampler,
                   sigmas=sigmas, latent_image=latent)
@@ -135,8 +143,9 @@ class Workstation:
 
     def render(self, cache, settings, job, pose, anchor):
         pose_name = "pg_" + png(pose) + ".png"
-        anchor_name = "pg_" + png(anchor) + ".png" if anchor else None
-        graph = workflow(settings, job, pose_name, anchor_name)
+        anchors = references(anchor)
+        names = tuple("pg_" + png(path) + ".png" for path in anchors)
+        graph = workflow(settings, job, pose_name, names or None)
         key = digest(graph)
         folder = cache / "renders" / key
         request, state, raw = folder / "graph.json", folder / "queue.json", folder / "raw.png"
@@ -152,8 +161,8 @@ class Workstation:
         else:
             require(self.remaining > 0, f"Submission budget reached before {job['id']}. Rerun to resume.")
             self.upload(pose, pose_name)
-            if anchor:
-                self.upload(anchor, anchor_name)
+            for path, name in zip(anchors, names, strict=True):
+                self.upload(path, name)
             ticket = {"graph": key, "client_id": uuid.uuid4().hex, "server": self.base}
             ticket["prompt_id"] = self.submit(state, graph, ticket)
             atomic(state, encoded(ticket))

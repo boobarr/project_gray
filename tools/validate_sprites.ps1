@@ -27,7 +27,7 @@ param(
     [switch]$Loop,
     [switch]$Biped,
     [switch]$HeldProps,
-    [ValidateSet('Rear','Side','Contact','Passing')][string]$PoseCheck,
+    [ValidateSet('Rear','Side','Contact','Passing','ProfileLeft','ProfileRight')][string]$PoseCheck,
     [string]$PoseAnchor,
     [string]$PriorPhases,
     [int]$CanvasSize = 512,
@@ -603,6 +603,18 @@ public class SpriteHygiene {
         return m.MirrorAdvantage > 2 && flipped < normal*0.90;
     }
 
+    // In a strict side elevation the boots should substantially overlap.
+    public static int BootSpan(FrameMetrics m) {
+        int left=m.Width, right=-1;
+        for (int y=m.MaxY-m.BBoxHeight*8/100; y<=m.MaxY; y++)
+            for (int x=m.MinX; x<=m.MaxX; x++)
+                if (m.ForegroundMask[y*m.Width+x]!=0) {
+                    left=Math.Min(left,x);
+                    right=Math.Max(right,x);
+                }
+        return Math.Max(0,right-left+1);
+    }
+
     // A sustained third opaque span at ankle level is suspicious on a walking
     // biped. Ignore thin edge noise and gaps smaller than a few pixels.
     // A silhouette alone cannot distinguish a spoon from a boot. Only allow
@@ -747,6 +759,15 @@ foreach ($ef in $evalFiles) {
         $m.AnchorDelta = [SpriteHygiene]::MaskMotionDelta($m, $anchor)
         if ($PoseCheck -eq 'Rear') {
             if ($m.HeadDelta -lt 0.25) { $failures += "$($m.FileName): rear view too similar to front at head and neckline" }
+        } elseif ($PoseCheck -in 'ProfileLeft','ProfileRight') {
+            [void][SpriteHygiene]::LooksMirrored($m, $anchor)
+            $sign = if ($PoseCheck -eq 'ProfileLeft') { 1 } else { -1 }
+            if ($sign * $m.MirrorAdvantage -le 0) {
+                $failures += "$($m.FileName): profile facing ambiguous or reversed"
+            }
+            if ($m.WaistDelta -gt 0.60) {
+                $failures += "$($m.FileName): profile costume differs from anchor at waist"
+            }
         } elseif ([SpriteHygiene]::LooksMirrored($m, $anchor)) {
             $failures += "$($m.FileName): head matches mirrored anchor more closely"
         }
@@ -849,6 +870,7 @@ $frameSummaries = for ($fi = 0; $fi -lt $metricsList.Count; $fi++) {
         alpha_coverage     = [math]::Round($m.AlphaCoverage, 4)
         bbox               = @($m.MinX, $m.MinY, $m.BBoxWidth, $m.BBoxHeight)
         foot_baseline_y    = $m.MaxY
+        boot_span_px       = [SpriteHygiene]::BootSpan($m)
         edge_clip_px       = $m.EdgeClipPixels
         halo_ratio         = [math]::Round($m.HaloRatio, 4)
         extra_foot_rows    = $m.ExtraRows

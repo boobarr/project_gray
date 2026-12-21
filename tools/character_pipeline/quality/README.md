@@ -43,6 +43,8 @@ An arm or prop can move enough to pass a silhouette test while the feet barely m
 
 ## Repeat offline
 
+The historical replay archive below pins the validator and guide renderer used for this report. Later source revisions rebuild the same control images under new provenance hashes. See the [turnaround trial](../trials/turnaround-01/README.md) for the next comparison.
+
 From the repository root, run the first command for the focused checks or the second for the normal build gate. Both work from a clean checkout with Windows PowerShell and Python 3.10+.
 
 ```powershell

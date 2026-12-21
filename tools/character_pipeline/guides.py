@@ -34,12 +34,32 @@ def png(path):
 
 
 def guide_request(plan):
-    return {
+    request = {
         "godot": (TOOLS / "GODOT_VERSION").read_text().strip(),
         "studio": {name: sha(STUDIO / name) for name in ("project.godot", "render.gd")},
         "camera": plan["camera"], "rig": plan["rig"], "poses": plan["poses"],
         "jobs": [{k: job[k] for k in ("id", "pose", "yaw", "elevation")} for job in plan["jobs"]],
     }
+    if "fittings" in plan:
+        request["studio"]["fittings.gd"] = sha(STUDIO / "fittings.gd")
+        request["fittings"] = plan["fittings"]
+    return request
+
+
+def guide_receipt(request, paths, directory):
+    record = {"request": digest(request), "files": {k: png(v) for k, v in paths.items()},
+              "heights": sha(directory / "heights.json")}
+    if "fittings" in request:
+        path = directory / "landmarks.json"
+        points = read_json(path)
+        expected = {"head", "left_hand", "right_hand", "left_boot", "right_boot",
+                    *request["fittings"]["items"]}
+        require(points.keys() == paths.keys(), "Missing guide landmarks")
+        for key, row in points.items():
+            require(row.keys() == expected and all(len(p) == 2 and all(0 < v < 512 for v in p)
+                                                   for p in row.values()), f"Invalid landmarks for {key}")
+        record["landmarks"] = sha(path)
+    return record
 
 
 def render_guides(plan, cache=CACHE, *, verify=False):
@@ -68,10 +88,9 @@ def render_guides(plan, cache=CACHE, *, verify=False):
                 and log.count(b"GUIDE_OK ") == len(paths), log.decode(errors="replace")[-2200:])
         files = {name: png(path) for name, path in paths.items()}
         require(len(set(files.values())) == len(paths), "Duplicate pose guides")
-        atomic(receipt, encoded({"request": digest(request), "files": files, "heights": sha(directory / "heights.json")}))
+        atomic(receipt, encoded(guide_receipt(request, paths, directory)))
     saved = read_json(receipt)
-    require(saved == {"request": digest(request), "files": {k: png(v) for k, v in paths.items()},
-                      "heights": sha(directory / "heights.json")}
+    require(saved == guide_receipt(request, paths, directory)
             and read_json(directory / "request.json") == request,
             f"Guide set no longer matches its receipt: {directory}")
     print(f"Verified {len(paths)} guides: {directory}", flush=True)

@@ -1,0 +1,38 @@
+{
+  "slots": {
+    "polished_buckle": "belt_front",
+    "embroidered_trim": "hem",
+    "plain_wooden_buttons": "shirt",
+    "hand_sewn_hem": "hem",
+    "overstuffed_coin_purse": "right_hip",
+    "heavy_key_ring": "right_hip",
+    "spare_food_pouch": "right_hip",
+    "woven_gift_basket": "left_hand",
+    "knotted_red_scarf": "neck",
+    "dented_brass_cuffs": "wrists",
+    "smooth_worry_beads": "right_wrist",
+    "hourglass_pendant": "chest",
+    "mirror_brooch": "left_chest",
+    "mismatched_fancy_earrings": "ears",
+    "daisy_chain": "waist",
+    "heart_shaped_patch": "left_chest",
+    "crumb_covered_collar": "collar",
+    "oversized_wooden_spoon": "right_hand",
+    "tiny_measuring_cup": "right_hand",
+    "tied_water_flask": "left_hip",
+    "sleep_mask_on_forehead": "forehead",
+    "padded_neck_roll": "nape",
+    "rolled_work_sleeves": "elbows",
+    "tool_apron": "apron",
+    "rose_in_hair": "right_temple",
+    "ribbon_of_love_letters": "right_chest",
+    "silver_lily_pin": "right_chest",
+    "white_cord_bracelet": "left_wrist"
+  },
+  "hair_shapes": {
+    "topknot": "bun",
+    "rounded bob": "curls",
+    "swept back": "swept",
+    "mohawk": "crest"
+  }
+}

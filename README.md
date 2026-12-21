@@ -20,6 +20,7 @@ wanders around at random. The island shape is new every run.
 - [Character authoring, mannequin guides, sprite generation and review](tools/character_pipeline/README.md)
 - [Blind production trial with three new characters](tools/character_pipeline/trials/blind-01/README.md)
 - [Character pipeline regression results, before and after images, and offline replay](tools/character_pipeline/quality/README.md)
+- [A-pose references, mannequin attachments and walk comparisons](tools/character_pipeline/trials/turnaround-01/README.md)
 
 ## Tech
 

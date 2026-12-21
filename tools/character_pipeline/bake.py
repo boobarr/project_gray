@@ -9,7 +9,7 @@ import sys
 import tempfile
 
 from build import compile_all, digest, encoded, save, OUTPUT
-from definition import DIRECTIONS, PHASES, ROOT, read_json, require
+from definition import DIRECTIONS, PHASES, ROOT, STANDING, read_json, require
 from guides import CACHE, TOOLS, atomic, png, render_guides, sha
 from workstation import Workstation
 
@@ -130,7 +130,7 @@ def assess(cache, raw, height, bible, validator_hash, *, verify, context=FrameCo
     return sprite, record["report"], data["sha256"]
 
 
-def assemble(bundle, guides, cache, workstation, *, verify=False):
+def assemble(bundle, guides, cache, workstation, *, verify=False, standing=False):
     name = bundle["profile"]["id"]
     plan = bundle["art_plan"]
     directory = guides["iso_front"].parent
@@ -140,8 +140,12 @@ def assemble(bundle, guides, cache, workstation, *, verify=False):
     provenance = {"art_sha256": bundle["art_sha256"], "guides": sha(directory / "guides.json"),
                   "validator": validator_hash, "limits": LIMITS,
                   "pipeline": {p: sha(ROOT / p) for p in ("bake.py", "workstation.py")}}
-    release = cache / "sets" / name / digest(provenance)
-    manifest = release / "manifest.json"
+    if standing:
+        plan = dict(plan, jobs=[j for j in plan["jobs"] if j["id"] in STANDING])
+        require(tuple(j["id"] for j in plan["jobs"]) == STANDING, "Incomplete standing design")
+        provenance["stage"] = "standing"
+    release = cache / ("designs" if standing else "sets") / name / digest(provenance)
+    manifest = release / ("design.json" if standing else "manifest.json")
     if verify:
         require(manifest.is_file(), f"No completed set at {release}")
     attempts = {}
@@ -179,7 +183,7 @@ def assemble(bundle, guides, cache, workstation, *, verify=False):
                 atomic(bible, encoded(identity(metrics["iso_front"], metrics["iso_rear"])))
 
         loops = {}
-        for side in DIRECTIONS:
+        for side in (() if standing else DIRECTIONS):
             frames = [sprites[f"walk_{side}_{phase}"] for phase in PHASES]
             result = validate(frames, temp / side, bible=bible, loop=True, context=context_for(bundle))
             if not result["pass"]:
@@ -191,7 +195,8 @@ def assemble(bundle, guides, cache, workstation, *, verify=False):
 
         # Only a complete set can be published. The manifest is the last file written.
         files = {k + ".png": png(v) for k, v in sprites.items()}
-        doc = {"state": "AWAITING_ART_REVIEW", "character": name, "provenance": provenance,
+        state = "AWAITING_DESIGN_REVIEW" if standing else "AWAITING_ART_REVIEW"
+        doc = {"state": state, "character": name, "provenance": provenance,
                "attempts": attempts, "files": files, "loops": loops, "identity": read_json(bible),
                "plan": plan}
         if manifest.exists():
@@ -203,7 +208,7 @@ def assemble(bundle, guides, cache, workstation, *, verify=False):
             for key, source in sprites.items():
                 atomic(release / (key + ".png"), source.read_bytes())
             atomic(manifest, encoded(doc))
-    print(f"AWAITING_ART_REVIEW {manifest}", flush=True)
+    print(f"{state} {manifest}", flush=True)
     return manifest
 
 
@@ -214,6 +219,8 @@ def main():
     mode.add_argument("--guides", action="store_true", help="Only build the mannequin guides")
     mode.add_argument("--live", action="store_true", help="Render missing images on the project workstation")
     mode.add_argument("--verify", action="store_true", help="Check current outputs offline without rendering")
+    mode.add_argument("--cached", action="store_true", help="Rebuild from completed local renders only")
+    parser.add_argument("--standing", action="store_true", help="Stop at the five-view design before any walk")
     parser.add_argument("--limit", type=int, default=40, help="Maximum NEW submissions across this run")
     args = parser.parse_args()
     ws = Workstation(args.limit if args.live else 0, offline=not args.live)
@@ -225,9 +232,9 @@ def main():
             bundle = bundles[name]
             if not args.verify:
                 save(bundle, OUTPUT)
-            guides = render_guides(bundle["art_plan"], verify=args.verify)
+            guides = render_guides(bundle["art_plan"], verify=args.verify or args.cached)
             if not args.guides:
-                assemble(bundle, guides, CACHE, ws, verify=args.verify)
+                assemble(bundle, guides, CACHE, ws, verify=args.verify, standing=args.standing)
     except (ValueError, OSError, KeyError, subprocess.SubprocessError) as exc:
         print(f"Bake stopped: {exc}", file=sys.stderr)
         return 1
