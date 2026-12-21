@@ -1,0 +1,8 @@
+{
+  "frame": "walk_front_f2_passing_L",
+  "sprite": "559b1cfdadb336167fdfe6793f5c38e1180cd3c78b35aace5f81e927a2f98558",
+  "prediction": "9eecdf2caed89fa4877bf83b930f7c66a8f4bf2b70cfb5a853aefb9e5857f25a",
+  "point": [215, 261],
+  "method": "Visual estimate on the original 512 px crop before revealing the prediction. Six pixels inward from the visible leather edge at x 209, midway between the hem near y 253 and lower belt edge near y 268.",
+  "reviewer": "Codex"
+}

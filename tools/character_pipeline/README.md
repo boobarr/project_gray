@@ -117,6 +117,19 @@ python -B tools/character_pipeline/pouch_study.py --pack --sheet
 
 [The fitting file](asset_library/ivo_hip.json) pins the asset identity and wearer review. Pixel coordinates refer to the six specific 512 px cutouts. Each view supplies a belt point and waist bounds. Optional row spans protect the foreground arm or body and describe where to reconstruct clothing under painted accessories. Recheck these traces for any changed sprite. Keep the clean body, shadow and pouch separate, using each view's layer order in `study.json`. This trial leaves reference selection, approvals, walk jobs and the game unchanged.
 
+## Predict a walking belt point
+
+The [passing-step study](trials/stride-01/README.md) holds out Ivo's first front passing pose and compares a fixed loop position with one inferred from the belt. It runs offline on Windows with the archived cutouts and standing pouch. Run from the repository root.
+
+```powershell
+python -B tools/character_pipeline/stride_study.py --predict
+python -B tools/character_pipeline/stride_study.py --trial --sheet
+```
+
+The first command writes the detected seams and proposed point to a file under `tools/out/bakes/stride/`. It runs without the scored trial or cleanup traces. The second verifies the prediction before reading the visual mark. It rebuilds both placements on the same body, checks the original buckle and forearm, measures both hips and compares the report and layer archive. The printed directory contains the PNGs, archive, report and optional comparison sheet.
+
+For another test, save the prediction and input hashes before marking the original crop. Report missing or ambiguous belts. Measure the distance to the mark before correcting any point. Keep cleanup traces separate from the [belt detector](asset_library/belt.py). The current detector assumes Ivo's green shirt, leather belt and front camera. The clearance check assumes an arm separated from the pouch by a visible gap. Overlapping arms need an independent foreground mask.
+
 ## Author a character
 
 Start with [Bram](characters/bram.json) or [Tilda](characters/tilda.json). They double as regression examples. For a new character, copy one into `characters/` and change the filename, `id` and `name`. Use a lowercase ID that matches the filename stem. Choose a new `art.seed` and start with empty `art.overrides`. Each definition owns the following choices.

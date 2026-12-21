@@ -1,0 +1,155 @@
+{
+  "arm": {
+    "changes": 0,
+    "closest": {
+      "arm": 186,
+      "clear": 3,
+      "pouch": 190,
+      "y": 262
+    },
+    "first_y": 251,
+    "last_y": 299,
+    "min_gap": {
+      "arm": 186,
+      "clear": 3,
+      "pouch": 190,
+      "y": 262
+    },
+    "scanned": 49
+  },
+  "buckle": {
+    "box": [
+      240,
+      256,
+      259,
+      274
+    ],
+    "fixed": {
+      "changed": 49,
+      "covered": 23,
+      "pixels": 126
+    },
+    "predicted": {
+      "changed": 0,
+      "covered": 0,
+      "pixels": 126
+    }
+  },
+  "error": {
+    "fixed": {
+      "delta": [
+        17,
+        9
+      ],
+      "error_px": 19.2354,
+      "within_tolerance": false
+    },
+    "predicted": {
+      "delta": [
+        0,
+        0
+      ],
+      "error_px": 0.0,
+      "within_tolerance": true
+    }
+  },
+  "fittings": {
+    "fixed": {
+      "area": 1631,
+      "behind_arm": 0,
+      "behind_body": 0,
+      "behind_hand": 0,
+      "belt": 35,
+      "center": [
+        227.85454,
+        285.76044
+      ],
+      "changed": 3368,
+      "clean_pixels": 2030,
+      "loop_contact": 35,
+      "outside": 0,
+      "palm_changes": 0,
+      "palm_occluded": 0,
+      "protected_changes": 0,
+      "reassembly_errors": 0,
+      "visible": 1631,
+      "x0": 207,
+      "x1": 248,
+      "y0": 260,
+      "y1": 309
+    },
+    "predicted": {
+      "area": 1631,
+      "behind_arm": 0,
+      "behind_body": 0,
+      "behind_hand": 0,
+      "belt": 49,
+      "center": [
+        210.85454,
+        276.76044
+      ],
+      "changed": 2942,
+      "clean_pixels": 2030,
+      "loop_contact": 49,
+      "outside": 0,
+      "palm_changes": 0,
+      "palm_occluded": 0,
+      "protected_changes": 0,
+      "reassembly_errors": 0,
+      "visible": 1631,
+      "x0": 190,
+      "x1": 231,
+      "y0": 251,
+      "y1": 300
+    }
+  },
+  "frame": "walk_front_f2_passing_L",
+  "hip_windows": {
+    "body": {
+      "east": 0,
+      "west": 4
+    },
+    "fit": {
+      "east": 0,
+      "west": 396
+    },
+    "original": {
+      "east": 301,
+      "west": 720
+    }
+  },
+  "inputs": {
+    "cleanup": "d6d7dffb4ac008841674e2b947afaac5e3dcebfa5ce5069eb80cdd31411e9795",
+    "part": "d8f28dafc87cb9d76f398d48bc6d3f42dea98625b9d637867d08b6811f92fee4",
+    "standing": "3d3efac75a7cdfa46a9027117679c01ec977cca2962b0eb7a8ad72d29d23f3c6"
+  },
+  "layers": {
+    "fixed/fit.png": "951d2716804b332157339259237bce173747e9ae4ce01327153213d66be8d63f",
+    "predicted/body.png": "81e5e6a1cdae988c8255ac63bf50a5121950ed6f7e826620553eaf52b43cbe9f",
+    "predicted/changes.png": "e26e8746cd11e61e7952ba9b38c9960bfa33c90fb21815f692e6d8ad324d7a41",
+    "predicted/coverage.png": "5d0f8eddb965a8def18dc962e57ee46479d3a441de2380427ee46c0332d06dae",
+    "predicted/fit.png": "78d0b67a11db4c5932ee67574568c614b0eaf920ed919c38d1df4bd68911c7d5",
+    "predicted/pouch.png": "eff2bf6a960a77fddce7181d8bfc56c28490e8522c5ff014191ef1b1637cdd86",
+    "predicted/projected.png": "eff2bf6a960a77fddce7181d8bfc56c28490e8522c5ff014191ef1b1637cdd86",
+    "predicted/shadow.png": "823a72945a6b50e5d2528320fe80b051603873ad91f14cdc9079f253c2347e4a"
+  },
+  "mark": {
+    "frame": "walk_front_f2_passing_L",
+    "method": "Visual estimate on the original 512 px crop before revealing the prediction. Six pixels inward from the visible leather edge at x 209, midway between the hem near y 253 and lower belt edge near y 268.",
+    "point": [
+      215,
+      261
+    ],
+    "prediction": "9eecdf2caed89fa4877bf83b930f7c66a8f4bf2b70cfb5a853aefb9e5857f25a",
+    "reviewer": "Codex",
+    "sprite": "559b1cfdadb336167fdfe6793f5c38e1180cd3c78b35aace5f81e927a2f98558"
+  },
+  "material_minimum": 150,
+  "order": [
+    "body",
+    "shadow",
+    "pouch"
+  ],
+  "prediction": "9eecdf2caed89fa4877bf83b930f7c66a8f4bf2b70cfb5a853aefb9e5857f25a",
+  "state": "EXPERIMENT_ONLY"
+}

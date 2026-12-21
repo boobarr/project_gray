@@ -29,6 +29,7 @@ wanders around at random. The island shape is new every run.
 - [Reusable rose, pouch and dress sheets and a six-pair reference test](tools/character_pipeline/trials/assets-01/README.md)
 - [Camera-matched pouch and dress study with ten paired comparisons](tools/character_pipeline/trials/camera-01/README.md)
 - [One removable pouch on Ivo in six standing views](tools/character_pipeline/trials/pouch-01/README.md)
+- [Predicting the pouch position on Ivo's first passing step](tools/character_pipeline/trials/stride-01/README.md)
 
 ## Tech
 
