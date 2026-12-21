@@ -13,6 +13,7 @@ from bible_review import boards
 from build import compile_all, digest, encoded
 from definition import DIRECTIONS, PHASES, ROOT, read_json, require
 from guides import CACHE, atomic, png, render_guides, sha
+from hand_props import check_references
 from score_trial import sheet, walk_checks
 from turnaround import VIEWS, make_plan, reference_keys
 from workstation import Workstation
@@ -164,6 +165,11 @@ def run(bundle, ws, *, walks=False, verify=False, policy="combined"):
         print(f"{reference['state']} {bible}", flush=True)
         if not walks or not ready:
             return bible, ready
+
+        # Historical comparisons remain reproducible. Screen all selected
+        # references before the first live walk job, including rear views.
+        if not ws.offline:
+            check_references(plan, sprites, landmarks, heights, policy, Path(tmp))
 
         test = {"character": name, "bible": sha(bible), "policy": policy, "walks": {}}
         for side in DIRECTIONS:

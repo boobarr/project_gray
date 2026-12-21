@@ -10,6 +10,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Sprite bake tests failed' }
 if ($LASTEXITCODE -ne 0) { throw 'Character quality checks failed' }
 & python -B (Join-Path $PSScriptRoot 'test_bible.py')
 if ($LASTEXITCODE -ne 0) { throw 'Turnaround and attachment checks failed' }
+& python -B (Join-Path $PSScriptRoot 'test_hand_props.py')
+if ($LASTEXITCODE -ne 0) { throw 'Held object regression checks failed' }
 
 $build = Join-Path $PSScriptRoot 'build.py'
 if ($Write) {

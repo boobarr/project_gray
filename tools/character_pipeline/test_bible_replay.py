@@ -21,13 +21,13 @@ def rebuild(archive):
     with tempfile.TemporaryDirectory(dir=CACHE.parent) as temp, zipfile.ZipFile(archive) as source:
         dst = Path(temp)
         cache = dst / "tools/out/bakes"
-        roles = {"design.json", "manifest.json", "bible.json", "walks.json"}
+        roles = {"design.json", "manifest.json", "bible.json", "walks.json", "audit.json"}
         expected = {}
         for name in source.namelist():
             path = PurePosixPath(name)
             if path.parts[:3] != ("tools", "out", "bakes"):
                 continue
-            if path.name in roles:
+            if path.name in roles or (path.parts[3] == "attachments" and path.suffix == ".png"):
                 expected[path] = source.read(name)
             if (path.parts[3] in ("guides", "renders") and len(path.parts) == 6
                     and path.suffix in (".png", ".json")):
@@ -61,8 +61,11 @@ def rebuild(archive):
         call("bake.py", *names, "--cached")
         call("bible.py", *names, "--verify", "--walks", "--sheets", "--compare")
         for name in names:
-            if sum(p.name == "walks.json" and p.parts[4] == name for p in expected) > 1:
+            both = sum(p.name == "walks.json" and p.parts[4] == name for p in expected) > 1
+            if both:
                 call("bible.py", name, "--cached", "--walks", "--policy", "turnaround", "--sheets", "--compare")
+            if any(p.name == "audit.json" and p.parts[4] == name for p in expected):
+                call("audit_props.py", name, "--policy", "both" if both else "combined", "--sheets")
         for path, content in expected.items():
             require((dst / path).read_bytes() == content, f"Record differs after rebuild {path}")
         for path in (cache / "bibles").rglob("*.png"):
@@ -73,7 +76,7 @@ def rebuild(archive):
         name = read_json(book)["character"]
         shutil.copyfile(book.parent / "a_right.png", book.parent / "a_left.png")
         call("bible.py", name, "--verify", "--walks", reject="Changed output")
-        print(f"Rebuilt {len(expected)} identical records and caught a swapped profile offline")
+        print(f"Rebuilt {len(expected)} identical records and repair files and caught a swapped profile offline")
 
 
 if __name__ == "__main__":

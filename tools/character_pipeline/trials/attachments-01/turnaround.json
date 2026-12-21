@@ -1,0 +1,654 @@
+{
+  "before": {
+    "a_back": {
+      "hands": {
+        "left_hand": {
+          "alternateTexture": 65,
+          "basketX": 107,
+          "basketY": 360,
+          "bowlTexture": 0,
+          "center": 252,
+          "gripX": -1,
+          "gripY": -1,
+          "height": 360,
+          "highX": -1,
+          "highY": -1,
+          "lowX": -1,
+          "lowY": -1,
+          "side": -1,
+          "stemRows": 0,
+          "texturedRows": 49,
+          "x": 121,
+          "y": 321
+        },
+        "right_hand": {
+          "alternateTexture": 6,
+          "basketX": 361,
+          "basketY": 306,
+          "bowlTexture": 3,
+          "center": 252,
+          "gripX": -1,
+          "gripY": -1,
+          "height": 360,
+          "highX": 417,
+          "highY": 224,
+          "lowX": 375,
+          "lowY": 353,
+          "side": 1,
+          "stemRows": 4,
+          "texturedRows": 1,
+          "x": 383,
+          "y": 321
+        }
+      },
+      "status": {
+        "oversized_wooden_spoon": "present",
+        "woven_gift_basket": "present"
+      }
+    },
+    "a_front": {
+      "hands": {
+        "left_hand": {
+          "alternateTexture": 40,
+          "basketX": 397,
+          "basketY": 348,
+          "bowlTexture": 0,
+          "center": 265,
+          "gripX": -1,
+          "gripY": -1,
+          "height": 386,
+          "highX": -1,
+          "highY": -1,
+          "lowX": -1,
+          "lowY": -1,
+          "side": 1,
+          "stemRows": 0,
+          "texturedRows": 29,
+          "x": 403,
+          "y": 310
+        },
+        "right_hand": {
+          "alternateTexture": 17,
+          "basketX": 130,
+          "basketY": 300,
+          "bowlTexture": 0,
+          "center": 265,
+          "gripX": 124,
+          "gripY": 326,
+          "height": 386,
+          "highX": 96,
+          "highY": 236,
+          "lowX": -1,
+          "lowY": -1,
+          "side": -1,
+          "stemRows": 0,
+          "texturedRows": 4,
+          "x": 127,
+          "y": 310
+        }
+      },
+      "status": {
+        "oversized_wooden_spoon": "present",
+        "woven_gift_basket": "present"
+      }
+    },
+    "a_left": {
+      "status": {
+        "oversized_wooden_spoon": "overlapping_hands",
+        "woven_gift_basket": "overlapping_hands"
+      }
+    },
+    "a_right": {
+      "status": {
+        "oversized_wooden_spoon": "overlapping_hands",
+        "woven_gift_basket": "overlapping_hands"
+      }
+    },
+    "iso_front": {
+      "status": {
+        "oversized_wooden_spoon": "unprojected",
+        "woven_gift_basket": "unprojected"
+      }
+    },
+    "iso_rear": {
+      "status": {
+        "oversized_wooden_spoon": "unprojected",
+        "woven_gift_basket": "unprojected"
+      }
+    },
+    "walk_front_f1_contact_L": {
+      "hands": {
+        "left_hand": {
+          "alternateTexture": 64,
+          "basketX": 324,
+          "basketY": 383,
+          "bowlTexture": 0,
+          "center": 259,
+          "gripX": -1,
+          "gripY": -1,
+          "height": 357,
+          "highX": -1,
+          "highY": -1,
+          "lowX": -1,
+          "lowY": -1,
+          "side": 1,
+          "stemRows": 0,
+          "texturedRows": 46,
+          "x": 290,
+          "y": 305
+        },
+        "right_hand": {
+          "alternateTexture": 39,
+          "basketX": 185,
+          "basketY": 296,
+          "bowlTexture": 0,
+          "center": 259,
+          "gripX": -1,
+          "gripY": -1,
+          "height": 357,
+          "highX": 167,
+          "highY": 197,
+          "lowX": -1,
+          "lowY": -1,
+          "side": -1,
+          "stemRows": 0,
+          "texturedRows": 5,
+          "x": 238,
+          "y": 370
+        }
+      },
+      "status": {
+        "oversized_wooden_spoon": "present",
+        "woven_gift_basket": "present"
+      }
+    },
+    "walk_front_f2_passing_L": {
+      "hands": {
+        "left_hand": {
+          "alternateTexture": 60,
+          "basketX": 321,
+          "basketY": 374,
+          "bowlTexture": 0,
+          "center": 245,
+          "gripX": -1,
+          "gripY": -1,
+          "height": 379,
+          "highX": -1,
+          "highY": -1,
+          "lowX": -1,
+          "lowY": -1,
+          "side": 1,
+          "stemRows": 0,
+          "texturedRows": 40,
+          "x": 328,
+          "y": 332
+        },
+        "right_hand": {
+          "alternateTexture": 9,
+          "basketX": -1,
+          "basketY": -1,
+          "bowlTexture": 2,
+          "center": 245,
+          "gripX": -1,
+          "gripY": -1,
+          "height": 379,
+          "highX": -1,
+          "highY": -1,
+          "lowX": 162,
+          "lowY": 457,
+          "side": -1,
+          "stemRows": 20,
+          "texturedRows": 0,
+          "x": 167,
+          "y": 364
+        }
+      },
+      "status": {
+        "oversized_wooden_spoon": "present",
+        "woven_gift_basket": "present"
+      }
+    },
+    "walk_front_f3_contact_R": {
+      "hands": {
+        "left_hand": {
+          "alternateTexture": 70,
+          "basketX": 325,
+          "basketY": 382,
+          "bowlTexture": 0,
+          "center": 253,
+          "gripX": -1,
+          "gripY": -1,
+          "height": 373,
+          "highX": -1,
+          "highY": -1,
+          "lowX": -1,
+          "lowY": -1,
+          "side": 1,
+          "stemRows": 0,
+          "texturedRows": 46,
+          "x": 356,
+          "y": 325
+        },
+        "right_hand": {
+          "alternateTexture": 13,
+          "basketX": -1,
+          "basketY": -1,
+          "bowlTexture": 1,
+          "center": 253,
+          "gripX": -1,
+          "gripY": -1,
+          "height": 373,
+          "highX": 163,
+          "highY": 191,
+          "lowX": 160,
+          "lowY": 440,
+          "side": -1,
+          "stemRows": 19,
+          "texturedRows": 0,
+          "x": 154,
+          "y": 325
+        }
+      },
+      "status": {
+        "oversized_wooden_spoon": "duplicate",
+        "woven_gift_basket": "present"
+      }
+    },
+    "walk_front_f4_passing_R": {
+      "hands": {
+        "left_hand": {
+          "alternateTexture": 79,
+          "basketX": 316,
+          "basketY": 360,
+          "bowlTexture": 0,
+          "center": 245,
+          "gripX": -1,
+          "gripY": -1,
+          "height": 386,
+          "highX": -1,
+          "highY": -1,
+          "lowX": -1,
+          "lowY": -1,
+          "side": 1,
+          "stemRows": 0,
+          "texturedRows": 56,
+          "x": 315,
+          "y": 312
+        },
+        "right_hand": {
+          "alternateTexture": 31,
+          "basketX": -1,
+          "basketY": -1,
+          "bowlTexture": 5,
+          "center": 245,
+          "gripX": 188,
+          "gripY": 351,
+          "height": 386,
+          "highX": -1,
+          "highY": -1,
+          "lowX": 164,
+          "lowY": 449,
+          "side": -1,
+          "stemRows": 19,
+          "texturedRows": 0,
+          "x": 180,
+          "y": 359
+        }
+      },
+      "status": {
+        "oversized_wooden_spoon": "present",
+        "woven_gift_basket": "present"
+      }
+    },
+    "walk_rear_f1_contact_L": {
+      "hands": {
+        "left_hand": {
+          "alternateTexture": 56,
+          "basketX": 140,
+          "basketY": 366,
+          "bowlTexture": 23,
+          "center": 238,
+          "gripX": -1,
+          "gripY": -1,
+          "height": 370,
+          "highX": -1,
+          "highY": -1,
+          "lowX": 140,
+          "lowY": 405,
+          "side": -1,
+          "stemRows": 0,
+          "texturedRows": 42,
+          "x": 141,
+          "y": 330
+        },
+        "right_hand": {
+          "alternateTexture": 0,
+          "basketX": -1,
+          "basketY": -1,
+          "bowlTexture": 0,
+          "center": 238,
+          "gripX": -1,
+          "gripY": -1,
+          "height": 370,
+          "highX": 385,
+          "highY": 209,
+          "lowX": -1,
+          "lowY": -1,
+          "side": 1,
+          "stemRows": 0,
+          "texturedRows": 0,
+          "x": 339,
+          "y": 297
+        }
+      },
+      "status": {
+        "oversized_wooden_spoon": "present",
+        "woven_gift_basket": "present"
+      }
+    },
+    "walk_rear_f2_passing_L": {
+      "hands": {
+        "left_hand": {
+          "alternateTexture": 16,
+          "basketX": 157,
+          "basketY": 352,
+          "bowlTexture": 8,
+          "center": 232,
+          "gripX": -1,
+          "gripY": -1,
+          "height": 368,
+          "highX": -1,
+          "highY": -1,
+          "lowX": 154,
+          "lowY": 384,
+          "side": -1,
+          "stemRows": 0,
+          "texturedRows": 10,
+          "x": 168,
+          "y": 313
+        },
+        "right_hand": {
+          "alternateTexture": 0,
+          "basketX": -1,
+          "basketY": -1,
+          "bowlTexture": 0,
+          "center": 232,
+          "gripX": 327,
+          "gripY": 325,
+          "height": 368,
+          "highX": 366,
+          "highY": 225,
+          "lowX": -1,
+          "lowY": -1,
+          "side": 1,
+          "stemRows": 0,
+          "texturedRows": 0,
+          "x": 301,
+          "y": 360
+        }
+      },
+      "status": {
+        "oversized_wooden_spoon": "present",
+        "woven_gift_basket": "present"
+      }
+    },
+    "walk_rear_f3_contact_R": {
+      "hands": {
+        "left_hand": {
+          "alternateTexture": 0,
+          "basketX": -1,
+          "basketY": -1,
+          "bowlTexture": 0,
+          "center": 269,
+          "gripX": -1,
+          "gripY": -1,
+          "height": 351,
+          "highX": -1,
+          "highY": -1,
+          "lowX": -1,
+          "lowY": -1,
+          "side": -1,
+          "stemRows": 0,
+          "texturedRows": 0,
+          "x": 248,
+          "y": 281
+        },
+        "right_hand": {
+          "alternateTexture": 7,
+          "basketX": -1,
+          "basketY": -1,
+          "bowlTexture": 0,
+          "center": 269,
+          "gripX": -1,
+          "gripY": -1,
+          "height": 351,
+          "highX": -1,
+          "highY": -1,
+          "lowX": -1,
+          "lowY": -1,
+          "side": 1,
+          "stemRows": 0,
+          "texturedRows": 0,
+          "x": 300,
+          "y": 378
+        }
+      },
+      "status": {
+        "oversized_wooden_spoon": "uncertain",
+        "woven_gift_basket": "uncertain"
+      }
+    },
+    "walk_rear_f4_passing_R": {
+      "hands": {
+        "left_hand": {
+          "alternateTexture": 28,
+          "basketX": 132,
+          "basketY": 360,
+          "bowlTexture": 0,
+          "center": 214,
+          "gripX": -1,
+          "gripY": -1,
+          "height": 367,
+          "highX": -1,
+          "highY": -1,
+          "lowX": -1,
+          "lowY": -1,
+          "side": -1,
+          "stemRows": 0,
+          "texturedRows": 16,
+          "x": 138,
+          "y": 323
+        },
+        "right_hand": {
+          "alternateTexture": 1,
+          "basketX": -1,
+          "basketY": -1,
+          "bowlTexture": 0,
+          "center": 214,
+          "gripX": -1,
+          "gripY": -1,
+          "height": 367,
+          "highX": 385,
+          "highY": 161,
+          "lowX": -1,
+          "lowY": -1,
+          "side": 1,
+          "stemRows": 0,
+          "texturedRows": 0,
+          "x": 295,
+          "y": 352
+        }
+      },
+      "status": {
+        "oversized_wooden_spoon": "present",
+        "woven_gift_basket": "present"
+      }
+    }
+  },
+  "blocked_references": {},
+  "checks": {
+    "loops": {
+      "front": {
+        "failures": [],
+        "pass": true,
+        "sequence": {
+          "foot_jitter_px": 0,
+          "height_drift": 0.0776,
+          "motion_deltas": [
+            0.3676,
+            0.219,
+            0.2411,
+            0.3908
+          ],
+          "opposite_deltas": [
+            0.3766,
+            0.1266
+          ]
+        }
+      },
+      "rear": {
+        "failures": [],
+        "pass": true,
+        "sequence": {
+          "foot_jitter_px": 0,
+          "height_drift": 0.0522,
+          "motion_deltas": [
+            0.3626,
+            0.6261,
+            0.7095,
+            0.5285
+          ],
+          "opposite_deltas": [
+            0.6468,
+            0.4019
+          ]
+        }
+      }
+    },
+    "phases": {
+      "walk_front_f3_contact_R": {
+        "inputs": {
+          "anchor": "e1a2a668ddb8938096e10474257f4655b474992e3bb6a2ec89eec923b210dbf6",
+          "held": true,
+          "prior": [
+            "65dcd8aa43e62469a41ed48369cff9271d66e3deb888c933ab7ccd4c7ea07b3f",
+            "88f86e9554e6bbadbe0f5349c7342064a01488d90d261d165c1de8799e0314d6"
+          ],
+          "role": "Contact"
+        },
+        "pass": true,
+        "pose": "Contact"
+      },
+      "walk_front_f4_passing_R": {
+        "inputs": {
+          "anchor": "e1a2a668ddb8938096e10474257f4655b474992e3bb6a2ec89eec923b210dbf6",
+          "held": true,
+          "prior": [
+            "65dcd8aa43e62469a41ed48369cff9271d66e3deb888c933ab7ccd4c7ea07b3f",
+            "88f86e9554e6bbadbe0f5349c7342064a01488d90d261d165c1de8799e0314d6",
+            "3341f7f4ae12da1ce17353b87889bc72b3f05072f9890bcbaadd11aa6ba8e64c"
+          ],
+          "role": "Passing"
+        },
+        "pass": true,
+        "pose": "Passing"
+      }
+    }
+  },
+  "inputs": {
+    "bible": "9b07978fd066f387e34779926fc96e64e981706d4b4396eb3a610c8c023b1bd1",
+    "character": "nell",
+    "pipeline": {
+      "attachments/HandProps.cs": "bc3688927f8afc43fab920aafc184652373ef7b220c8612de62df6637906df85",
+      "attachments/probe.ps1": "d138adee357d925e5b49c697c604527ccfbed2fac9203afaf9d352e88647811f",
+      "attachments/stencils.json": "031064b76f2acfb601ffefab43411daaebd5b6d72faab8e9afc587fecee26968",
+      "audit_props.py": "d40a992bfd2f9a70c5e60edcc3139a07d0298486171d5461a9af54f002a600d3",
+      "hand_props.py": "0f1b6e7c586a152136a1d1c5c182edaa2a438546b213d7add7fa8b8e42d97ef4"
+    },
+    "policy": "turnaround",
+    "walks": "413313db334107c463ff31fbf30fde7ceca0d98b6680467836cc3db81f3df9f4"
+  },
+  "items": {
+    "oversized_wooden_spoon": "right_hand",
+    "woven_gift_basket": "left_hand"
+  },
+  "originals": {
+    "a_back": "ddb8eff7898e72a7e3006faa532cf5a0aedde8e9b7005b1d26e6b912c3dcbf16",
+    "a_front": "7b39b3892ffaab00a73429c4eac2e7f73a16610f67cbd7f2d90040347b439040",
+    "a_left": "53a714d6c30f138eefb181ea0c37d76c372ce8c6e68e47664aadaa82be5a69c8",
+    "a_right": "ee30a31405c78ec71cafacc83986ffe4983db8564d2add4c70da4470bca0df9d",
+    "iso_front": "e1a2a668ddb8938096e10474257f4655b474992e3bb6a2ec89eec923b210dbf6",
+    "iso_rear": "f1cee86d5fb3f084bb1507a44cb33ce0335d228d62f02cd0958bb3feb83bad5d",
+    "walk_front_f1_contact_L": "65dcd8aa43e62469a41ed48369cff9271d66e3deb888c933ab7ccd4c7ea07b3f",
+    "walk_front_f2_passing_L": "88f86e9554e6bbadbe0f5349c7342064a01488d90d261d165c1de8799e0314d6",
+    "walk_front_f3_contact_R": "83fc69a7ff2f2557e6d4e9f7828695cd0aee000a00231d33f4de3685a84660c5",
+    "walk_front_f4_passing_R": "49d8ea740657ba68c544d443a9b9c70ffdf43900c71153a1d93cc9e143e30335",
+    "walk_rear_f1_contact_L": "5fd575971608631440005bbadd9f92d70fed743308e5032490c9961a19f14ef6",
+    "walk_rear_f2_passing_L": "dfc88d85d15e22f3b515fce15607b3c3323b3f1fa23d215c19a51f7d9ecd8caf",
+    "walk_rear_f3_contact_R": "d4f648e18176769c3c17a938f4b29fa9d40918e46ac6d9330a6b8a8a9d6f2374",
+    "walk_rear_f4_passing_R": "2655044684eca40231fe2772ae4c626419b78fb70719d180cd2a4f507545e684"
+  },
+  "patches": {
+    "walk_front_f3_contact_R": {
+      "after": {
+        "hands": {
+          "left_hand": {
+            "alternateTexture": 70,
+            "basketX": 325,
+            "basketY": 382,
+            "bowlTexture": 0,
+            "center": 253,
+            "gripX": -1,
+            "gripY": -1,
+            "height": 373,
+            "highX": -1,
+            "highY": -1,
+            "lowX": -1,
+            "lowY": -1,
+            "side": 1,
+            "stemRows": 0,
+            "texturedRows": 46,
+            "x": 356,
+            "y": 325
+          },
+          "right_hand": {
+            "alternateTexture": 13,
+            "basketX": -1,
+            "basketY": -1,
+            "bowlTexture": 1,
+            "center": 253,
+            "gripX": -1,
+            "gripY": -1,
+            "height": 373,
+            "highX": -1,
+            "highY": -1,
+            "lowX": 160,
+            "lowY": 440,
+            "side": -1,
+            "stemRows": 19,
+            "texturedRows": 0,
+            "x": 154,
+            "y": 325
+          }
+        },
+        "status": {
+          "oversized_wooden_spoon": "present",
+          "woven_gift_basket": "present"
+        }
+      },
+      "at": [
+        163,
+        191
+      ],
+      "changed": 1836,
+      "item": "oversized_wooden_spoon",
+      "mask": "1797dfee5aea3caf0a7839bde3cec45f63024922f3895895db1b2ca4c2f5da1b",
+      "operation": "trim",
+      "png": "3341f7f4ae12da1ce17353b87889bc72b3f05072f9890bcbaadd11aa6ba8e64c"
+    }
+  },
+  "state": "EXPERIMENT_ONLY",
+  "unresolved_walk_frames": [
+    "walk_rear_f3_contact_R"
+  ]
+}

@@ -8,6 +8,8 @@ The [regression report](quality/README.md) compares the same characters after ha
 
 The [turnaround trial](trials/turnaround-01/README.md) compares walks with and without a four-view A-pose reference. Nell also has a separate comparison using just the matching A-pose.
 
+The [held object trial](trials/attachments-01/README.md) adds 22 registered cutouts and three proposed repairs to the offline regression suite. It shows the original art, exact change masks, hand details and unresolved frames.
+
 ## Run from the repository root
 
 ```powershell
@@ -67,7 +69,7 @@ After changes to the catalog or rig, run `python -B tools/character_pipeline/tes
 
 ### Compare reference choices
 
-After inspecting the book, generate a walk experiment. It cannot replace a normal candidate set.
+After inspecting the book, [check any held objects](#check-held-objects) before generating a walk experiment. It cannot replace a normal candidate set.
 
 ```powershell
 python -B tools/character_pipeline/bible.py mara --walks --live --limit 24 --sheets
@@ -80,6 +82,29 @@ python -B tools/character_pipeline/bible.py mara --walks --verify --sheets
 - `--cached` rebuilds validation results and missing records from completed local renders without contacting the workstation. `--verify` requires intact existing outputs and receipts. Both modes require cached guides. A live submission budget covers all requested characters and retries. Rerun after a budget stop to reuse completed work.
 
 The CLI exits 0 on technical completion, 2 for a recorded incomplete turnaround or walk and 1 on an execution error. Each retained walk lists the exact ordered reference hashes, candidates and final loop results. Successful experiments stay `EXPERIMENT_ONLY`. Reference images can disagree about hand placement or fine details. Review both directions before considering game integration.
+
+### Check held objects
+
+For characters carrying an object, run the offline check against a verified bible before requesting a walk. Use the same policy on the subsequent `bible.py --walks` command.
+
+```powershell
+python -B tools/character_pipeline/audit_props.py nell --references --policy turnaround
+```
+
+`bible.py --live --walks` repeats this check after the turnaround stage, before the first fitted walk job. It stops with exit 1 if a selected view lacks a projected hand, the hands overlap in profile, the item has no detector, or the expected prop lacks clear evidence on the assigned side. The current combined policy uses both unprojected isometric views and an overlapping profile. It will stop for characters carrying items. Try the matching A-pose policy after inspecting those views. Characters with free hands follow the existing route. Historical `--cached` and `--verify` runs remain available. The original `bake.py` control pipeline is unchanged.
+
+Once a fitted walk exists, run the audit for that policy. Use `--policy both` only when both experiments exist.
+
+```powershell
+python -B tools/character_pipeline/audit_props.py nell --policy both --sheets
+python -B tools/character_pipeline/audit_props.py nell --policy both --verify
+```
+
+Each audit verifies the sources offline. It reads [the fitting slots](fittings.json), registers the projected hands to the matted sprite, and checks for a woven basket and wooden spoon. The tiny cup remains unsupported. A clear signal means that the shape and placement passed these tests. Inspect grip, depth, material, scale and consistency by eye. Ambiguous hands stay in the report. For a new design, a basket transplant requires an authored polygon, a grip origin in donor pixels and the SHA-256 of that same character's front cutout in [stencils.json](attachments/stencils.json). Both edit operations currently require the calibrated basket and spoon pairing. Review the color and silhouette rules and add regression fixtures before extending them to another design.
+
+Find `audit.json`, the edited candidates and their `.mask.png` files in `tools/out/bakes/attachments/<id>/<hash>/`. Each mask marks every changed pixel in white. The report lists blocked references, measurements, original hashes, subsequent phase checks, loop metrics and unresolved walk frames. `--sheets` creates a comparison under `reviews/` when edits exist. `--verify` regenerates the proposals in scratch space, checks every byte against the saved hashes and compares the report. Exit 0 means the audit completed. Inspect `unresolved_walk_frames` and `blocked_references` separately. No proposal is selected as a reference or written to the game.
+
+Use [the replay steps](trials/attachments-01/README.md#reproduce-offline) to include the proposals in an offline archive or rebuild them from the original renders.
 
 To retain an experiment together with its full control, add `--bibles` to the replay export below. Use `--also-turnaround nell` to include Nell's single-reference comparison. The [trial report](trials/turnaround-01/README.md) includes the offline rebuild test and the exact commands used for the comparison.
 
