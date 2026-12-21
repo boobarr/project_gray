@@ -1,5 +1,30 @@
 # Project Gray: Handoff
 
+## Start here for the next session
+
+The current work is the offline [character pipeline](tools/character_pipeline/README.md). Brent's priority is repeatable character creation with consistent, removable props and clothing. The [creator design](docs/character-creation.md) covers the sin and virtue pairs. The dated project notes farther down describe earlier milestones. The playable island still uses the placeholder villager.
+
+**Last verified result.** Commit `343226b` froze the first belt prediction before scoring. Commit `2e3b8ba` added the [comparison](tools/character_pipeline/trials/stride-01/README.md) and checks. All 113 pipeline tests passed twice in a clean copy. The study replay matched the archived measurements, layers and sheet byte for byte. It used existing images. No walk or asset received production approval.
+
+**Proposed next experiment, awaiting Brent's go.** Use the three remaining front poses in Ivo's archived combined walk. Keep the original [belt detector](tools/character_pipeline/asset_library/belt.py) and `stride-01` frozen. Run the following steps offline.
+
+1. Run the baseline check below. Adapt the input selection for `walk_front_f1_contact_L`, `walk_front_f3_contact_R` and `walk_front_f4_passing_R`. Avoid opening the combined walk sheet or target crops yet.
+2. Save all three predictions or explicit detection failures, input hashes and the four-pixel radial tolerance in one local checkpoint. Keep coordinates hidden until all three visual estimates have been recorded on the original images.
+3. Report each error against the visual estimate and the fixed standing point (232, 270). Include failed detections in the total. Score before cleanup or corrections. Check buckle visibility and arm coverage separately. A crossing needs a foreground mask because the first pose's clearance check assumes a visible gap.
+4. Save the new evidence separately. Replay from a clean copy and report the results before starting another milestone. No new GPU renders are expected for this test.
+
+From the repository root on Windows, run these serially at low priority. The first command checks the baseline before changing validation. The second replays just the completed single-frame comparison. The last exercises a disposable copy after changes.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/character_pipeline/check.ps1
+python -B tools/character_pipeline/stride_study.py --trial --sheet
+python -B tools/character_pipeline/test_portability.py
+```
+
+The existing local edit to `tools/beast_bench.ps1` predates the pipeline work. Preserve it separately. Read [AGENTS.md](AGENTS.md) before any gameplay work.
+
+## Pipeline history
+
 **GPU routing.** Use The Beast first for GPU work. It is the big Windows RTX 5080 workstation at `192.168.88.4:8188`. Leave the Linux machine alone. Brent allows this laptop as a backup when The Beast is busy and work would otherwise stall. Avoid competing local workloads. Keep local checks serial and low priority when practical.
 
 **First passing step.** See the [fixed and predicted placements](tools/character_pipeline/trials/stride-01/stride.png), [measurements](tools/character_pipeline/trials/stride-01/README.md) and [offline replay](tools/character_pipeline/README.md#predict-a-walking-belt-point). The frozen prediction matched one visual estimate at (215, 261). The standing point missed by 19.2 pixels but still passed the contact screen and covered 23 buckle pixels. Keep the separate buckle and arm checks. Removing two painted pouches took manual traces. The next proposed test is to freeze the other three front-phase predictions together before viewing or marking their target crops. Keep the detector and four-pixel tolerance fixed, and count any missing predictions.
