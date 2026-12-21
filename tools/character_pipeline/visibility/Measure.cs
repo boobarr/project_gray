@@ -23,43 +23,54 @@ public static class DepthCheck {
         }
     }
 
-    public static int[][] Measure(string directory, int[] points) {
+    static int Sample(byte[][] depths, int i, int index) {
+        return depths[index/3][i+2-index%3];
+    }
+
+    public static int[][] Measure(string directory, int[] points, int[] palette) {
         var ids = Pixels(directory, "ownership");
-        var body = Pixels(directory, "body_depth");
-        var props = Pixels(directory, "prop_depth");
-        var count = new int[5][];
-        for (int i=0; i<5; i++) count[i] = new int[5];
-        var depth = new int[5];
+        bool wardrobe = palette!=null && palette.Length>0;
+        if (!wardrobe) palette = Colors;
+        int size = palette.Length;
+        var depths = new byte[size/3 + 1][];
+        for (int i=0; i<depths.Length; i++)
+            depths[i] = Pixels(directory, wardrobe ? "depth_"+i : (i==0 ? "body_depth" : "prop_depth"));
+        var count = new int[size][];
+        for (int i=0; i<size; i++) count[i] = new int[size];
         for (int p=0; p<W*W; p++) {
             int i=p*4;
             int rgb = ids[i+2]*65536 + ids[i+1]*256 + ids[i];
-            if (rgb==0 && props[i]==0 && props[i+1]==0 && props[i+2]==0 &&
-                    body[i]==0 && body[i+1]==0 && body[i+2]==0) continue;
-            int owner = Array.IndexOf(Colors, rgb);
+            if (rgb==0) {
+                foreach (var plane in depths)
+                    if ((plane[i]|plane[i+1]|plane[i+2])!=0)
+                        throw new InvalidDataException("Depth outside ownership map");
+                continue;
+            }
+            int owner = Array.IndexOf(palette, rgb);
             if (owner<0 || p%W<3 || p%W>=W-3 || p/W<3 || p/W>=W-3)
                 throw new InvalidDataException("Unexpected label or clipped layer at pixel " + p);
-            depth[0]=body[i+2]; depth[1]=body[i+1]; depth[2]=body[i];
-            depth[3]=props[i+2]; depth[4]=props[i+1];
-            if (depth[owner]==0 || depth[owner]!=props[i])
+            int front = Sample(depths, i, size);
+            if (front==0 || Sample(depths, i, owner)!=front)
                 throw new InvalidDataException("Ownership and composite depth differ");
-            for (int layer=0; layer<5; layer++) {
-                if (depth[layer]==0) continue;
-                if (depth[layer]>depth[owner] || depth[layer]==1 || depth[layer]==255)
+            for (int layer=0; layer<size; layer++) {
+                int value = Sample(depths, i, layer);
+                if (value==0) continue;
+                if (value>front || value==1 || value==255)
                     throw new InvalidDataException("Invalid or saturated depth");
                 count[layer][owner]++;
             }
+            for (int j=size+1; j<depths.Length*3; j++)
+                if (Sample(depths, i, j)!=0) throw new InvalidDataException("Unexpected channel");
         }
-        // Every primitive group must cover its own projected center when
-        // considered alone, even when it is entirely hidden in the composite.
-        for (int layer=0; layer<5; layer++) {
-            int x=points[layer*2], y=points[layer*2+1];
+        // Check the center of every part against its isolated depth channel.
+        for (int j=0; j<points.Length; j+=3) {
+            int layer=points[j], x=points[j+1], y=points[j+2];
             int sum=0;
             foreach (int n in count[layer]) sum+=n;
-            if (x==-1 && y==-1 && sum==0) continue;
+            if (x==-1 && y==-1 && sum==0 && !wardrobe) continue;
             if (x<0 || x>=W || y<0 || y>=W) throw new InvalidDataException("Unexpected layer");
-            int pixel=(y*W+x)*4;
-            int sample = layer<3 ? body[pixel+2-layer] : props[pixel+5-layer];
-            if (sample==0) throw new InvalidDataException("Missing landmark on layer " + layer);
+            if (Sample(depths,(y*W+x)*4,layer)==0)
+                throw new InvalidDataException("Missing landmark on layer " + layer);
         }
         return count;
     }

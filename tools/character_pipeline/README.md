@@ -132,6 +132,26 @@ python -B tools/character_pipeline/visibility_pass.py nell --verify tools/out/ba
 
 The join checks the source bible, plan, walk, policy and original sprites. It writes separate comparison records and a review sheet. The source audit, original renders and proposed repairs stay intact.
 
+### Check hair, clothing and accessories
+
+Use `--wardrobe` to measure each fitted surface independently. The [wardrobe comparison](trials/wardrobe-01/README.md) includes Nell, Ivo and Mara, the color and depth conventions, and the limitations of the clothing proxies. To recheck all three examples offline or inspect one archive, run the following commands.
+
+```powershell
+python -B tools/character_pipeline/test_wardrobe.py
+python -B tools/character_pipeline/visibility_pass.py ivo --wardrobe --verify tools/character_pipeline/trials/wardrobe-01/ivo.zip
+```
+
+For new work, use the verified fitted guides from the character bible stage. With the project's isolated Godot available, the first command checks the geometry of all 28 selections without a model, GPU render or network request. The second renders missing poses on the configured graphics worker. Replace `nell` with the character ID.
+
+```powershell
+python -B tools/character_pipeline/test_fittings.py --wardrobe
+python -B tools/character_pipeline/visibility_pass.py nell --wardrobe --live --limit 12 --wait 240 --sheet --pack
+```
+
+The worker checks its queue before each pose. `--wait` is the maximum number of seconds to wait for a free worker per pose. The default is zero. This wait applies only to a busy queue or low reported GPU memory. After an interruption, repeat the command to reuse completed poses and fetch jobs with confirmed tickets. An uncertain submission stops for inspection. Keep the earlier `--audit` comparisons on the five-layer pass.
+
+Look in the printed `tools/out/bakes/wardrobe/<id>/<hash>/` folder. The channel index in `visibility.json` identifies each layer's PNG, color channel and visible surface color. Use `--verify <folder> --wardrobe --sheet` with the same character ID to regenerate the chart offline. The sheet pairs each surface map with the current matching A-pose when available. Otherwise it uses a striped cutaway. A shared proxy receives a warning because equal depth cannot resolve its owner. An unmodeled hairstyle has no measured channel. Each percentage describes the projected geometry. Check the sprite separately for drift, substitutions or missing details.
+
 ## Generate a candidate set
 
 Run the offline checks above first. For new mannequin guides, use the [project's pinned Godot install](../../README.md#isolated-godot-install) with its `_sc_` marker and an active desktop. The [studio](studio/render.gd) is an asset generator with no game scene. It renders the actual joints, garment, camera and pose of each job. The projected height comes from the skull and boot geometry. Blank, clipped or duplicate guides stop the run.

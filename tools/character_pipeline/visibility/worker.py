@@ -17,15 +17,25 @@ LAYERS = ("body", "left_hand", "right_hand", "left_prop", "right_prop")
 PRIMITIVES = ("SphereMesh", "CapsuleMesh", "CylinderMesh")
 
 
-def graph_for(shapes):
+def shader_source(name):
+    source = (HERE / name).read_text(encoding="utf-8")
+    common = (HERE / "intersections.glsl").read_text(encoding="utf-8").rstrip()
+    return source.replace("/* INTERSECTIONS */", common)
+
+
+def geometry_table(shapes, layers):
     rows = []
     for item in shapes:
-        for name, extra in (("center", LAYERS.index(item["part"])), ("u", PRIMITIVES.index(item["kind"])),
+        for name, extra in (("center", layers.index(item["part"])), ("u", PRIMITIVES.index(item["kind"])),
                             ("v", item["half_height"]), ("d", item["slope"])):
             row = [float(x) for x in [*item[name], extra]]
             require(len(row) == 4 and all(abs(x) < 10000 for x in row), "Invalid projection")
             rows.append("vec4(" + ",".join(map(str, row)) + ")")
-    shader = (HERE / "layers.glsl").read_text(encoding="utf-8").replace("/* GEOMETRY */", ",\n    ".join(rows))
+    return ",\n    ".join(rows)
+
+
+def graph_for(shapes):
+    shader = shader_source("layers.glsl").replace("/* GEOMETRY */", geometry_table(shapes, LAYERS))
     graph = {
         "1": {"class_type": "EmptyImage", "inputs": {"width": 512, "height": 512, "batch_size": 1, "color": 0}},
         "2": {"class_type": "GLSLShader", "inputs": {"fragment_shader": shader, "size_mode": "from_input",
@@ -56,30 +66,52 @@ def status(ws, backup):
     return info, busy
 
 
+class Busy(ValueError):
+    """No available queue. No submission was attempted."""
+
+
 def select_worker():
     primary = Workstation(1)
     info, busy = status(primary, False)
     if not busy:
         return primary, info
     url = os.environ.get("PGRAY_BACKUP_URL")
-    require(url, "The Beast is busy. No laptop backup configured. Rerun to resume.")
+    if not url:
+        raise Busy("The Beast is busy. No laptop backup configured. Rerun to resume.")
     backup = Workstation(1)
     backup.base = url.rstrip("/")
     info, busy = status(backup, True)
-    require(not busy, "Both graphics workers are busy. Rerun to resume.")
+    if busy:
+        raise Busy("Both graphics workers are busy. Rerun to resume.")
     return backup, info
 
 
+def available_worker(wait):
+    end = time.monotonic() + wait
+    while True:
+        try:
+            return select_worker()
+        except Busy:
+            remaining = end - time.monotonic()
+            if remaining <= 0:
+                raise
+            print("Graphics queue busy. Waiting for a free slot.", flush=True)
+            time.sleep(min(15, remaining))
+
+
 def execute(directory, shapes, budget):
-    graph = graph_for(shapes)
+    return run_graph(directory, graph_for(shapes), budget)
+
+
+def run_graph(directory, graph, budget, images=IMAGES, wait=0):
     path = directory / "queue.json"
     receipt = directory / "images.json"
     if receipt.exists():
-        return verify_images(directory, graph)
+        return verify_images(directory, graph, images)
     directory.mkdir(parents=True, exist_ok=True)
     if not path.exists():
         require(budget[0] > 0, "Visibility submission limit reached. Rerun to resume.")
-        ws, info = select_worker()
+        ws, info = available_worker(wait)
         print(f"Rendering {directory.name} on {info['host']} / {info['device']}", flush=True)
         ticket = {"graph": digest(graph), "client_id": uuid.uuid4().hex, "worker": info}
         # submit creates an exclusive ticket before sending. Never re-submit
@@ -89,12 +121,12 @@ def execute(directory, shapes, budget):
         atomic(path, encoded(ticket))
     ticket = read_json(path)
     require(ticket["graph"] == digest(graph) and ticket.get("prompt_id"), f"Inspect queue ticket {path}")
-    hashes = fetch(directory, ticket)
+    hashes = fetch(directory, ticket, images)
     atomic(receipt, encoded({"graph": ticket["graph"], "worker": ticket["worker"], "files": hashes}))
-    return verify_images(directory, graph)
+    return verify_images(directory, graph, images)
 
 
-def fetch(directory, ticket):
+def fetch(directory, ticket, images):
     backup = ticket["worker"]["host"] == "laptop"
     ws = Workstation(0)
     if backup:
@@ -113,7 +145,7 @@ def fetch(directory, ticket):
                   if k == "execution_error"]
         raise ValueError(f"Remote graphics job failed: {errors}")
     hashes = {}
-    for i, name in enumerate(IMAGES):
+    for i, name in enumerate(images):
         image, = entry["outputs"][str(i+3)]["images"]
         query = urllib.parse.urlencode({k: image[k] for k in ("filename", "subfolder", "type")})
         dest = directory / (name + ".png")
@@ -126,9 +158,9 @@ def fetch(directory, ticket):
     return hashes
 
 
-def verify_images(directory, graph):
+def verify_images(directory, graph, images=IMAGES):
     record = read_json(directory / "images.json")
-    require(len(set(record["files"].values())) == len(IMAGES), "Duplicate graphics outputs")
+    require(len(set(record["files"].values())) == len(images), "Duplicate graphics outputs")
     require(record["graph"] == digest(graph) and record["files"] == {
-        name: png(directory / (name + ".png")) for name in IMAGES}, f"Changed layer output {directory}")
+        name: png(directory / (name + ".png")) for name in images}, f"Changed layer output {directory}")
     return record

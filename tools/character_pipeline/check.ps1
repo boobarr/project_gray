@@ -14,6 +14,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Turnaround and attachment checks failed' }
 if ($LASTEXITCODE -ne 0) { throw 'Held object regression checks failed' }
 & python -B (Join-Path $PSScriptRoot 'test_visibility.py')
 if ($LASTEXITCODE -ne 0) { throw 'Visibility regression checks failed' }
+& python -B (Join-Path $PSScriptRoot 'test_wardrobe.py')
+if ($LASTEXITCODE -ne 0) { throw 'Wardrobe regression checks failed' }
 
 $build = Join-Path $PSScriptRoot 'build.py'
 if ($Write) {
