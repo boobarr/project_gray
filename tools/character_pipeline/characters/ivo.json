@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "ivo",
+  "name": "Ivo",
+  "body": {
+    "torso_h": 0.81, "chest_rx": 0.25, "chest_rz": 0.19,
+    "belly_rx": 0.21, "belly_rz": 0.17, "sh_bar_w": 0.58, "sh_bar_r": 0.095,
+    "neck_h": 0.13, "neck_r": 0.08, "head_r": 0.205,
+    "leg_len": 1.11, "leg_r": 0.078, "hip_x": 0.115,
+    "arm_len": 0.87, "arm_r": 0.064, "sh_x": 0.30
+  },
+  "appearance": {
+    "skin": "sandy tan clay",
+    "hair": "swept back silver hair and a neatly cropped silver beard",
+    "face": "a long hooked nose, narrow eyes and a wry smile",
+    "clothes": "a pine green work shirt, broad leather belt, rust orange trousers and dark brown boots",
+    "shell": "pants"
+  },
+  "soul": {
+    "greed": "overstuffed_coin_purse", "patience": "hourglass_pendant",
+    "pride": "polished_buckle", "diligence": "rolled_work_sleeves"
+  },
+  "mannerisms": { "walk": "lanky_stride", "greeting": "quiet_nod" },
+  "desire": "comfort",
+  "attachments": { "loves": ["apples"], "fears": ["crowds"] },
+  "art": { "seed": 2202292847, "overrides": {} }
+}

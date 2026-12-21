@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "nell",
+  "name": "Nell",
+  "body": {
+    "torso_h": 0.73, "chest_rx": 0.30, "chest_rz": 0.22,
+    "belly_rx": 0.27, "belly_rz": 0.23, "sh_bar_w": 0.53, "sh_bar_r": 0.105,
+    "neck_h": 0.10, "neck_r": 0.097, "head_r": 0.225,
+    "leg_len": 0.82, "leg_r": 0.095, "hip_x": 0.145,
+    "arm_len": 0.71, "arm_r": 0.079, "sh_x": 0.315
+  },
+  "appearance": {
+    "skin": "warm honey clay with freckles",
+    "hair": "a single chunky turquoise topknot",
+    "face": "round brown eyes, a button nose and a broad gap-toothed grin",
+    "clothes": "plum purple overalls over a butter yellow shirt with black work boots",
+    "shell": "pants"
+  },
+  "soul": {
+    "sloth": "sleep_mask_on_forehead", "gluttony": "oversized_wooden_spoon",
+    "lust": "rose_in_hair", "kindness": "heart_shaped_patch",
+    "humility": "plain_wooden_buttons", "charity": "woven_gift_basket"
+  },
+  "mannerisms": { "walk": "heavy_stomp", "greeting": "little_bow" },
+  "desire": "belonging",
+  "attachments": { "loves": ["chickens", "crowds"], "fears": ["thunder"] },
+  "art": { "seed": 3809643574, "overrides": {} }
+}

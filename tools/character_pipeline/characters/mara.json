@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "mara",
+  "name": "Mara",
+  "body": {
+    "torso_h": 0.63, "chest_rx": 0.33, "chest_rz": 0.24,
+    "belly_rx": 0.36, "belly_rz": 0.29, "sh_bar_w": 0.55, "sh_bar_r": 0.11,
+    "neck_h": 0.07, "neck_r": 0.11, "head_r": 0.26,
+    "leg_len": 0.59, "leg_r": 0.102, "hip_x": 0.16,
+    "arm_len": 0.61, "arm_r": 0.09, "sh_x": 0.35
+  },
+  "appearance": {
+    "skin": "deep warm brown clay",
+    "hair": "short black curls in a rounded bob",
+    "face": "arched eyebrows, dark bead eyes and a mischievous smile",
+    "clothes": "a cobalt blue flared knee-length dress with short sleeves and red ankle boots",
+    "shell": "skirt",
+    "skirt": { "skirt_len": 0.29, "skirt_top_r": 0.29, "skirt_bot_r": 0.41 }
+  },
+  "soul": { "wrath": "knotted_red_scarf", "kindness": "daisy_chain" },
+  "mannerisms": { "walk": "heavy_stomp", "greeting": "big_wave" },
+  "desire": "independence",
+  "attachments": { "loves": ["flowers"], "fears": ["apples"] },
+  "art": { "seed": 1549715558, "overrides": {} }
+}
