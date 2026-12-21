@@ -1,0 +1,264 @@
+{
+  "fit": {
+    "book": "2eee391a3de7fc7e0de8074ed0f4703dc94e0ba42e5e1a540c1e85113916512b",
+    "studio": {
+      "back": {
+        "bottom": 450,
+        "hue_error": 0,
+        "intersection": 0,
+        "left": 57,
+        "median_rgb": "#8C3D49",
+        "paint": 101731,
+        "right": 439,
+        "stature": 512,
+        "target": 0,
+        "top": 72
+      },
+      "bottom": {
+        "bottom": 382,
+        "hue_error": 0,
+        "intersection": 0,
+        "left": 73,
+        "median_rgb": "#6F3038",
+        "paint": 59994,
+        "right": 455,
+        "stature": 512,
+        "target": 0,
+        "top": 128
+      },
+      "front": {
+        "bottom": 450,
+        "hue_error": 0,
+        "intersection": 0,
+        "left": 73,
+        "median_rgb": "#5F2A31",
+        "paint": 101730,
+        "right": 455,
+        "stature": 512,
+        "target": 0,
+        "top": 72
+      },
+      "hero": {
+        "bottom": 458,
+        "hue_error": 0,
+        "intersection": 0,
+        "left": 72,
+        "median_rgb": "#5E2A31",
+        "paint": 91378,
+        "right": 422,
+        "stature": 512,
+        "target": 0,
+        "top": 92
+      },
+      "left": {
+        "bottom": 450,
+        "hue_error": 0,
+        "intersection": 0,
+        "left": 130,
+        "median_rgb": "#7E3742",
+        "paint": 60375,
+        "right": 384,
+        "stature": 512,
+        "target": 0,
+        "top": 72
+      },
+      "right": {
+        "bottom": 450,
+        "hue_error": 0,
+        "intersection": 0,
+        "left": 128,
+        "median_rgb": "#7A353F",
+        "paint": 60375,
+        "right": 382,
+        "stature": 512,
+        "target": 0,
+        "top": 72
+      },
+      "top": {
+        "bottom": 384,
+        "hue_error": 0,
+        "intersection": 0,
+        "left": 73,
+        "median_rgb": "#95414E",
+        "paint": 59993,
+        "right": 455,
+        "stature": 512,
+        "target": 0,
+        "top": 130
+      }
+    },
+    "views": {
+      "a_back": {
+        "decision": "inspect",
+        "hue_error": 8,
+        "median_rgb": "#CE5E5D",
+        "pixels": 265,
+        "sample": [
+          270,
+          125,
+          290,
+          144
+        ],
+        "screen": "partial_view",
+        "sprite": "89237bdc242be00a5a85eda8885673ae1a80c995739bcc63886d69f1aadf160f",
+        "width_ratio": 0.238
+      },
+      "a_front": {
+        "decision": "color_drift",
+        "hue_error": 23,
+        "median_rgb": "#7F4865",
+        "pixels": 284,
+        "sample": [
+          223,
+          122,
+          243,
+          141
+        ],
+        "screen": "consistent",
+        "sprite": "7b39b3892ffaab00a73429c4eac2e7f73a16610f67cbd7f2d90040347b439040",
+        "width_ratio": 0.253
+      },
+      "a_left": {
+        "decision": "check_visibility",
+        "hue_error": 4,
+        "median_rgb": "#B93F46",
+        "pixels": 152,
+        "projection": {
+          "overlap": 0.0,
+          "projected": [
+            235,
+            119,
+            244,
+            126
+          ],
+          "visibility": 0.06792
+        },
+        "sample": [
+          218,
+          133,
+          234,
+          146
+        ],
+        "screen": "occluded",
+        "sprite": "53a714d6c30f138eefb181ea0c37d76c372ce8c6e68e47664aadaa82be5a69c8",
+        "width_ratio": 0.17
+      }
+    }
+  },
+  "id": "flower_rose_001",
+  "inputs": {
+    "asset": "ef265521d05caf006a96b8b8ef625959ecee49fdbabc95ad6e7e594db668a6f6",
+    "files": {
+      "back": "09416adc0244595569aa19e9748bf7e6a8ff1da769d99aed5f199d4a818084e9",
+      "bottom": "203330615c30649ca650e06d5b1f8a55de183f0f3f4a6cadd4d3dea99712c7a2",
+      "far": "f59ab950a63f79b3ca8fb9318bbfd054faa806bda246bf628cad92f12a84fa58",
+      "far_control": "4cf0709accf736e6fb772d0c1b5f812c8e14621db1171b6913d21acd25b102d5",
+      "far_reference": "d10216429152c4280ba7ad05e8a8988ff6b23b128868a6f235c2b9eb2e6bf386",
+      "front": "4afe3dff3a37f88b2c12249addec81cff624f0407b95dae591b5990264013a25",
+      "hero": "c36f820a0658a705983b6c875a3f2e4eee96117e77aee6048dd1d13e19a47a79",
+      "left": "ff675f3f06b7417649b10ddadfbf37331fefce20da20286e2d6fc21e14106358",
+      "near": "3e120ea1340549ed34f50855c3657fb6f1a19030477e2765ef956a009ad11fd1",
+      "near_control": "f4c55aca5537aecfb78172d9a64b2170ade190b0a6846839fbc137dee4362568",
+      "near_reference": "78ab919d6735d4c2d23e986f5bf9ec94b098e34516482a6a8503f25d616eca71",
+      "right": "c7ed765f5efa27f52e26925cdab7b2d9aeed927ad769c5f4755dfb153c5b4782",
+      "top": "c59e581bcfb039b17347a84039247d646f9963e09779123803c37c9b909f77d9"
+    },
+    "graphs": {
+      "far_control": "fdffbd3c0f775570fcc5b486cb9c4d2d3e81a17bce0895b48acc7c0f5666b750",
+      "far_reference": "7d943f40b89f2feb33181bf81cc3c5781d20efc1b49a9bec0ddbe58d473ed783",
+      "near_control": "838038c8c2deae3a14a4bd7d25bdd3b7c5675f53cc820d2aeb605a70b25e7f18",
+      "near_reference": "7fb1a0cf10040130b026bbcd14759ec2086d130eef241c161228027b558ba701"
+    },
+    "spec": "5a1c9e0f22fadd3fb24be5b7c56b6d96c39efd6fb0a5fab27cf39cb1805c9d6a",
+    "studio": "cc855d3d49d1739f58eee87500e20d8eb695a0f76d88c351c664480fbc7c531f",
+    "worker": {
+      "comfyui": "0.47.0",
+      "device": "cuda:0 NVIDIA GeForce RTX 5080 : cudaMallocAsync",
+      "host": "beast",
+      "os": "win32"
+    }
+  },
+  "pairs": {
+    "far": {
+      "control": {
+        "bottom": 435,
+        "hue_error": 13,
+        "in_band": true,
+        "intersection": 70526,
+        "iou": 0.8688,
+        "left": 104,
+        "median_rgb": "#A2746F",
+        "paint": 78159,
+        "right": 409,
+        "stature": 0,
+        "target": 73545,
+        "top": 69
+      },
+      "hue_error_delta": -3,
+      "iou_delta": -0.0164,
+      "reference": {
+        "bottom": 443,
+        "hue_error": 10,
+        "in_band": true,
+        "intersection": 70470,
+        "iou": 0.8524,
+        "left": 104,
+        "median_rgb": "#906361",
+        "paint": 79598,
+        "right": 408,
+        "stature": 0,
+        "target": 73545,
+        "top": 69
+      }
+    },
+    "near": {
+      "control": {
+        "bottom": 421,
+        "hue_error": 14,
+        "in_band": true,
+        "intersection": 72291,
+        "iou": 0.79,
+        "left": 101,
+        "median_rgb": "#B98781",
+        "paint": 76139,
+        "right": 438,
+        "stature": 0,
+        "target": 87655,
+        "top": 87
+      },
+      "hue_error_delta": -2,
+      "iou_delta": 0.0565,
+      "reference": {
+        "bottom": 447,
+        "hue_error": 12,
+        "in_band": true,
+        "intersection": 83694,
+        "iou": 0.8465,
+        "left": 83,
+        "median_rgb": "#B5827F",
+        "paint": 94910,
+        "right": 445,
+        "stature": 0,
+        "target": 87655,
+        "top": 78
+      }
+    }
+  },
+  "pipeline": {
+    "artwork/Art.cs": "cdd6411faec5287f21c4211125e3f0dc3e59fa4595069effd99d319b8c5ff998",
+    "asset_library/Component.cs": "b4f47fd08fdb1fced4afb40e0c20887ddc75f7b9d3fc25ced3b0f2e6c0f7068f",
+    "asset_library/board.ps1": "a9b8295ad13f678956e18feba6f79793b84e824806eeed3d99d86446065f25fe",
+    "asset_library/experiment.py": "085323e8ac30d43d64d554dda1f98b12e959e0c512a6773866b6b31a08b128e3",
+    "asset_library/fitting.py": "47454fc46fcff0c9b9e2740caac8433b80a872885187481956991e0984cc008a",
+    "asset_library/measure.ps1": "6aab89da0ed15074fd0638d14da0f88e88f8eef3d259ccb01cf32fbb8df1f688",
+    "asset_library/review.py": "074d8b020c4dd54bb0379eab2b497e8494478e0fdbad27e63bc433bdc83dff4c",
+    "asset_library/studio.py": "dd87303ca9dac6aca1aff141867f3d7bf623ef5cc60b9dc76c9e9427874a85b1",
+    "asset_study.py": "981b9932ccbc7815ae2f3158fb4f2dadd7f8530e701c7c6948ed7e42473681e8"
+  },
+  "state": "EXPERIMENT_ONLY",
+  "thresholds": {
+    "hue_error_max": 15,
+    "iou_min": 0.78,
+    "pixel_min": 500
+  }
+}

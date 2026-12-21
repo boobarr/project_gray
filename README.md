@@ -26,6 +26,7 @@ wanders around at random. The island shape is new every run.
 - [Hair, clothing and individual accessories across 36 poses](tools/character_pipeline/trials/wardrobe-01/README.md)
 - [Artwork checks on 44 cutouts and two proposed rose placements](tools/character_pipeline/trials/artwork-01/README.md)
 - [Reference approval and two targeted back-view retakes](tools/character_pipeline/trials/references-01/README.md)
+- [Reusable rose, pouch and dress sheets and a six-pair reference test](tools/character_pipeline/trials/assets-01/README.md)
 
 ## Tech
 

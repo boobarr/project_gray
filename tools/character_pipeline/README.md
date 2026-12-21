@@ -12,6 +12,8 @@ The [held object trial](trials/attachments-01/README.md) adds 22 registered cuto
 
 The [artwork comparison](trials/artwork-01/README.md) uses the [wardrobe layers](trials/wardrobe-01/README.md) to check the saved sprites. It covers four walks, catches conflicting reference details and isolates two possible repairs to Nell's rose.
 
+The [component study](trials/assets-01/README.md) separates an accessory or garment from the villager wearing it. See [the studio commands](#review-an-accessory-or-garment) to reproduce the sheets and the paired reference test.
+
 ## Run from the repository root
 
 ```powershell
@@ -23,6 +25,53 @@ Use Windows PowerShell and Python 3.10+ on PATH. Omit `-Write` to check without 
 The write step saves one `character.json` per villager under `tools/out/characters/<id>/<sha256>/`. The folder name is the digest of the exact output bytes. Reruns check existing files before reusing them. Changed inputs produce a new version. A damaged file stops the build. Keep previous versions for comparisons.
 
 For the full portability test, run `python -B tools/character_pipeline/test_portability.py`. It copies the pipeline, validator, engine version and golden prompt file to a temporary workspace. A damaged guide and an invalid character must each prevent publication. The test then adds a valid character, compiles twice and compares the output bytes against the originals.
+
+## Review an accessory or garment
+
+Start with the [three candidate sheets and the paired images](trials/assets-01/README.md). Run these commands from the repository root to rebuild and check the trial on Windows without a model, a graphics worker or an existing cache.
+
+```powershell
+python -B tools/character_pipeline/asset_study.py --trial --sheet
+python -B tools/character_pipeline/asset_study.py --trial --verify
+```
+
+Pass a single ID such as `coin_pouch_001` to focus on one item. The first command checks the archives and graph hashes, measures the images and prints the asset IDs and output paths. It rebuilds a comparison board when all three items are selected. The second command requires matching local views, records and measurements. The regular `check.ps1` also replays the archives from scratch and compares each audit with its saved result.
+
+### Make a new draft
+
+1. Define the asset in [catalog.json](asset_library/catalog.json). Keep the trial entries frozen. Give a new design a stable ID. Record material, base, accent and trim colors, identifying features, attachment side, count, scale reference, permitted movement and defects. Use the wearer's anatomical side.
+2. Use one model for all views. The [studio](asset_library/studio.py) rotates an orthographic camera around a single clay form. It outputs a three-quarter view, six orthographic views and two gray pose guides in one job. A new kind of object needs its own form, material sampling and mount rule. Current forms cover one temple ornament, one belt accessory and one dress shell.
+3. Select a registered fitting and three crop rectangles. This study uses the frozen [reference reviews](trials/references-01/README.md) and their actual cutouts. A different wearer needs corresponding evidence. Check the whole crop, including any hands, band, belt, scarf or flowers. The measured region can cover only part of the object.
+4. Inspect the sheet first. The optional comparison costs four additional jobs per asset. For a new experiment keep the original reports and run a separate comparison. Keep the recipe common across characters.
+
+```powershell
+python -B tools/character_pipeline/asset_study.py coin_pouch_001 --live --limit 1 --sheet
+python -B tools/character_pipeline/asset_study.py coin_pouch_001 --live --compare --limit 4 --sheet --pack
+```
+
+Without `--live`, the studio and comparison read the local render cache only. Use `--trial` for the portable fixtures. For a complete new three-item run the upper bound is 15 jobs. The budget counts new submissions. Matching receipts are reused. Rerun the same command after a timeout to collect the existing result. If a receipt lacks a prompt ID, inspect the workstation queue before taking any action. The CLI refuses to resend an uncertain job.
+
+Use `--live --serial --wait 600` on a shared Beast to wait up to ten minutes for a queue slot per new request. The CLI checks for the Windows RTX 5080 and allows one pending prompt behind a running prompt. It leaves existing work in place. Normal studio rendering uses the established idle-worker policy with the optional configured laptop fallback. The paired model test uses The Beast. The comparison uploads only the gray pose and, for the reference arm, the isolated front view.
+
+With `--compare --pack --sheet`, the last printed path is a self-contained set of comparison files under `tools/out/bakes/asset_library/exports/`. Each entry has a named ZIP, JSON audit and review sheet. A three-item export also includes the comparison board. Save that directory alongside the matching pipeline revision and earlier fitting trials. Replay it on a fresh checkout with the path supplied as `$ExportDir`.
+
+```powershell
+python -B tools/character_pipeline/asset_study.py --replay $ExportDir --sheet
+python -B tools/character_pipeline/asset_study.py --replay $ExportDir --verify
+```
+
+### Record a component decision
+
+The seven colored views, construction notes, palette, attachment contract and form define a reusable asset under `tools/out/bakes/asset_library/<id>/v<revision>/<digest>/`. The wearer, crop, experiment prompt and comparison scores belong to a separate study under `tools/out/bakes/asset_library/studies/<digest>/`. Its audit records the full asset digest. `--pack` prints a content-addressed ZIP under `tools/out/bakes/replays/`. Each archive contains 13 PNGs and a manifest. The earlier character trials supply the fittings.
+
+After a human reviews the seven views and the fitting evidence, use the full asset digest printed by the reviewed command and the reviewer's name. The following example expects both variables to have been supplied by that reviewer.
+
+```powershell
+python -B tools/character_pipeline/asset_study.py coin_pouch_001 --trial --verify --approve $AssetDigest --reviewer $Reviewer
+python -B tools/character_pipeline/asset_study.py coin_pouch_001 --trial --verify --verify-approval
+```
+
+For a local draft, replace `--trial` with the same mode used for its sheet, either `--compare` or no mode flag. Each revision can have only one approved digest. Give changed art a new revision after approval. The decision applies only to the component. It cannot authorize a character reference, a walk or a game release. Trial sheets remain labeled as candidates.
 
 ## Author a character
 

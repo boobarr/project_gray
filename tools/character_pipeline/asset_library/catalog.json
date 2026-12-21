@@ -1,0 +1,206 @@
+[
+  {
+    "id": "flower_rose_001",
+    "revision": 1,
+    "model": "rose",
+    "title": "Temple rose",
+    "family": "Hair ornament",
+    "palette": {
+      "base": "#BE5260",
+      "accent": "#96394A",
+      "trim": "#743242"
+    },
+    "material": "Matte clay  /  dusty rose",
+    "features": [
+      "One bloom with layered, curled petals",
+      "A low loop behind the bloom seats on the band",
+      "Keep the petal silhouette free of leaves"
+    ],
+    "mount": {
+      "slot": "right_temple",
+      "count": 1,
+      "relative_to": "hair width",
+      "scale": [
+        0.14,
+        0.3
+      ],
+      "layer": "rose_in_hair"
+    },
+    "allow": [
+      "Turn with the temple",
+      "Hide behind the head in profile"
+    ],
+    "reject": [
+      "A second bloom or a mirrored placement",
+      "Purple petals, leaves or a stem"
+    ],
+    "prompt": "a single dusty rose pink sculpted clay rose hair pin, layered overlapping rolled petals in one compact circular rosette, small hidden rear mounting loop, leafless and stemless",
+    "span": 2.22,
+    "hero": [
+      24,
+      19
+    ],
+    "fit": {
+      "character": "nell",
+      "book": "nell-retake-turnaround",
+      "trait": "lust",
+      "detail": "right temple and band",
+      "views": [
+        [
+          "a_front",
+          177,
+          70,
+          158
+        ],
+        [
+          "a_back",
+          178,
+          64,
+          158
+        ],
+        [
+          "a_left",
+          174,
+          66,
+          172
+        ]
+      ]
+    }
+  },
+  {
+    "id": "coin_pouch_001",
+    "revision": 1,
+    "model": "pouch",
+    "title": "Coin pouch",
+    "family": "Belt accessory",
+    "palette": {
+      "base": "#683C32",
+      "accent": "#804D40",
+      "trim": "#B88769"
+    },
+    "material": "Soft leather  /  chestnut clay",
+    "features": [
+      "Plump body with rounded corners",
+      "Curved flap with a recessed stitched edge",
+      "One broad belt loop centered on the back"
+    ],
+    "mount": {
+      "slot": "right_hip",
+      "count": 1,
+      "relative_to": "belt width",
+      "scale": [
+        0.24,
+        0.62
+      ],
+      "layer": "overstuffed_coin_purse"
+    },
+    "allow": [
+      "Swing from the belt with the stride",
+      "Let a passing hand cover the flap"
+    ],
+    "reject": [
+      "Twin pouches or the opposite hip",
+      "Metal clasp, drawstring or shoulder strap"
+    ],
+    "prompt": "one plump chestnut brown leather coin pouch, sculpted in soft clay, rounded square silhouette, one curved smooth flap with a line of stitching, one short broad belt loop on its back, plain flap without a clasp",
+    "span": 2.06,
+    "hero": [
+      -29,
+      16
+    ],
+    "fit": {
+      "character": "ivo",
+      "book": "ivo-retake-turnaround",
+      "trait": "greed",
+      "detail": "right hip and belt",
+      "views": [
+        [
+          "a_front",
+          158,
+          175,
+          195
+        ],
+        [
+          "a_back",
+          158,
+          165,
+          195
+        ],
+        [
+          "iso_front",
+          162,
+          166,
+          195
+        ]
+      ]
+    }
+  },
+  {
+    "id": "dress_flare_001",
+    "revision": 1,
+    "model": "dress",
+    "title": "Flared dress",
+    "family": "One-piece garment",
+    "palette": {
+      "base": "#305AA4",
+      "accent": "#244785",
+      "trim": "#507AC0"
+    },
+    "material": "Matte cloth  /  cobalt clay",
+    "features": [
+      "Round neck and short, open sleeves",
+      "Soft flared skirt ending at the knees",
+      "Narrow turned hem and a center back seam"
+    ],
+    "mount": {
+      "slot": "dress",
+      "count": 1,
+      "relative_to": "body height",
+      "scale": [
+        0.40,
+        0.62
+      ],
+      "layer": "skirt"
+    },
+    "allow": [
+      "Fit the bodice to the torso",
+      "Flare and fold over moving knees"
+    ],
+    "reject": [
+      "Detached skirt or long sleeves",
+      "Scarf or waist flowers fused to the dress"
+    ],
+    "prompt": "a single cobalt blue short sleeve knee length dress displayed alone, handcrafted from matte clay, a round open neckline, short sleeves with narrow cuffs, a gently flared skirt with smooth vertical folds and a turned hem, solid blue without accessories",
+    "span": 2.35,
+    "hero": [
+      29,
+      15
+    ],
+    "fit": {
+      "character": "mara",
+      "book": "mara-combined",
+      "trait": null,
+      "detail": "torso, cuffs and hem",
+      "views": [
+        [
+          "a_front",
+          123,
+          205,
+          267
+        ],
+        [
+          "a_back",
+          123,
+          205,
+          267
+        ],
+        [
+          "a_left",
+          123,
+          205,
+          267
+        ]
+      ]
+    }
+  }
+]

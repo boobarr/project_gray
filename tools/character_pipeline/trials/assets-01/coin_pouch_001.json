@@ -1,0 +1,244 @@
+{
+  "fit": {
+    "book": "575430639bcbc66fe29cb085bfb728fbc4749b7d8d5d41bdf411f96edb6bd02d",
+    "studio": {
+      "back": {
+        "bottom": 441,
+        "hue_error": 1,
+        "intersection": 0,
+        "left": 83,
+        "median_rgb": "#513029",
+        "paint": 121192,
+        "right": 429,
+        "stature": 512,
+        "target": 0,
+        "top": 51
+      },
+      "bottom": {
+        "bottom": 377,
+        "hue_error": 1,
+        "intersection": 0,
+        "left": 83,
+        "median_rgb": "#523129",
+        "paint": 71590,
+        "right": 429,
+        "stature": 512,
+        "target": 0,
+        "top": 137
+      },
+      "front": {
+        "bottom": 441,
+        "hue_error": 1,
+        "intersection": 0,
+        "left": 83,
+        "median_rgb": "#684036",
+        "paint": 121192,
+        "right": 429,
+        "stature": 512,
+        "target": 0,
+        "top": 51
+      },
+      "hero": {
+        "bottom": 457,
+        "hue_error": 1,
+        "intersection": 0,
+        "left": 80,
+        "median_rgb": "#53322A",
+        "paint": 128429,
+        "right": 441,
+        "stature": 512,
+        "target": 0,
+        "top": 30
+      },
+      "left": {
+        "bottom": 441,
+        "hue_error": 1,
+        "intersection": 0,
+        "left": 135,
+        "median_rgb": "#5C372F",
+        "paint": 73018,
+        "right": 375,
+        "stature": 512,
+        "target": 0,
+        "top": 51
+      },
+      "right": {
+        "bottom": 441,
+        "hue_error": 1,
+        "intersection": 0,
+        "left": 137,
+        "median_rgb": "#5A362D",
+        "paint": 73018,
+        "right": 377,
+        "stature": 512,
+        "target": 0,
+        "top": 51
+      },
+      "top": {
+        "bottom": 375,
+        "hue_error": 1,
+        "intersection": 0,
+        "left": 83,
+        "median_rgb": "#7B4B3F",
+        "paint": 71606,
+        "right": 429,
+        "stature": 512,
+        "target": 0,
+        "top": 135
+      }
+    },
+    "views": {
+      "a_back": {
+        "decision": "in_band",
+        "hue_error": 3,
+        "median_rgb": "#613A35",
+        "pixels": 670,
+        "sample": [
+          287,
+          265,
+          311,
+          296
+        ],
+        "screen": "consistent",
+        "sprite": "b468100c6baf2db21fec020b9917dce50953a042d85b9d1a2aee2d1b5c523553",
+        "width_ratio": 0.312
+      },
+      "a_front": {
+        "decision": "in_band",
+        "hue_error": 2,
+        "median_rgb": "#57372F",
+        "pixels": 847,
+        "sample": [
+          199,
+          264,
+          228,
+          295
+        ],
+        "screen": "consistent",
+        "sprite": "ee074092b213080918cedd1ee513c9726eb78008254d62e28960d9e654992cd2",
+        "width_ratio": 0.382
+      },
+      "iso_front": {
+        "decision": "inspect",
+        "screen": "possible_duplicate",
+        "sprite": "fcf50103f5c383752623ee336052a7c22525e7c314f202428922b75700107d38"
+      }
+    }
+  },
+  "id": "coin_pouch_001",
+  "inputs": {
+    "asset": "c4848380f0ec177a11d3cf9df4248e920bde88feb8a5c97a41ef1788924ccf60",
+    "files": {
+      "back": "2d9abd576a9f5fd343d01d302cb89203aadbd97f0f79bdb881d3412ccd4f7dab",
+      "bottom": "9279442dec3592fc47a5b5152f809da6accc60aa846893d23f7f3a526a2014a3",
+      "far": "5db6e52bba6d807edaf3e98803a82a68c0b53f00165ee8cdadbb1af6bf17203b",
+      "far_control": "5edbfdf311433d29b08ae0af50f4a766182321d2f99ea9f6144f8e943b3100fd",
+      "far_reference": "bea5dfa8f86aec64d87a2c924c5f4710a37ca822efdf98a2c5b7606b84e78845",
+      "front": "2261444475cfdedf55cd99ad36ff4d103de2ce9b5f999833fa77c14f87eebe3c",
+      "hero": "640c0b7315a0dcd7bd5a58edd8f2f7594ecd1810c2783ebd9866d156790063b1",
+      "left": "475b21ee33fbb02b04aac1b27f14601fa096ef95db87413a45ef84763163ed1c",
+      "near": "6c9ecff5e3a8e40d2a8dda368f88cda7749162c2d1dfdb2113a38218397f7857",
+      "near_control": "f516ec7aadb7b930fbb6a6b39cb02269c97fa6120215b70b8bd4e5cb97f548e2",
+      "near_reference": "c364d1e17147f69e1ef474c4221bfb84445c02f408afe6a6302cde0a26fdf381",
+      "right": "a762b7ed6be1f6cdd94e419eff23bf3c503bd03b9749d535513f214ad505a800",
+      "top": "e167f9182be7454df65460bdea07fa9ee2d15e54d50de74c05bd8c390c2c7c27"
+    },
+    "graphs": {
+      "far_control": "e7fe4d64fa947d0520d6124e9cedc58a9f56d1fa0685d787e3e1c6da7d61da4f",
+      "far_reference": "35528c653054b9ae3a98b3fe3cc26f943fa5639c947a13db46d97c4be5172842",
+      "near_control": "1da7f05f6415a4b252057ff5d7b4146f0ff61d4a7a41fd47496020d63af5e6b3",
+      "near_reference": "ff8c6b4ab1ece8f3f3564b458f7d605488971083eb9bddfa9752c544140fc9df"
+    },
+    "spec": "726ddbd569d8b16727c211deb803a2fc58bc494ae874ca2ff8f5819cf3d40e28",
+    "studio": "f86704b9057fffb415baa28f17cf9a3ff9758ebfb0dfca827b21c4eacb2f4d67",
+    "worker": {
+      "comfyui": "0.47.0",
+      "device": "cuda:0 NVIDIA GeForce RTX 5080 : cudaMallocAsync",
+      "host": "beast",
+      "os": "win32"
+    }
+  },
+  "pairs": {
+    "far": {
+      "control": {
+        "bottom": 471,
+        "hue_error": 6,
+        "in_band": true,
+        "intersection": 106244,
+        "iou": 0.8387,
+        "left": 70,
+        "median_rgb": "#7A5545",
+        "paint": 117966,
+        "right": 448,
+        "stature": 0,
+        "target": 114951,
+        "top": 42
+      },
+      "hue_error_delta": -2,
+      "iou_delta": 0.0394,
+      "reference": {
+        "bottom": 471,
+        "hue_error": 4,
+        "in_band": true,
+        "intersection": 110943,
+        "iou": 0.8781,
+        "left": 68,
+        "median_rgb": "#755144",
+        "paint": 122336,
+        "right": 442,
+        "stature": 0,
+        "target": 114951,
+        "top": 33
+      }
+    },
+    "near": {
+      "control": {
+        "bottom": 450,
+        "hue_error": 5,
+        "in_band": true,
+        "intersection": 115382,
+        "iou": 0.9001,
+        "left": 71,
+        "median_rgb": "#916555",
+        "paint": 117367,
+        "right": 441,
+        "stature": 0,
+        "target": 126196,
+        "top": 60
+      },
+      "hue_error_delta": -3,
+      "iou_delta": 0.0049,
+      "reference": {
+        "bottom": 450,
+        "hue_error": 2,
+        "in_band": true,
+        "intersection": 115837,
+        "iou": 0.905,
+        "left": 75,
+        "median_rgb": "#7F584D",
+        "paint": 117636,
+        "right": 440,
+        "stature": 0,
+        "target": 126196,
+        "top": 54
+      }
+    }
+  },
+  "pipeline": {
+    "artwork/Art.cs": "cdd6411faec5287f21c4211125e3f0dc3e59fa4595069effd99d319b8c5ff998",
+    "asset_library/Component.cs": "b4f47fd08fdb1fced4afb40e0c20887ddc75f7b9d3fc25ced3b0f2e6c0f7068f",
+    "asset_library/board.ps1": "a9b8295ad13f678956e18feba6f79793b84e824806eeed3d99d86446065f25fe",
+    "asset_library/experiment.py": "085323e8ac30d43d64d554dda1f98b12e959e0c512a6773866b6b31a08b128e3",
+    "asset_library/fitting.py": "47454fc46fcff0c9b9e2740caac8433b80a872885187481956991e0984cc008a",
+    "asset_library/measure.ps1": "6aab89da0ed15074fd0638d14da0f88e88f8eef3d259ccb01cf32fbb8df1f688",
+    "asset_library/review.py": "074d8b020c4dd54bb0379eab2b497e8494478e0fdbad27e63bc433bdc83dff4c",
+    "asset_library/studio.py": "dd87303ca9dac6aca1aff141867f3d7bf623ef5cc60b9dc76c9e9427874a85b1",
+    "asset_study.py": "981b9932ccbc7815ae2f3158fb4f2dadd7f8530e701c7c6948ed7e42473681e8"
+  },
+  "state": "EXPERIMENT_ONLY",
+  "thresholds": {
+    "hue_error_max": 15,
+    "iou_min": 0.78,
+    "pixel_min": 500
+  }
+}

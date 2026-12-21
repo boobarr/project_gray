@@ -103,7 +103,7 @@ def execute(directory, shapes, budget):
     return run_graph(directory, graph_for(shapes), budget)
 
 
-def run_graph(directory, graph, budget, images=IMAGES, wait=0):
+def run_graph(directory, graph, budget, images=IMAGES, wait=0, *, scheduler=None):
     path = directory / "queue.json"
     receipt = directory / "images.json"
     if receipt.exists():
@@ -111,7 +111,7 @@ def run_graph(directory, graph, budget, images=IMAGES, wait=0):
     directory.mkdir(parents=True, exist_ok=True)
     if not path.exists():
         require(budget[0] > 0, "Visibility submission limit reached. Rerun to resume.")
-        ws, info = available_worker(wait)
+        ws, info = (scheduler or available_worker)(wait)
         print(f"Rendering {directory.name} on {info['host']} / {info['device']}", flush=True)
         ticket = {"graph": digest(graph), "client_id": uuid.uuid4().hex, "worker": info}
         # submit creates an exclusive ticket before sending. Never re-submit

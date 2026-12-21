@@ -20,6 +20,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Wardrobe regression checks failed' }
 if ($LASTEXITCODE -ne 0) { throw 'Artwork comparison checks failed' }
 & python -B (Join-Path $PSScriptRoot 'test_reference_review.py')
 if ($LASTEXITCODE -ne 0) { throw 'Reference approval checks failed' }
+& python -B (Join-Path $PSScriptRoot 'test_assets.py')
+if ($LASTEXITCODE -ne 0) { throw 'Accessory and clothing checks failed' }
 
 $build = Join-Path $PSScriptRoot 'build.py'
 if ($Write) {

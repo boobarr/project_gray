@@ -16,7 +16,7 @@ class PortabilityTest(unittest.TestCase):
         run = subprocess.run(
             ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass",
              "-File", str(self.pipeline / "check.ps1"), "-Write"],
-            cwd=self.workspace, text=True, capture_output=True, timeout=90,
+            cwd=self.workspace, text=True, capture_output=True, timeout=150,
         )
         self.assertEqual(run.returncode, 0 if success else 1, run.stdout + run.stderr)
         if not success:
