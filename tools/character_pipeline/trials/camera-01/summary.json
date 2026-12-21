@@ -1,0 +1,62 @@
+{
+  "all": {
+    "count": 10,
+    "front": {
+      "hue_error": 2.5,
+      "in_band": 10,
+      "iou": 0.90979
+    },
+    "hue_gains": 2,
+    "matched": {
+      "hue_error": 2.4,
+      "in_band": 10,
+      "iou": 0.97629
+    },
+    "overlap_gains": 10
+  },
+  "historical": {
+    "count": 4,
+    "front": {
+      "hue_error": 3.0,
+      "in_band": 4,
+      "iou": 0.90255
+    },
+    "hue_gains": 1,
+    "matched": {
+      "hue_error": 3.0,
+      "in_band": 4,
+      "iou": 0.97675
+    },
+    "overlap_gains": 4
+  },
+  "rear": {
+    "count": 4,
+    "front": {
+      "hue_error": 2.0,
+      "in_band": 4,
+      "iou": 0.92135
+    },
+    "hue_gains": 0,
+    "matched": {
+      "hue_error": 2.0,
+      "in_band": 4,
+      "iou": 0.977
+    },
+    "overlap_gains": 4
+  },
+  "walk": {
+    "count": 4,
+    "front": {
+      "hue_error": 2.25,
+      "in_band": 4,
+      "iou": 0.8925
+    },
+    "hue_gains": 1,
+    "matched": {
+      "hue_error": 2.0,
+      "in_band": 4,
+      "iou": 0.97382
+    },
+    "overlap_gains": 4
+  }
+}

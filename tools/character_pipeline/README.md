@@ -73,6 +73,31 @@ python -B tools/character_pipeline/asset_study.py coin_pouch_001 --trial --verif
 
 For a local draft, replace `--trial` with the same mode used for its sheet, either `--compare` or no mode flag. Each revision can have only one approved digest. Give changed art a new revision after approval. The decision applies only to the component. It cannot authorize a character reference, a walk or a game release. Trial sheets remain labeled as candidates.
 
+## Compare camera-matched references
+
+The [camera trial](trials/camera-01/README.md) compares a front view with a colored view aligned to the gray guide. It covers the pouch and dress at five angles, including both walk cameras and the back A-pose camera. These are detached item renders. No game, walk generator or character approval is involved.
+
+Rebuild the three comparison sheets and check the saved evidence without contacting a worker.
+
+```powershell
+python -B tools/character_pipeline/camera_study.py --trial --sheet
+```
+
+The command reads the pinned `assets-01` and `camera-01` archives, reconstructs each request, checks image and graph hashes, then measures all twenty outputs. It fails on changed evidence. The final printed folder under `tools/out/bakes/camera_reviews/` contains the reports and sheets. Omit `--sheet` to check measurements alone.
+
+The regression suite also redraws the three sheets in two independent processes and compares their hashes on the same machine. Font versions can vary between machines. The studio inputs, model outputs and measurements have portable checks.
+
+To repeat acquisition, first check the studio views on The Beast. Inspect the rear loop, seam and hem before requesting model work.
+
+```powershell
+python -B tools/character_pipeline/camera_study.py --live --poses --limit 2 --wait 600
+python -B tools/character_pipeline/camera_study.py --live --limit 2 --wait 600 --pack --sheet
+```
+
+The limit counts new queue entries. Each item uses one studio job with eight views, then one model job with eight outputs. The two original front-conditioned images per item are reused from the first study. The model branches share the loaders. Each branch keeps its own pose, noise, reference conditioning, sampler and output. A second waiter is refused while the queue is busy. A timeout after a confirmed submission is resumable with the same command.
+
+Omit `--live` to use the local render cache. The `--pack` flag archives new pixels alongside their reports. Use `--replay $ExportDir --sheet` to verify a copy with the matching pipeline and original `assets-01` trial. The new archive intentionally omits the images already present there.
+
 ## Author a character
 
 Start with [Bram](characters/bram.json) or [Tilda](characters/tilda.json). They double as regression examples. For a new character, copy one into `characters/` and change the filename, `id` and `name`. Use a lowercase ID that matches the filename stem. Choose a new `art.seed` and start with empty `art.overrides`. Each definition owns the following choices.

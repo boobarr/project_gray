@@ -27,6 +27,7 @@ wanders around at random. The island shape is new every run.
 - [Artwork checks on 44 cutouts and two proposed rose placements](tools/character_pipeline/trials/artwork-01/README.md)
 - [Reference approval and two targeted back-view retakes](tools/character_pipeline/trials/references-01/README.md)
 - [Reusable rose, pouch and dress sheets and a six-pair reference test](tools/character_pipeline/trials/assets-01/README.md)
+- [Camera-matched pouch and dress study with ten paired comparisons](tools/character_pipeline/trials/camera-01/README.md)
 
 ## Tech
 
