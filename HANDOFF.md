@@ -1,5 +1,7 @@
 # Project Gray: Handoff
 
+**Update, December 21, 2026.** Start with the [creator design](docs/character-creation.md) and [offline character pipeline](tools/character_pipeline/README.md). The point budget below is an earlier design. The pipeline compiles definitions and render plans for Bram and Tilda. The next production step is to consume those plans and validate each completed frame before accepting it. The game still uses its original placeholder. Follow [AGENTS.md](AGENTS.md) for current gameplay sign-off.
+
 Status as of 2026-12-19. This file is for whoever picks up this project next, human or AI. Read it all before acting.
 
 ---

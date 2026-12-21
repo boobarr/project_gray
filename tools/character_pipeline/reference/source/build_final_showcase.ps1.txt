@@ -1,0 +1,123 @@
+$ErrorActionPreference = "Stop"
+Add-Type -AssemblyName System.Drawing
+
+$root = "C:\projects\project_gray\tools\out\bible_proof"
+$vdir = "$root\showcase"
+$fdir = "$vdir\frames_6fps"
+New-Item -ItemType Directory -Force -Path $vdir, $fdir | Out-Null
+
+$f4 = @("f1_contact_L", "f2_passing_L", "f3_contact_R", "f4_passing_R")
+$sets = @(
+    @{ id = "heavy_mohawk_front"; label = "Bram Front-3/4"; dir = "$root\walks\heavy_mohawk_front\matted" },
+    @{ id = "heavy_mohawk_rear";  label = "Bram Rear-3/4";  dir = "$root\walks\heavy_mohawk_rear\matted"  },
+    @{ id = "tall_braids_front";  label = "Tilda Front-3/4";dir = "$root\walks\tall_braids_front\matted"  },
+    @{ id = "tall_braids_rear";   label = "Tilda Rear-3/4"; dir = "$root\walks\tall_braids_rear\matted"   }
+)
+
+function Draw-IsoGrass {
+    param([System.Drawing.Graphics]$g, [int]$W, [int]$H, [int]$ScrollX, [int]$ScrollY)
+    $g.Clear([System.Drawing.Color]::FromArgb(107, 173, 84))
+    $grassB = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(99, 163, 79))
+    for ($gy = -2; $gy -lt ($H / 32 + 4); $gy++) {
+        for ($gx = -2; $gx -lt ($W / 64 + 4); $gx++) {
+            $cx = $gx * 64 + (($gy % 2) * 32) - $ScrollX
+            $cy = $gy * 32 - $ScrollY
+            $pts = [System.Drawing.Point[]]@(
+                (New-Object System.Drawing.Point($cx, ($cy - 16))),
+                (New-Object System.Drawing.Point(($cx + 32), $cy)),
+                (New-Object System.Drawing.Point($cx, ($cy + 16))),
+                (New-Object System.Drawing.Point(($cx - 32), $cy))
+            )
+            if ((($gx + $gy) % 2) -eq 0) { $g.FillPolygon($grassB, $pts) }
+        }
+    }
+    $grassB.Dispose()
+}
+
+# 1. Build 4x4 Full-Assembly Emerald-Grass Contact Sheet (ALL 16 Matted Frames Exposed on Live Grass!)
+$tile = 320; $pad = 12; $lblH = 26
+$cw = 4 * ($tile + $pad) + $pad
+$ch = 4 * ($tile + $lblH + $pad) + $pad
+$sheet = New-Object System.Drawing.Bitmap($cw, $ch, [System.Drawing.Imaging.PixelFormat]::Format24bppRgb)
+$sg = [System.Drawing.Graphics]::FromImage($sheet)
+$sg.Clear([System.Drawing.Color]::FromArgb(20, 22, 24))
+$sg.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
+$sg.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+
+$font = New-Object System.Drawing.Font("Segoe UI", 10, [System.Drawing.FontStyle]::Bold)
+$wBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(242, 244, 248))
+$hdrBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(34, 38, 42))
+$shBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(72, 16, 26, 12))
+$grassA = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(107, 173, 84))
+$grassB = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(99, 163, 79))
+
+for ($r = 0; $r -lt 4; $r++) {
+    $y = $pad + $r * ($tile + $lblH + $pad)
+    for ($c = 0; $c -lt 4; $c++) {
+        $x = $pad + $c * ($tile + $pad)
+        $sg.FillRectangle($hdrBrush, $x, $y, $tile, $tile + $lblH)
+        # Render mini grass tile behind sprite so any halo/arm-hole shows immediately!
+        $sg.SetClip((New-Object System.Drawing.Rectangle($x, $y, $tile, $tile)))
+        $sg.FillRectangle($grassA, $x, $y, $tile, $tile)
+        for ($gy = 0; $gy -lt 12; $gy++) {
+            for ($gx = 0; $gx -lt 7; $gx++) {
+                if ((($gx + $gy) % 2) -eq 0) {
+                    $cx = $x + $gx * 64 + (($gy % 2) * 32)
+                    $cy = $y + $gy * 32
+                    $pts = [System.Drawing.Point[]]@(
+                        (New-Object System.Drawing.Point($cx, ($cy - 16))),
+                        (New-Object System.Drawing.Point(($cx + 32), $cy)),
+                        (New-Object System.Drawing.Point($cx, ($cy + 16))),
+                        (New-Object System.Drawing.Point(($cx - 32), $cy))
+                    )
+                    $sg.FillPolygon($grassB, $pts)
+                }
+            }
+        }
+        # Elliptical contact shadow directly under uniform foot baseline (y + 302)
+        $sg.FillEllipse($shBrush, ($x + 96), ($y + 286), 128, 28)
+        $p = Join-Path $sets[$r].dir "$($f4[$c]).png"
+        $im = [System.Drawing.Image]::FromFile($p)
+        $sg.DrawImage($im, $x, $y, $tile, $tile)
+        $im.Dispose()
+        $sg.ResetClip()
+
+        $sg.DrawString("$($sets[$r].label) | F$($c+1) ($($f4[$c]))", $font, $wBrush, [float]($x + 6), [float]($y + $tile + 4))
+    }
+}
+$sheet.Save("$vdir\all_walks_on_grass.png", [System.Drawing.Imaging.ImageFormat]::Png)
+$sg.Dispose(); $sheet.Dispose()
+Write-Output "SAVED: $vdir\all_walks_on_grass.png"
+
+# 2. Build 4-panel 6 FPS Looping Stop-Motion MP4 (4s = 24 frames @ 6 FPS, scrolling live iso grass)
+$ffont = New-Object System.Drawing.Font("Segoe UI", 13, [System.Drawing.FontStyle]::Bold)
+for ($step = 0; $step -lt 24; $step++) {
+    $fi = $step % 4
+    $bmp = New-Object System.Drawing.Bitmap(1280, 420, [System.Drawing.Imaging.PixelFormat]::Format24bppRgb)
+    $g = [System.Drawing.Graphics]::FromImage($bmp)
+    $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
+    $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+    Draw-IsoGrass -g $g -W 1280 -H 420 -ScrollX (($step * 14) % 64) -ScrollY (($step * 7) % 32)
+
+    for ($p = 0; $p -lt 4; $p++) {
+        $px = 10 + $p * 320
+        $g.FillEllipse($shBrush, ($px + 92), 344, 120, 28)
+        $imgPath = Join-Path $sets[$p].dir "$($f4[$fi]).png"
+        $im = [System.Drawing.Image]::FromFile($imgPath)
+        $g.DrawImage($im, $px, 56, 304, 304)
+        $im.Dispose()
+        $g.DrawString($sets[$p].label, $ffont, $wBrush, [float]($px + 78), 16.0)
+    }
+    $g.DrawString("Bible-Locked Unrigged Stop-Motion Walk | Frame $($fi+1)/4 @ 6 FPS on Live Iso Grass", $ffont, $wBrush, 290.0, 386.0)
+    $bmp.Save(("{0}\f_{1:D3}.png" -f $fdir, $step), [System.Drawing.Imaging.ImageFormat]::Png)
+    $g.Dispose(); $bmp.Dispose()
+}
+
+$font.Dispose(); $ffont.Dispose(); $wBrush.Dispose(); $hdrBrush.Dispose(); $shBrush.Dispose(); $grassA.Dispose(); $grassB.Dispose()
+
+$ff = Get-Command ffmpeg -ErrorAction SilentlyContinue
+if ($ff) {
+    & $ff.Source -y -loglevel error -framerate 6 -i "$fdir\f_%03d.png" -c:v libx264 -r 24 -g 8 -pix_fmt yuv420p -crf 18 -movflags +faststart "$vdir\bible_stopmotion_6fps.mp4"
+    Write-Output "ENCODED_MP4=$vdir\bible_stopmotion_6fps.mp4 (EXIT=$LASTEXITCODE)"
+}
+Write-Output "SHOWCASE_READY"

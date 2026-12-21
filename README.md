@@ -14,6 +14,11 @@ wanders around at random. The island shape is new every run.
 - Mouse wheel: zoom
 - Right or middle mouse drag: pan
 
+## Character development
+
+- [Sins and virtues creator proposal](docs/character-creation.md)
+- [Offline character authoring, checks and art references](tools/character_pipeline/README.md)
+
 ## Tech
 
 - Engine: Godot **4.8-stable** (official standard build), pinned in `tools/GODOT_VERSION`

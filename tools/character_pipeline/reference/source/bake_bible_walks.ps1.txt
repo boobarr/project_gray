@@ -1,0 +1,90 @@
+$ErrorActionPreference = "Stop"
+Add-Type -AssemblyName System.Drawing
+
+$bench = "C:\projects\project_gray\tools\beast_bench.ps1"
+$val   = "C:\projects\project_gray\tools\validate_sprites.ps1"
+$root  = "C:\projects\project_gray\tools\out\bible_proof"
+$gdir  = "$root\guides"
+
+$f4 = @("f1_contact_L", "f2_passing_L", "f3_contact_R", "f4_passing_R")
+
+function Bake-VerifiedCycle {
+    param(
+        [string]$CharId,
+        [string]$GuidePre,
+        [string]$Direction # "front" or "rear"
+    )
+    $bdir = "$root\bibles\$CharId"
+    $biblePath = "$bdir\character_bible.json"
+    $bible = Get-Content $biblePath -Raw -Encoding UTF8 | ConvertFrom-Json
+
+    $rawDir = "$root\walks\${CharId}_${Direction}\raw"
+    $matDir = "$root\walks\${CharId}_${Direction}\matted"
+    New-Item -ItemType Directory -Force -Path $rawDir, $matDir | Out-Null
+
+    $anchor = if ($Direction -eq "front") { $bible.anchors.iso35_front } else { $bible.anchors.iso35_rear }
+    $desc   = if ($Direction -eq "front") { $bible.identity_spec.canonical_front_desc } else { $bible.identity_spec.canonical_back_desc }
+    $facing = if ($Direction -eq "front") { "front-three-quarter facing" } else { "rear-three-quarter facing seen from behind" }
+    $baseSeed = [long]$bible.identity_spec.seed
+    $prompt = "pgray_clay, elevated 35-degree isometric view, $facing, exact same character from the reference image: $desc, walking mid-stride, isolated on a seamless plain light gray background"
+
+    Write-Output "=== BAKING BIBLE-LOCKED WALK: ${CharId} (${Direction}) [CanonH=$($bible.pixel_ground_truth.canonical_bbox_height_px)px] ==="
+    $finalPaths = @()
+
+    for ($i = 0; $i -lt $f4.Count; $i++) {
+        $fn = $f4[$i]
+        $poseImg = "$gdir\${GuidePre}_walk_${Direction}_${fn}.png"
+        $outPng  = "$rawDir\${fn}.png"
+        $passed  = $false
+
+        # Per-frame Bible-verified generation with automatic retry if scale/palette/matte fails!
+        $denSchedule = @(0.68, 0.64, 0.62, 0.66)
+        for ($try = 0; $try -lt 4; $try++) {
+            $sd = $baseSeed + ($try * 37)
+            $dn = $denSchedule[$try]
+            & $bench -Mode single -Width 512 -Height 512 -Steps 6 -Seed $sd -RefImage $anchor -PoseImage $poseImg -Denoise $dn -OutPath $outPng -Prompt $prompt
+
+            $singleRep = "$matDir\check_${fn}.json"
+            $prevE = $ErrorActionPreference; $ErrorActionPreference = "Continue"
+            & powershell -NoProfile -ExecutionPolicy Bypass -File $val -InputPaths $outPng -Matte -OutDir $matDir -Bible $biblePath -MaxBibleHeightDrift 0.12 -MaxPaletteDistance 0.30 -ReportPath $singleRep | Out-Null
+            $vc = $LASTEXITCODE
+            $ErrorActionPreference = $prevE
+
+            $jr = Get-Content $singleRep -Raw -Encoding UTF8 | ConvertFrom-Json
+            $fm = $jr.frames[0]
+            if ($vc -eq 0) {
+                Write-Output ("  [PASS try={0} d={1}] {2}: H={3}px (drift={4}%) pal={5}%" -f ($try+1), $dn, $fn, $fm.bbox[3], [math]::Round($fm.bible_height_drift*100,1), [math]::Round($fm.bible_palette_dist*100,1))
+                $passed = $true
+                break
+            } else {
+                Write-Output ("  [RETRY try={0} d={1}] {2} FAILED: {3}" -f ($try+1), $dn, $fn, ($jr.failures -join "; "))
+            }
+        }
+        if (-not $passed) {
+            Write-Warning "Frame $fn did not pass tight single-frame Bible gate after 4 tries; keeping best attempt for audit."
+        }
+        $finalPaths += "$matDir\${fn}.png"
+    }
+
+    # Final sequence-level validation against Character Bible (foot jitter, sequence height drift, motion delta)
+    $seqRep = "$matDir\sequence_validation.json"
+    $prevE = $ErrorActionPreference; $ErrorActionPreference = "Continue"
+    $seqOut = & powershell -NoProfile -ExecutionPolicy Bypass -File $val -InputPaths ($finalPaths -join ",") -Sequence -Bible $biblePath -MaxBibleHeightDrift 0.12 -MaxHeightDrift 0.14 -MaxPaletteDistance 0.30 -MinMotionDelta 0.05 -ReportPath $seqRep 2>&1
+    $sc = $LASTEXITCODE
+    $ErrorActionPreference = $prevE
+    Write-Output ("SEQUENCE ${CharId}_${Direction} EXIT=$sc")
+    if ($sc -ne 0) {
+        $sjr = Get-Content $seqRep -Raw -Encoding UTF8 | ConvertFrom-Json
+        Write-Output ("  SEQ FAILURES: " + ($sjr.failures -join "; "))
+    } else {
+        $sjr = Get-Content $seqRep -Raw -Encoding UTF8 | ConvertFrom-Json
+        Write-Output ("  SEQ PASS: foot_jitter={0}px height_drift={1}% deltas=[{2}]" -f $sjr.sequence.foot_jitter_px, [math]::Round($sjr.sequence.height_drift*100,1), ($sjr.sequence.motion_deltas -join ", "))
+    }
+}
+
+Bake-VerifiedCycle -CharId "heavy_mohawk" -GuidePre "heavy" -Direction "front"
+Bake-VerifiedCycle -CharId "heavy_mohawk" -GuidePre "heavy" -Direction "rear"
+Bake-VerifiedCycle -CharId "tall_braids"  -GuidePre "tall"  -Direction "front"
+Bake-VerifiedCycle -CharId "tall_braids"  -GuidePre "tall"  -Direction "rear"
+
+Write-Output "ALL_BIBLE_WALKS_BAKED"

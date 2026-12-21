@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "id": "tilda",
+  "name": "Tilda",
+  "body": {
+    "torso_h": 0.72, "chest_rx": 0.19, "chest_rz": 0.14,
+    "belly_rx": 0.15, "belly_rz": 0.13, "sh_bar_w": 0.40, "sh_bar_r": 0.075,
+    "neck_h": 0.11, "neck_r": 0.062, "head_r": 0.19,
+    "leg_len": 1.22, "leg_r": 0.058, "hip_x": 0.095,
+    "arm_len": 0.84, "arm_r": 0.048, "sh_x": 0.22
+  },
+  "appearance": {
+    "skin": "warm rosy peach clay",
+    "hair": "purple hair parted into two thick braids",
+    "face": "a cheerful smile and tiny bead-dot eyes",
+    "clothes": "a fitted teal A-line dress with a lavender sash and chunky brown cuffed boots",
+    "shell": "skirt",
+    "skirt": { "skirt_len": 0.44, "skirt_top_r": 0.16, "skirt_bot_r": 0.32 }
+  },
+  "soul": { "charity": "woven_gift_basket", "pride": "embroidered_trim" },
+  "mannerisms": { "walk": "lanky_stride", "greeting": "quiet_nod" },
+  "desire": "belonging",
+  "attachments": { "loves": ["chickens"], "fears": ["thunder"] },
+  "art": {
+    "seed": 101,
+    "overrides": {
+      "walk_front_f1_contact_L": { "seed": 138, "denoise": 0.64 },
+      "walk_front_f3_contact_R": { "seed": 404, "denoise": 0.64 }
+    }
+  }
+}

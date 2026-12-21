@@ -1,0 +1,14 @@
+# Verify the archive and authoring pipeline before publishing any JSON.
+param([switch]$Write)
+$ErrorActionPreference = 'Stop'
+& (Join-Path $PSScriptRoot 'verify_reference.ps1')
+& python -B (Join-Path $PSScriptRoot 'test_pipeline.py')
+if ($LASTEXITCODE -ne 0) { throw 'Character pipeline tests failed' }
+
+$build = Join-Path $PSScriptRoot 'build.py'
+if ($Write) {
+    & python -B $build --write
+} else {
+    & python -B $build
+}
+if ($LASTEXITCODE -ne 0) { throw 'Character compilation failed' }

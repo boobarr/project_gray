@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "camera": { "size": 3.0, "y": 1.15, "island_elevation": 25, "turntable_elevation": 12 },
+  "neutral": {
+    "l_hip": 2, "l_knee": -4, "r_hip": -2, "r_knee": -4,
+    "l_sh": 4, "r_sh": -4, "l_el": -12, "r_el": -12, "lean": 0, "twist": 0
+  },
+  "walks": {
+    "heavy_stomp": {
+      "contact": {
+        "l_hip": 34, "l_knee": -6, "r_hip": -30, "r_knee": -20,
+        "l_sh": -26, "r_sh": 30, "l_el": -18, "r_el": -28, "lean": 5, "twist": 8
+      },
+      "passing": {
+        "l_hip": 4, "l_knee": -4, "r_hip": 16, "r_knee": -46,
+        "l_sh": 6, "r_sh": -8, "l_el": -14, "r_el": -20, "lean": 3, "twist": 0
+      }
+    },
+    "lanky_stride": {
+      "contact": {
+        "l_hip": 30, "l_knee": -6, "r_hip": -26, "r_knee": -18,
+        "l_sh": -24, "r_sh": 28, "l_el": -16, "r_el": -26, "lean": 4, "twist": 7
+      },
+      "passing": {
+        "l_hip": 4, "l_knee": -4, "r_hip": 14, "r_knee": -38,
+        "l_sh": 5, "r_sh": -6, "l_el": -14, "r_el": -18, "lean": 2, "twist": 0
+      }
+    }
+  }
+}

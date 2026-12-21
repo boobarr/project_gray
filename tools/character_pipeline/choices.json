@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "pairs": [
+    ["pride", "humility"],
+    ["greed", "charity"],
+    ["wrath", "patience"],
+    ["envy", "kindness"],
+    ["gluttony", "temperance"],
+    ["sloth", "diligence"],
+    ["lust", "chastity"]
+  ],
+  "expressions": {
+    "pride": ["polished_buckle", "embroidered_trim"],
+    "humility": ["plain_wooden_buttons", "hand_sewn_hem"],
+    "greed": ["overstuffed_coin_purse", "heavy_key_ring"],
+    "charity": ["spare_food_pouch", "woven_gift_basket"],
+    "wrath": ["knotted_red_scarf", "dented_brass_cuffs"],
+    "patience": ["smooth_worry_beads", "hourglass_pendant"],
+    "envy": ["mirror_brooch", "mismatched_fancy_earrings"],
+    "kindness": ["daisy_chain", "heart_shaped_patch"],
+    "gluttony": ["crumb_covered_collar", "oversized_wooden_spoon"],
+    "temperance": ["tiny_measuring_cup", "tied_water_flask"],
+    "sloth": ["sleep_mask_on_forehead", "padded_neck_roll"],
+    "diligence": ["rolled_work_sleeves", "tool_apron"],
+    "lust": ["rose_in_hair", "ribbon_of_love_letters"],
+    "chastity": ["silver_lily_pin", "white_cord_bracelet"]
+  },
+  "greetings": ["big_wave", "quiet_nod", "little_bow"],
+  "desires": ["admiration", "belonging", "comfort", "independence"],
+  "attachments": ["apples", "chickens", "thunder", "flowers", "crowds"],
+  "apple_responses": [
+    {
+      "id": "present_to_crowd",
+      "requires": ["trait.charity", "trait.pride"],
+      "prefers": ["desire.admiration", "greeting.big_wave", "loves.crowds"]
+    },
+    {
+      "id": "leave_gift_and_peek",
+      "requires": ["trait.charity", "trait.pride"],
+      "prefers": ["desire.belonging", "greeting.quiet_nod", "fears.crowds"]
+    },
+    {
+      "id": "offer_directly",
+      "requires": ["trait.charity"],
+      "prefers": ["greeting.little_bow"]
+    },
+    {
+      "id": "save_for_later",
+      "requires": [],
+      "prefers": ["trait.greed", "desire.comfort", "loves.apples"]
+    },
+    {
+      "id": "step_back",
+      "requires": ["fears.apples"],
+      "prefers": []
+    }
+  ]
+}

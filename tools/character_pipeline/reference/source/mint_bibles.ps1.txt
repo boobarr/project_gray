@@ -1,0 +1,169 @@
+$ErrorActionPreference = "Stop"
+Add-Type -AssemblyName System.Drawing
+
+$bench = "C:\projects\project_gray\tools\beast_bench.ps1"
+$val   = "C:\projects\project_gray\tools\validate_sprites.ps1"
+$root  = "C:\projects\project_gray\tools\out\bible_proof"
+$gdir  = "$root\guides"
+
+$chars = @(
+    @{
+        id   = "heavy_mohawk"
+        gpre = "heavy"
+        seed = 42
+        name = "Bram (Heavy Mohawk Brute)"
+        traits = @("Strong (+3)", "Gluttonous (-2)", "Short-Tempered (-1)")
+        walk_archetype = "heavy_stomp"
+        garment_shell = "pants"
+        proportions = @{ height = 1.66; head_ratio = 3.3; shoulder_w = 0.66; belly_r = 0.43; neck_h = 0.08; leg_len = 0.48 }
+        desc = "a stout broad-bellied grumpy clay villager with a swept red mohawk, heavy red-brown eyebrows, warm peach clay skin, a mustard-ochre short-sleeve v-neck tunic cinched with a brown leather buckle belt, dark charcoal-slate trousers, and chunky dark brown clay boots"
+        back_desc = "back view of the exact same stout broad-bellied clay villager showing the back of his red mohawk and shaved brown nape, mustard-ochre tunic back with brown leather belt wrapping cleanly around waist, dark charcoal-slate trousers, and chunky brown boots"
+    },
+    @{
+        id   = "tall_braids"
+        gpre = "tall"
+        seed = 101
+        name = "Tilda (Tall Lanky Villager)"
+        traits = @("Towering (+2)", "Nimble (+1)", "Frail (-2)", "Cheerful (+0)")
+        walk_archetype = "lanky_stride"
+        garment_shell = "skirt"
+        proportions = @{ height = 2.02; head_ratio = 4.4; shoulder_w = 0.48; belly_r = 0.20; neck_h = 0.10; leg_len = 0.84; skirt_len = 0.48 }
+        desc = "a tall slender cheerful clay woman with purple hair parted into two thick front braids, smiling tiny bead-dot eyes, warm rosy peach clay skin, a fitted teal three-quarter-sleeve knee-length A-line clay dress tied with a soft lavender sash bow at the waist, and chunky brown cuffed clay boots"
+        back_desc = "back view of the exact same tall slender clay woman showing smooth purple braided hair flowing neatly down her upper back, the back of her fitted teal three-quarter-sleeve knee-length A-line clay dress with lavender waist sash, slender legs, and chunky brown cuffed boots"
+    }
+)
+
+foreach ($ch in $chars) {
+    $bdir = "$root\bibles\$($ch.id)"
+    $mdir = "$bdir\matted"
+    New-Item -ItemType Directory -Force -Path $bdir, $mdir | Out-Null
+    $gp = $ch.gpre
+
+    Write-Output "=== MINTING CHARACTER BIBLE: $($ch.name) ==="
+
+    # 1. Master Neutral Standing Gameplay Anchor (iso35_front) born directly FROM the neutral 3D mannequin!
+    $isoFront = "$bdir\iso35_front.png"
+    $pMaster = "pgray_clay, elevated 35-degree isometric view, front-three-quarter facing, neutral relaxed standing pose, $($ch.desc), isolated on a seamless plain light gray background"
+    & $bench -Mode single -Width 512 -Height 512 -Steps 6 -Seed $ch.seed -PoseImage "$gdir\${gp}_bible_iso35_front.png" -Denoise 0.86 -OutPath $isoFront -Prompt $pMaster
+
+    # 2. Orthogonal Front (0 deg), Side (90 deg), Back (180 deg), and Gameplay Rear-3/4 (iso35_rear) locked to Master Anchor + exact 3D Mannequin angles!
+    $views = @(
+        @{ file = "$bdir\front.png";      pose = "$gdir\${gp}_bible_front.png";      den = 0.68; prompt = "pgray_clay, straight-on front view character turnaround, neutral relaxed standing pose, exact same character from the reference image: $($ch.desc), isolated on a seamless plain light gray background" },
+        @{ file = "$bdir\side.png";       pose = "$gdir\${gp}_bible_side.png";       den = 0.68; prompt = "pgray_clay, strict side profile view facing right character turnaround, neutral relaxed standing pose, exact same character from the reference image: $($ch.desc), isolated on a seamless plain light gray background" },
+        @{ file = "$bdir\back.png";       pose = "$gdir\${gp}_bible_back.png";       den = 0.70; prompt = "pgray_clay, straight-on rear back view seen directly from behind character turnaround, neutral relaxed standing pose, $($ch.back_desc), isolated on a seamless plain light gray background" },
+        @{ file = "$bdir\iso35_rear.png"; pose = "$gdir\${gp}_bible_iso35_rear.png"; den = 0.70; prompt = "pgray_clay, elevated 35-degree isometric view, rear-three-quarter facing seen from behind, neutral relaxed standing pose, $($ch.back_desc), isolated on a seamless plain light gray background" }
+    )
+    foreach ($v in $views) {
+        & $bench -Mode single -Width 512 -Height 512 -Steps 6 -Seed $ch.seed -RefImage $isoFront -PoseImage $v.pose -Denoise $v.den -OutPath $v.file -Prompt $v.prompt
+    }
+
+    # 3. Extract quantified pixel ground truth & palette histogram from matted iso35_front + iso35_rear via validate_sprites.ps1
+    $repPath = "$bdir\bible_metrics.json"
+    & $val -InputPaths "$isoFront,$bdir\iso35_rear.png" -Matte -OutDir $mdir -ReportPath $repPath | Out-Null
+    $met = Get-Content $repPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    $mFront = $met.frames[0]
+    $mRear  = $met.frames[1]
+
+    # Average 64-bin palette histogram across front & rear gameplay anchors for rock-solid palette check
+    $avgHist = @()
+    for ($bi = 0; $bi -lt 64; $bi++) {
+        $avgHist += [math]::Round((([double]$mFront.palette_hist_64[$bi] + [double]$mRear.palette_hist_64[$bi]) * 0.5), 5)
+    }
+
+    $bibleObj = [PSCustomObject]@{
+        schema_version = 1
+        char_id        = $ch.id
+        name           = $ch.name
+        traits         = $ch.traits
+        walk_archetype = $ch.walk_archetype
+        garment_shell  = $ch.garment_shell
+        proportions    = $ch.proportions
+        anchors        = [PSCustomObject]@{
+            front       = "$bdir\front.png"
+            side        = "$bdir\side.png"
+            back        = "$bdir\back.png"
+            iso35_front = $isoFront
+            iso35_rear  = "$bdir\iso35_rear.png"
+        }
+        pixel_ground_truth = [PSCustomObject]@{
+            canonical_bbox_height_px = [int][math]::Round(($mFront.bbox[3] + $mRear.bbox[3]) * 0.5)
+            front_bbox_height_px     = $mFront.bbox[3]
+            rear_bbox_height_px      = $mRear.bbox[3]
+            front_alpha_coverage     = $mFront.alpha_coverage
+            rear_alpha_coverage      = $mRear.alpha_coverage
+            foot_baseline_y          = $mFront.foot_baseline_y
+        }
+        palette = [PSCustomObject]@{
+            dominant_swatches = $mFront.dominant_swatches
+            rear_swatches     = $mRear.dominant_swatches
+            histogram_64      = $avgHist
+        }
+        identity_spec = [PSCustomObject]@{
+            canonical_front_desc = $ch.desc
+            canonical_back_desc  = $ch.back_desc
+            seed                 = $ch.seed
+        }
+    }
+    $bibleJsonPath = "$bdir\character_bible.json"
+    $bibleObj | ConvertTo-Json -Depth 8 | Set-Content $bibleJsonPath -Encoding UTF8
+
+    # 4. Render Studio Character Model Sheet (character_sheet.png) with 5 views + proportion ruler + swatch chips!
+    $tile = 320; $pad = 16; $hdr = 74; $ftr = 96
+    $cw = 5 * ($tile + $pad) + $pad
+    $chH = $hdr + $tile + 28 + $ftr
+    $bmp = New-Object System.Drawing.Bitmap($cw, $chH, [System.Drawing.Imaging.PixelFormat]::Format24bppRgb)
+    $g = [System.Drawing.Graphics]::FromImage($bmp)
+    $g.Clear([System.Drawing.Color]::FromArgb(24, 24, 29))
+    $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
+    $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+
+    $fTitle = New-Object System.Drawing.Font("Segoe UI", 16, [System.Drawing.FontStyle]::Bold)
+    $fSub   = New-Object System.Drawing.Font("Segoe UI", 10, [System.Drawing.FontStyle]::Regular)
+    $fLbl   = New-Object System.Drawing.Font("Segoe UI", 10, [System.Drawing.FontStyle]::Bold)
+    $wBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(244, 244, 248))
+    $mBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(180, 184, 194))
+    $penGuide = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(75, 224, 122, 95), 1.0)
+    $penGuide.DashStyle = [System.Drawing.Drawing2D.DashStyle]::Dash
+
+    $g.DrawString("CHARACTER BIBLE // $($ch.name)", $fTitle, $wBrush, 16.0, 12.0)
+    $g.DrawString(("Traits: {0}   |   Archetype: {1}   |   Shell: {2}   |   Canonical Height: {3}px (Front {4}px / Rear {5}px)" -f ($ch.traits -join ", "), $ch.walk_archetype, $ch.garment_shell, $bibleObj.pixel_ground_truth.canonical_bbox_height_px, $mFront.bbox[3], $mRear.bbox[3]), $fSub, $mBrush, 16.0, 44.0)
+
+    $vlist = @(
+        @{ lbl = "FRONT (0 deg)";       p = "$bdir\front.png" },
+        @{ lbl = "SIDE PROFILE (90)";   p = "$bdir\side.png" },
+        @{ lbl = "BACK (180 deg)";      p = "$bdir\back.png" },
+        @{ lbl = "ISO 35 FRONT (+32)";  p = $isoFront },
+        @{ lbl = "ISO 35 REAR (+148)";  p = "$bdir\iso35_rear.png" }
+    )
+    for ($i = 0; $i -lt 5; $i++) {
+        $x = $pad + $i * ($tile + $pad)
+        $im = [System.Drawing.Image]::FromFile($vlist[$i].p)
+        $g.DrawImage($im, $x, $hdr, $tile, $tile)
+        $im.Dispose()
+        $g.DrawString($vlist[$i].lbl, $fLbl, $wBrush, [float]($x + 4), [float]($hdr + $tile + 6))
+    }
+    # Subtle horizontal proportion reference lines across all 5 views (top-head & foot-line guides)
+    $g.DrawLine($penGuide, 12, ($hdr + 56), ($cw - 12), ($hdr + 56))
+    $g.DrawLine($penGuide, 12, ($hdr + $tile - 34), ($cw - 12), ($hdr + $tile - 34))
+
+    # Footer: Extracted Clay Palette Swatch Chips + Quantified Proportions
+    $fy = $hdr + $tile + 36
+    $g.DrawString("LOCKED PALETTE SWATCHES:", $fLbl, $mBrush, 16.0, [float]$fy)
+    $sx = 220
+    foreach ($hex in $mFront.dominant_swatches) {
+        $col = [System.Drawing.ColorTranslator]::FromHtml($hex)
+        $sb = New-Object System.Drawing.SolidBrush($col)
+        $g.FillRectangle($sb, $sx, ($fy - 2), 28, 22)
+        $sb.Dispose()
+        $g.DrawString($hex, $fSub, $wBrush, [float]($sx + 34), [float]$fy)
+        $sx += 116
+    }
+    $propLine = ("QUANTIFIED 3D PROPORTIONS: height={0}m | head_ratio=1:{1} | shoulder_w={2} | belly_r={3} | neck_h={4} | leg_len={5}" -f $ch.proportions.height, $ch.proportions.head_ratio, $ch.proportions.shoulder_w, $ch.proportions.belly_r, $ch.proportions.neck_h, $ch.proportions.leg_len)
+    $g.DrawString($propLine, $fSub, $mBrush, 16.0, [float]($fy + 34))
+
+    $sheetPath = "$bdir\character_sheet.png"
+    $bmp.Save($sheetPath, [System.Drawing.Imaging.ImageFormat]::Png)
+    $fTitle.Dispose(); $fSub.Dispose(); $fLbl.Dispose(); $wBrush.Dispose(); $mBrush.Dispose(); $penGuide.Dispose(); $g.Dispose(); $bmp.Dispose()
+    Write-Output "SAVED BIBLE SHEET: $sheetPath"
+}
+Write-Output "ALL_BIBLES_MINTED"

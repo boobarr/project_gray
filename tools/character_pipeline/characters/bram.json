@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "bram",
+  "name": "Bram",
+  "body": {
+    "torso_h": 0.66, "chest_rx": 0.42, "chest_rz": 0.36,
+    "belly_rx": 0.46, "belly_rz": 0.40, "sh_bar_w": 0.68, "sh_bar_r": 0.14,
+    "neck_h": 0.08, "neck_r": 0.13, "head_r": 0.25,
+    "leg_len": 0.44, "leg_r": 0.13, "hip_x": 0.20,
+    "arm_len": 0.54, "arm_r": 0.105, "sh_x": 0.41
+  },
+  "appearance": {
+    "skin": "warm peach clay",
+    "hair": "a swept red mohawk with a shaved brown nape",
+    "face": "a grumpy expression with heavy red-brown eyebrows",
+    "clothes": "a mustard-ochre tunic with a brown leather belt, charcoal trousers and chunky brown boots",
+    "shell": "pants"
+  },
+  "soul": { "charity": "spare_food_pouch", "pride": "polished_buckle" },
+  "mannerisms": { "walk": "heavy_stomp", "greeting": "big_wave" },
+  "desire": "admiration",
+  "attachments": { "loves": ["apples"], "fears": ["chickens"] },
+  "art": {
+    "seed": 42,
+    "overrides": {
+      "walk_front_f1_contact_L": { "seed": 79, "denoise": 0.64 }
+    }
+  }
+}
