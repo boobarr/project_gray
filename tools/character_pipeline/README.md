@@ -108,6 +108,30 @@ Use [the replay steps](trials/attachments-01/README.md#reproduce-offline) to inc
 
 To retain an experiment together with its full control, add `--bibles` to the replay export below. Use `--also-turnaround nell` to include Nell's single-reference comparison. The [trial report](trials/turnaround-01/README.md) includes the offline rebuild test and the exact commands used for the comparison.
 
+### Render visibility layers
+
+Use this separate diagnostic when a missing or misplaced prop could be occluded. [Nell's trial](trials/visibility-01/README.md) explains the channel layout and review thresholds. The frozen replay works on a fresh checkout without the game, Godot or a worker.
+
+```powershell
+python -B tools/character_pipeline/visibility_pass.py nell --verify tools/character_pipeline/trials/visibility-01/nell.zip
+```
+
+For a new fitted pose set, start with verified guides and the project's isolated Godot. The local data exporter reads the rig, camera and fitted meshes. It checks every projection against the cached guides. The graphics worker receives numeric shape parameters and the shader. No generated sprite, private profile or model is required for the layer render.
+
+```powershell
+python -B tools/character_pipeline/visibility_pass.py nell --live --limit 12 --pack
+```
+
+The new visibility CLI checks The Beast's address, reported Windows platform and RTX 5080 before each new job. It sends one pose at a time using the local ComfyUI `GLSLShader` node. A nonempty queue or less than 128 MiB of free GPU memory counts as busy for this small workload. If an idle laptop ComfyUI service with the same node is available, set `PGRAY_BACKUP_URL` to its loopback URL to allow fallback only when The Beast is busy. An absent backup leaves the job resumable. A mismatched workstation, failed connection or uncertain submission stops the run. Reuse the same command to resume confirmed jobs. The queue check covers ComfyUI jobs and reported memory. It cannot measure all other GPU activity. This routing applies to the visibility pass. The existing FLUX pipeline still uses its configured workstation.
+
+Each run records geometry, four PNGs per pose, pixel counts and receipts under `tools/out/bakes/visibility/<id>/<hash>/`. The command prints its output folder. `--pack` verifies a new portable archive under `tools/out/bakes/replays/`. Earlier hand audits are optional. To reproduce the comparison with the original local walk cache, run the following command using the printed folder for this trial.
+
+```powershell
+python -B tools/character_pipeline/visibility_pass.py nell --verify tools/out/bakes/visibility/nell/2cdec8b912df88d6849a94a0c720607aaa29d4545903c385519af0eb1dcf6e87 --audit tools/character_pipeline/trials/attachments-01/combined.json --audit tools/character_pipeline/trials/attachments-01/turnaround.json --sheet
+```
+
+The join checks the source bible, plan, walk, policy and original sprites. It writes separate comparison records and a review sheet. The source audit, original renders and proposed repairs stay intact.
+
 ## Generate a candidate set
 
 Run the offline checks above first. For new mannequin guides, use the [project's pinned Godot install](../../README.md#isolated-godot-install) with its `_sc_` marker and an active desktop. The [studio](studio/render.gd) is an asset generator with no game scene. It renders the actual joints, garment, camera and pose of each job. The projected height comes from the skull and boot geometry. Blank, clipped or duplicate guides stop the run.

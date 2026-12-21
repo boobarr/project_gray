@@ -1,0 +1,222 @@
+{
+  "audit": "80b728fc8cf2c5bf2600af3d78743a8b61d9bf906f9bdeea537a5d25eb7e6228",
+  "frames": {
+    "a_back": {
+      "oversized_wooden_spoon": {
+        "candidate": "present",
+        "candidate_review": "consistent",
+        "hand": 0.82301,
+        "original": "present",
+        "original_review": "consistent",
+        "prop": 0.85064
+      },
+      "woven_gift_basket": {
+        "candidate": "present",
+        "candidate_review": "consistent",
+        "hand": 0.83565,
+        "original": "present",
+        "original_review": "consistent",
+        "prop": 0.9367
+      }
+    },
+    "a_front": {
+      "oversized_wooden_spoon": {
+        "candidate": "present",
+        "candidate_review": "consistent",
+        "hand": 0.77497,
+        "original": "present",
+        "original_review": "consistent",
+        "prop": 0.85253
+      },
+      "woven_gift_basket": {
+        "candidate": "present",
+        "candidate_review": "consistent",
+        "hand": 0.83565,
+        "original": "present",
+        "original_review": "consistent",
+        "prop": 0.9367
+      }
+    },
+    "a_left": {
+      "oversized_wooden_spoon": {
+        "candidate": "overlapping_hands",
+        "candidate_review": "partial_view",
+        "hand": 0.0,
+        "original": "overlapping_hands",
+        "original_review": "partial_view",
+        "prop": 0.3293
+      },
+      "woven_gift_basket": {
+        "candidate": "overlapping_hands",
+        "candidate_review": "inspect_visible_prop",
+        "hand": 0.9525,
+        "original": "overlapping_hands",
+        "original_review": "inspect_visible_prop",
+        "prop": 0.97145
+      }
+    },
+    "a_right": {
+      "oversized_wooden_spoon": {
+        "candidate": "overlapping_hands",
+        "candidate_review": "inspect_visible_prop",
+        "hand": 0.9375,
+        "original": "overlapping_hands",
+        "original_review": "inspect_visible_prop",
+        "prop": 0.8047
+      },
+      "woven_gift_basket": {
+        "candidate": "overlapping_hands",
+        "candidate_review": "check_occlusion",
+        "hand": 0.0,
+        "original": "overlapping_hands",
+        "original_review": "check_occlusion",
+        "prop": 0.0544
+      }
+    },
+    "walk_front_f1_contact_L": {
+      "oversized_wooden_spoon": {
+        "candidate": "uncertain",
+        "candidate_review": "inspect_visible_prop",
+        "hand": 0.86432,
+        "original": "uncertain",
+        "original_review": "inspect_visible_prop",
+        "prop": 0.84657
+      },
+      "woven_gift_basket": {
+        "candidate": "uncertain",
+        "candidate_review": "partial_view",
+        "hand": 0.21679,
+        "original": "uncertain",
+        "original_review": "partial_view",
+        "prop": 0.43655
+      }
+    },
+    "walk_front_f2_passing_L": {
+      "oversized_wooden_spoon": {
+        "candidate": "present",
+        "candidate_review": "consistent",
+        "hand": 0.77525,
+        "original": "present",
+        "original_review": "consistent",
+        "prop": 0.84759
+      },
+      "woven_gift_basket": {
+        "candidate": "present",
+        "candidate_review": "consistent",
+        "hand": 0.78223,
+        "original": "empty_grip",
+        "original_review": "inspect_empty_grip",
+        "prop": 0.90778
+      }
+    },
+    "walk_front_f3_contact_R": {
+      "oversized_wooden_spoon": {
+        "candidate": "uncertain",
+        "candidate_review": "inspect_visible_prop",
+        "hand": 0.68922,
+        "original": "uncertain",
+        "original_review": "inspect_visible_prop",
+        "prop": 0.84189
+      },
+      "woven_gift_basket": {
+        "candidate": "present",
+        "candidate_review": "consistent",
+        "hand": 0.95734,
+        "original": "present",
+        "original_review": "consistent",
+        "prop": 0.9065
+      }
+    },
+    "walk_front_f4_passing_R": {
+      "oversized_wooden_spoon": {
+        "candidate": "uncertain",
+        "candidate_review": "inspect_visible_prop",
+        "hand": 0.80479,
+        "original": "uncertain",
+        "original_review": "inspect_visible_prop",
+        "prop": 0.84501
+      },
+      "woven_gift_basket": {
+        "candidate": "present",
+        "candidate_review": "consistent",
+        "hand": 0.73902,
+        "original": "empty_grip",
+        "original_review": "inspect_empty_grip",
+        "prop": 0.90916
+      }
+    },
+    "walk_rear_f1_contact_L": {
+      "oversized_wooden_spoon": {
+        "candidate": "ambiguous",
+        "candidate_review": "conflicting_art",
+        "hand": 0.50688,
+        "original": "ambiguous",
+        "original_review": "conflicting_art",
+        "prop": 0.85076
+      },
+      "woven_gift_basket": {
+        "candidate": "wrong_hand",
+        "candidate_review": "conflicting_art",
+        "hand": 0.77427,
+        "original": "wrong_hand",
+        "original_review": "conflicting_art",
+        "prop": 0.90729
+      }
+    },
+    "walk_rear_f2_passing_L": {
+      "oversized_wooden_spoon": {
+        "candidate": "ambiguous",
+        "candidate_review": "conflicting_art",
+        "hand": 0.72487,
+        "original": "ambiguous",
+        "original_review": "conflicting_art",
+        "prop": 0.84717
+      },
+      "woven_gift_basket": {
+        "candidate": "wrong_hand",
+        "candidate_review": "conflicting_art",
+        "hand": 0.56423,
+        "original": "wrong_hand",
+        "original_review": "conflicting_art",
+        "prop": 0.79423
+      }
+    },
+    "walk_rear_f3_contact_R": {
+      "oversized_wooden_spoon": {
+        "candidate": "ambiguous",
+        "candidate_review": "conflicting_art",
+        "hand": 0.84105,
+        "original": "ambiguous",
+        "original_review": "conflicting_art",
+        "prop": 0.83279
+      },
+      "woven_gift_basket": {
+        "candidate": "wrong_hand",
+        "candidate_review": "conflicting_art",
+        "hand": 0.0,
+        "original": "wrong_hand",
+        "original_review": "conflicting_art",
+        "prop": 0.03322
+      }
+    },
+    "walk_rear_f4_passing_R": {
+      "oversized_wooden_spoon": {
+        "candidate": "ambiguous",
+        "candidate_review": "conflicting_art",
+        "hand": 0.6801,
+        "original": "ambiguous",
+        "original_review": "conflicting_art",
+        "prop": 0.85132
+      },
+      "woven_gift_basket": {
+        "candidate": "wrong_hand",
+        "candidate_review": "conflicting_art",
+        "hand": 0.62169,
+        "original": "wrong_hand",
+        "original_review": "conflicting_art",
+        "prop": 0.9062
+      }
+    }
+  },
+  "visibility": "6a2c66317cc0bef204b6134d59596d854739045051f6925dc68247c9968ae39a"
+}

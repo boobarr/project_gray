@@ -22,6 +22,7 @@ wanders around at random. The island shape is new every run.
 - [Character pipeline regression results, before and after images, and offline replay](tools/character_pipeline/quality/README.md)
 - [A-pose references, mannequin attachments and walk comparisons](tools/character_pipeline/trials/turnaround-01/README.md)
 - [Held object checks and three localized repairs on Nell](tools/character_pipeline/trials/attachments-01/README.md)
+- [Body, grip and prop visibility on The Beast](tools/character_pipeline/trials/visibility-01/README.md)
 
 ## Tech
 

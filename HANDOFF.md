@@ -1,6 +1,10 @@
 # Project Gray: Handoff
 
-**Held objects.** Start with [Nell's repair sheet and results](tools/character_pipeline/trials/attachments-01/README.md) and the [offline preflight](tools/character_pipeline/README.md#check-held-objects). For new fitted walks the pipeline screens selected reference images before submitting a walk job. Nell passes with the matching A-pose. Her three-reference setup is blocked. The three saved edits are separate proposals. Rear phase three still hides her far hand, and a hidden object needs a way to be distinguished from a missing one. Preserve both experiments. No game assets changed.
+**GPU routing.** Use The Beast first for GPU work. It is the big Windows RTX 5080 workstation at `192.168.88.4:8188`. Leave the Linux machine alone. Brent allows this laptop as a backup when The Beast is busy and work would otherwise stall. Avoid competing local workloads. Keep local checks serial and low priority when practical.
+
+**Visibility.** See the [layer comparison](tools/character_pipeline/trials/visibility-01/README.md) and [replay commands](tools/character_pipeline/README.md#render-visibility-layers). Nell's left grip is entirely hidden in rear phase three. Only 3.3% of the modeled basket is visible there. Keep the spoon under review. All 12 poses ran on The Beast. The trial keeps the body, hands and held items separate. Clothing and hair still share the body layer.
+
+**Held objects.** Start with [Nell's repair sheet and results](tools/character_pipeline/trials/attachments-01/README.md) and the [offline preflight](tools/character_pipeline/README.md#check-held-objects). For new fitted walks the pipeline screens selected reference images before submitting a walk job. Nell passes with the matching A-pose. Her three-reference setup is blocked. The three saved edits are separate proposals. Preserve both experiments. No game assets changed.
 
 **Character bibles.** See the [turnaround comparison](tools/character_pipeline/trials/turnaround-01/README.md) and [authoring steps](tools/character_pipeline/README.md#build-a-character-bible). The standing stage can run before any walk renders. All three fitted walks and the separate Nell experiment passed technical checks. Keep these trials separate from production art.
 
