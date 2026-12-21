@@ -1,0 +1,1280 @@
+{
+  "checks": {},
+  "flags": [
+    {
+      "layer": "hair",
+      "pose": "walk_front_f4_passing_R",
+      "status": "hair_drift"
+    }
+  ],
+  "frames": {
+    "a_back": {
+      "daisy_chain": {
+        "box": [
+          300,
+          370,
+          310,
+          384
+        ],
+        "overlap": 0.0,
+        "pixels": 72,
+        "projected": [
+          196,
+          350,
+          310,
+          367
+        ],
+        "status": "partial_view",
+        "visibility": 0.34255
+      },
+      "hair": {
+        "area": 0.08526,
+        "box": [
+          195,
+          196,
+          312,
+          274
+        ],
+        "overlap": 0.9401,
+        "pixels": 7121,
+        "projected": [
+          203,
+          195,
+          303,
+          262
+        ],
+        "status": "reference",
+        "visibility": 0.99354
+      },
+      "knotted_red_scarf": {
+        "box": [
+          200,
+          282,
+          308,
+          315
+        ],
+        "overlap": 0.1981,
+        "pixels": 2132,
+        "projected": [
+          207,
+          273,
+          299,
+          299
+        ],
+        "status": "consistent",
+        "visibility": 0.69493
+      },
+      "skirt": {
+        "area": 0.12729,
+        "box": [
+          178,
+          353,
+          332,
+          443
+        ],
+        "overlap": 0.8617,
+        "pixels": 10631,
+        "projected": [
+          188,
+          369,
+          318,
+          427
+        ],
+        "status": "reference",
+        "visibility": 0.82935
+      },
+      "top": {
+        "area": 0.10986,
+        "box": [
+          163,
+          288,
+          347,
+          392
+        ],
+        "overlap": 0.542,
+        "pixels": 9176,
+        "projected": [
+          152,
+          285,
+          354,
+          376
+        ],
+        "status": "reference",
+        "visibility": 0.75538
+      }
+    },
+    "a_front": {
+      "daisy_chain": {
+        "box": [
+          235,
+          367,
+          247,
+          379
+        ],
+        "overlap": 0.0509,
+        "pixels": 45,
+        "projected": [
+          195,
+          349,
+          309,
+          365
+        ],
+        "status": "partial_view",
+        "visibility": 0.33806
+      },
+      "hair": {
+        "area": 0.05823,
+        "box": [
+          185,
+          193,
+          317,
+          253
+        ],
+        "overlap": 0.95,
+        "pixels": 4965,
+        "projected": [
+          202,
+          192,
+          302,
+          241
+        ],
+        "status": "reference",
+        "visibility": 0.80964
+      },
+      "knotted_red_scarf": {
+        "box": [
+          205,
+          263,
+          310,
+          335
+        ],
+        "overlap": 0.0875,
+        "pixels": 1695,
+        "projected": [
+          207,
+          273,
+          297,
+          319
+        ],
+        "status": "consistent",
+        "visibility": 0.81642
+      },
+      "skirt": {
+        "area": 0.10024,
+        "box": [
+          177,
+          352,
+          334,
+          430
+        ],
+        "overlap": 0.9668,
+        "pixels": 8547,
+        "projected": [
+          187,
+          368,
+          317,
+          425
+        ],
+        "status": "reference",
+        "visibility": 0.81156
+      },
+      "top": {
+        "area": 0.12309,
+        "box": [
+          165,
+          268,
+          348,
+          392
+        ],
+        "overlap": 0.5528,
+        "pixels": 10495,
+        "projected": [
+          152,
+          284,
+          352,
+          376
+        ],
+        "status": "reference",
+        "visibility": 0.71804
+      }
+    },
+    "a_left": {
+      "daisy_chain": {
+        "box": [
+          211,
+          347,
+          217,
+          359
+        ],
+        "overlap": 0.0555,
+        "pixels": 38,
+        "projected": [
+          200,
+          336,
+          295,
+          357
+        ],
+        "status": "profile_review",
+        "visibility": 0.21334
+      },
+      "hair": {
+        "area": 0.05274,
+        "box": [
+          198,
+          178,
+          300,
+          254
+        ],
+        "overlap": 0.8249,
+        "pixels": 4971,
+        "projected": [
+          201,
+          177,
+          299,
+          242
+        ],
+        "status": "reference",
+        "visibility": 0.97646
+      },
+      "knotted_red_scarf": {
+        "box": [
+          210,
+          264,
+          304,
+          319
+        ],
+        "overlap": 0.3384,
+        "pixels": 1404,
+        "projected": [
+          202,
+          260,
+          288,
+          303
+        ],
+        "status": "profile_review",
+        "visibility": 0.74008
+      },
+      "skirt": {
+        "area": 0.06557,
+        "box": [
+          188,
+          336,
+          326,
+          421
+        ],
+        "overlap": 0.6996,
+        "pixels": 6180,
+        "projected": [
+          184,
+          352,
+          318,
+          418
+        ],
+        "status": "reference",
+        "visibility": 0.7177
+      },
+      "top": {
+        "area": 0.0747,
+        "box": [
+          188,
+          282,
+          315,
+          384
+        ],
+        "overlap": 0.7561,
+        "pixels": 7040,
+        "projected": [
+          200,
+          279,
+          295,
+          368
+        ],
+        "status": "reference",
+        "visibility": 0.61719
+      }
+    },
+    "a_right": {
+      "daisy_chain": {
+        "box": [
+          311,
+          335,
+          317,
+          342
+        ],
+        "overlap": 0.0,
+        "pixels": 20,
+        "projected": [
+          204,
+          330,
+          303,
+          352
+        ],
+        "status": "profile_review",
+        "visibility": 0.21334
+      },
+      "hair": {
+        "area": 0.04489,
+        "box": [
+          203,
+          166,
+          302,
+          246
+        ],
+        "overlap": 0.745,
+        "pixels": 4539,
+        "projected": [
+          200,
+          166,
+          302,
+          234
+        ],
+        "status": "reference",
+        "visibility": 0.97646
+      },
+      "knotted_red_scarf": {
+        "box": [
+          219,
+          255,
+          309,
+          306
+        ],
+        "overlap": 0.3318,
+        "pixels": 895,
+        "projected": [
+          212,
+          252,
+          301,
+          290
+        ],
+        "status": "profile_review",
+        "visibility": 0.71682
+      },
+      "skirt": {
+        "area": 0.06469,
+        "box": [
+          194,
+          331,
+          322,
+          420
+        ],
+        "overlap": 0.7802,
+        "pixels": 6542,
+        "projected": [
+          180,
+          347,
+          320,
+          415
+        ],
+        "status": "reference",
+        "visibility": 0.7177
+      },
+      "top": {
+        "area": 0.06879,
+        "box": [
+          202,
+          264,
+          319,
+          379
+        ],
+        "overlap": 0.7203,
+        "pixels": 6956,
+        "projected": [
+          204,
+          272,
+          303,
+          363
+        ],
+        "status": "reference",
+        "visibility": 0.6306
+      }
+    },
+    "walk_front_f1_contact_L": {
+      "daisy_chain": {
+        "box": [
+          192,
+          376,
+          202,
+          399
+        ],
+        "overlap": 0.0358,
+        "pixels": 60,
+        "projected": [
+          193,
+          358,
+          299,
+          393
+        ],
+        "status": "partial_view",
+        "visibility": 0.10834
+      },
+      "hair": {
+        "anchor": "a_front",
+        "area": 0.07152,
+        "box": [
+          184,
+          214,
+          311,
+          287
+        ],
+        "overlap": 0.8585,
+        "pixels": 5214,
+        "projected": [
+          201,
+          214,
+          301,
+          275
+        ],
+        "relative_to_anchor": 1.228,
+        "relative_to_peers": 1.153,
+        "relative_width": 1.041,
+        "status": "consistent",
+        "visibility": 0.96203
+      },
+      "knotted_red_scarf": {
+        "box": [
+          207,
+          296,
+          305,
+          356
+        ],
+        "overlap": 0.1815,
+        "pixels": 1639,
+        "projected": [
+          207,
+          290,
+          294,
+          340
+        ],
+        "status": "consistent",
+        "visibility": 0.63998
+      },
+      "skirt": {
+        "anchor": "a_front",
+        "area": 0.11542,
+        "box": [
+          193,
+          361,
+          325,
+          452
+        ],
+        "overlap": 0.7395,
+        "pixels": 8414,
+        "projected": [
+          175,
+          377,
+          305,
+          450
+        ],
+        "relative_to_anchor": 1.151,
+        "relative_to_peers": 1.245,
+        "status": "consistent",
+        "visibility": 0.55391
+      },
+      "top": {
+        "anchor": "a_front",
+        "area": 0.11717,
+        "box": [
+          176,
+          293,
+          323,
+          415
+        ],
+        "overlap": 0.6312,
+        "pixels": 8542,
+        "projected": [
+          191,
+          286,
+          303,
+          399
+        ],
+        "relative_to_anchor": 0.952,
+        "relative_to_peers": 1.013,
+        "status": "consistent",
+        "visibility": 0.6031
+      }
+    },
+    "walk_front_f2_passing_L": {
+      "daisy_chain": {
+        "box": [
+          272,
+          365,
+          284,
+          378
+        ],
+        "overlap": 0.0837,
+        "pixels": 59,
+        "projected": [
+          193,
+          343,
+          301,
+          377
+        ],
+        "status": "partial_view",
+        "visibility": 0.1654
+      },
+      "hair": {
+        "anchor": "a_front",
+        "area": 0.06201,
+        "box": [
+          183,
+          193,
+          310,
+          268
+        ],
+        "overlap": 0.839,
+        "pixels": 5251,
+        "projected": [
+          197,
+          193,
+          299,
+          256
+        ],
+        "relative_to_anchor": 1.065,
+        "relative_to_peers": 0.992,
+        "relative_width": 0.965,
+        "status": "consistent",
+        "visibility": 0.96167
+      },
+      "knotted_red_scarf": {
+        "box": [
+          204,
+          275,
+          304,
+          340
+        ],
+        "overlap": 0.2589,
+        "pixels": 1779,
+        "projected": [
+          203,
+          271,
+          293,
+          324
+        ],
+        "status": "consistent",
+        "visibility": 0.65948
+      },
+      "skirt": {
+        "anchor": "a_front",
+        "area": 0.09352,
+        "box": [
+          198,
+          348,
+          328,
+          431
+        ],
+        "overlap": 0.7537,
+        "pixels": 7919,
+        "projected": [
+          180,
+          364,
+          309,
+          436
+        ],
+        "relative_to_anchor": 0.933,
+        "relative_to_peers": 1.008,
+        "status": "consistent",
+        "visibility": 0.63117
+      },
+      "top": {
+        "anchor": "a_front",
+        "area": 0.1157,
+        "box": [
+          172,
+          272,
+          329,
+          400
+        ],
+        "overlap": 0.6691,
+        "pixels": 9798,
+        "projected": [
+          168,
+          272,
+          320,
+          384
+        ],
+        "relative_to_anchor": 0.94,
+        "relative_to_peers": 0.987,
+        "status": "consistent",
+        "visibility": 0.6756
+      }
+    },
+    "walk_front_f3_contact_R": {
+      "daisy_chain": {
+        "box": [
+          186,
+          349,
+          195,
+          361
+        ],
+        "overlap": 0.0998,
+        "pixels": 45,
+        "projected": [
+          184,
+          343,
+          299,
+          377
+        ],
+        "status": "partial_view",
+        "visibility": 0.1658
+      },
+      "hair": {
+        "anchor": "a_front",
+        "area": 0.0625,
+        "box": [
+          179,
+          192,
+          308,
+          269
+        ],
+        "overlap": 0.8378,
+        "pixels": 5329,
+        "projected": [
+          194,
+          192,
+          296,
+          257
+        ],
+        "relative_to_anchor": 1.073,
+        "relative_to_peers": 1.008,
+        "relative_width": 0.977,
+        "status": "consistent",
+        "visibility": 0.96537
+      },
+      "knotted_red_scarf": {
+        "box": [
+          201,
+          273,
+          302,
+          342
+        ],
+        "overlap": 0.26,
+        "pixels": 1769,
+        "projected": [
+          198,
+          271,
+          290,
+          326
+        ],
+        "status": "consistent",
+        "visibility": 0.64541
+      },
+      "skirt": {
+        "anchor": "a_front",
+        "area": 0.09274,
+        "box": [
+          183,
+          349,
+          325,
+          429
+        ],
+        "overlap": 0.7061,
+        "pixels": 7907,
+        "projected": [
+          171,
+          365,
+          306,
+          437
+        ],
+        "relative_to_anchor": 0.925,
+        "relative_to_peers": 0.992,
+        "status": "consistent",
+        "visibility": 0.6656
+      },
+      "top": {
+        "anchor": "a_front",
+        "area": 0.11881,
+        "box": [
+          167,
+          270,
+          331,
+          399
+        ],
+        "overlap": 0.6696,
+        "pixels": 10130,
+        "projected": [
+          155,
+          276,
+          328,
+          383
+        ],
+        "relative_to_anchor": 0.965,
+        "relative_to_peers": 1.027,
+        "status": "consistent",
+        "visibility": 0.68138
+      }
+    },
+    "walk_front_f4_passing_R": {
+      "daisy_chain": {
+        "box": [
+          267,
+          374,
+          277,
+          383
+        ],
+        "overlap": 0.0,
+        "pixels": 35,
+        "projected": [
+          198,
+          337,
+          302,
+          372
+        ],
+        "status": "partial_view",
+        "visibility": 0.15383
+      },
+      "hair": {
+        "anchor": "a_front",
+        "area": 0.04306,
+        "box": [
+          193,
+          183,
+          302,
+          260
+        ],
+        "overlap": 0.6584,
+        "pixels": 3901,
+        "projected": [
+          195,
+          183,
+          299,
+          248
+        ],
+        "relative_to_anchor": 0.739,
+        "relative_to_peers": 0.689,
+        "relative_width": 0.801,
+        "status": "hair_drift",
+        "visibility": 0.96167
+      },
+      "knotted_red_scarf": {
+        "box": [
+          215,
+          268,
+          299,
+          328
+        ],
+        "overlap": 0.4262,
+        "pixels": 1622,
+        "projected": [
+          201,
+          264,
+          293,
+          318
+        ],
+        "status": "consistent",
+        "visibility": 0.65948
+      },
+      "skirt": {
+        "anchor": "a_front",
+        "area": 0.08846,
+        "box": [
+          186,
+          343,
+          317,
+          434
+        ],
+        "overlap": 0.8392,
+        "pixels": 8015,
+        "projected": [
+          183,
+          359,
+          310,
+          433
+        ],
+        "relative_to_anchor": 0.883,
+        "relative_to_peers": 0.946,
+        "status": "consistent",
+        "visibility": 0.57791
+      },
+      "top": {
+        "anchor": "a_front",
+        "area": 0.10217,
+        "box": [
+          183,
+          270,
+          317,
+          395
+        ],
+        "overlap": 0.6916,
+        "pixels": 9257,
+        "projected": [
+          171,
+          265,
+          315,
+          379
+        ],
+        "relative_to_anchor": 0.83,
+        "relative_to_peers": 0.872,
+        "status": "consistent",
+        "visibility": 0.66581
+      }
+    },
+    "walk_rear_f1_contact_L": {
+      "daisy_chain": {
+        "box": [
+          297,
+          350,
+          306,
+          363
+        ],
+        "overlap": 0.0196,
+        "pixels": 55,
+        "projected": [
+          189,
+          331,
+          304,
+          363
+        ],
+        "status": "partial_view",
+        "visibility": 0.22763
+      },
+      "hair": {
+        "anchor": "a_back",
+        "area": 0.08356,
+        "box": [
+          193,
+          179,
+          307,
+          269
+        ],
+        "overlap": 0.9493,
+        "pixels": 7824,
+        "projected": [
+          198,
+          178,
+          301,
+          257
+        ],
+        "relative_to_anchor": 0.98,
+        "relative_to_peers": 0.886,
+        "relative_width": 0.92,
+        "status": "consistent",
+        "visibility": 0.99755
+      },
+      "knotted_red_scarf": {
+        "box": [
+          197,
+          262,
+          303,
+          309
+        ],
+        "overlap": 0.68,
+        "pixels": 2931,
+        "projected": [
+          202,
+          258,
+          296,
+          293
+        ],
+        "status": "consistent",
+        "visibility": 0.6517
+      },
+      "skirt": {
+        "anchor": "a_back",
+        "area": 0.10497,
+        "box": [
+          183,
+          337,
+          326,
+          430
+        ],
+        "overlap": 0.874,
+        "pixels": 9829,
+        "projected": [
+          175,
+          353,
+          311,
+          426
+        ],
+        "relative_to_anchor": 0.825,
+        "relative_to_peers": 0.791,
+        "status": "consistent",
+        "visibility": 0.75581
+      },
+      "top": {
+        "anchor": "a_back",
+        "area": 0.11166,
+        "box": [
+          163,
+          268,
+          340,
+          386
+        ],
+        "overlap": 0.6076,
+        "pixels": 10455,
+        "projected": [
+          159,
+          264,
+          333,
+          370
+        ],
+        "relative_to_anchor": 1.016,
+        "relative_to_peers": 0.995,
+        "status": "consistent",
+        "visibility": 0.74906
+      }
+    },
+    "walk_rear_f2_passing_L": {
+      "daisy_chain": {
+        "box": [
+          311,
+          371,
+          319,
+          378
+        ],
+        "overlap": 0.0,
+        "pixels": 31,
+        "projected": [
+          204,
+          346,
+          302,
+          379
+        ],
+        "status": "partial_view",
+        "visibility": 0.1848
+      },
+      "hair": {
+        "anchor": "a_back",
+        "area": 0.09434,
+        "box": [
+          205,
+          200,
+          319,
+          289
+        ],
+        "overlap": 0.9535,
+        "pixels": 7609,
+        "projected": [
+          212,
+          200,
+          312,
+          277
+        ],
+        "relative_to_anchor": 1.106,
+        "relative_to_peers": 1.006,
+        "relative_width": 0.992,
+        "status": "consistent",
+        "visibility": 0.99771
+      },
+      "knotted_red_scarf": {
+        "box": [
+          212,
+          283,
+          314,
+          328
+        ],
+        "overlap": 0.5446,
+        "pixels": 2652,
+        "projected": [
+          218,
+          276,
+          306,
+          312
+        ],
+        "status": "consistent",
+        "visibility": 0.63127
+      },
+      "skirt": {
+        "anchor": "a_back",
+        "area": 0.13136,
+        "box": [
+          192,
+          350,
+          338,
+          451
+        ],
+        "overlap": 0.8164,
+        "pixels": 10595,
+        "projected": [
+          190,
+          366,
+          321,
+          440
+        ],
+        "relative_to_anchor": 1.032,
+        "relative_to_peers": 0.99,
+        "status": "consistent",
+        "visibility": 0.71017
+      },
+      "top": {
+        "anchor": "a_back",
+        "area": 0.11225,
+        "box": [
+          180,
+          291,
+          343,
+          402
+        ],
+        "overlap": 0.5837,
+        "pixels": 9054,
+        "projected": [
+          189,
+          280,
+          327,
+          386
+        ],
+        "relative_to_anchor": 1.022,
+        "relative_to_peers": 1.001,
+        "status": "consistent",
+        "visibility": 0.73003
+      }
+    },
+    "walk_rear_f3_contact_R": {
+      "daisy_chain": {
+        "box": [
+          234,
+          386,
+          245,
+          399
+        ],
+        "overlap": 0.0,
+        "pixels": 63,
+        "projected": [
+          198,
+          350,
+          301,
+          383
+        ],
+        "status": "partial_view",
+        "visibility": 0.16369
+      },
+      "hair": {
+        "anchor": "a_back",
+        "area": 0.0938,
+        "box": [
+          199,
+          211,
+          310,
+          296
+        ],
+        "overlap": 0.9573,
+        "pixels": 7042,
+        "projected": [
+          206,
+          210,
+          303,
+          284
+        ],
+        "relative_to_anchor": 1.1,
+        "relative_to_peers": 0.994,
+        "relative_width": 1.001,
+        "status": "consistent",
+        "visibility": 0.99802
+      },
+      "knotted_red_scarf": {
+        "box": [
+          208,
+          288,
+          306,
+          334
+        ],
+        "overlap": 0.5408,
+        "pixels": 2478,
+        "projected": [
+          212,
+          283,
+          295,
+          318
+        ],
+        "status": "consistent",
+        "visibility": 0.64071
+      },
+      "skirt": {
+        "anchor": "a_back",
+        "area": 0.13441,
+        "box": [
+          190,
+          353,
+          328,
+          453
+        ],
+        "overlap": 0.7765,
+        "pixels": 10091,
+        "projected": [
+          181,
+          369,
+          308,
+          441
+        ],
+        "relative_to_anchor": 1.056,
+        "relative_to_peers": 1.023,
+        "status": "consistent",
+        "visibility": 0.60496
+      },
+      "top": {
+        "anchor": "a_back",
+        "area": 0.11234,
+        "box": [
+          180,
+          296,
+          325,
+          407
+        ],
+        "overlap": 0.5575,
+        "pixels": 8434,
+        "projected": [
+          196,
+          283,
+          305,
+          391
+        ],
+        "relative_to_anchor": 1.023,
+        "relative_to_peers": 1.002,
+        "status": "consistent",
+        "visibility": 0.69213
+      }
+    },
+    "walk_rear_f4_passing_R": {
+      "daisy_chain": {
+        "box": [
+          306,
+          371,
+          314,
+          378
+        ],
+        "overlap": 0.0,
+        "pixels": 32,
+        "projected": [
+          201,
+          346,
+          305,
+          379
+        ],
+        "status": "partial_view",
+        "visibility": 0.19824
+      },
+      "hair": {
+        "anchor": "a_back",
+        "area": 0.09471,
+        "box": [
+          202,
+          202,
+          315,
+          290
+        ],
+        "overlap": 0.9523,
+        "pixels": 7585,
+        "projected": [
+          208,
+          201,
+          307,
+          278
+        ],
+        "relative_to_anchor": 1.111,
+        "relative_to_peers": 1.01,
+        "relative_width": 0.986,
+        "status": "consistent",
+        "visibility": 0.99771
+      },
+      "knotted_red_scarf": {
+        "box": [
+          207,
+          284,
+          310,
+          328
+        ],
+        "overlap": 0.5275,
+        "pixels": 2627,
+        "projected": [
+          214,
+          277,
+          302,
+          312
+        ],
+        "status": "consistent",
+        "visibility": 0.63127
+      },
+      "skirt": {
+        "anchor": "a_back",
+        "area": 0.13266,
+        "box": [
+          188,
+          349,
+          333,
+          451
+        ],
+        "overlap": 0.8282,
+        "pixels": 10625,
+        "projected": [
+          187,
+          365,
+          318,
+          439
+        ],
+        "relative_to_anchor": 1.042,
+        "relative_to_peers": 1.01,
+        "status": "consistent",
+        "visibility": 0.74079
+      },
+      "top": {
+        "anchor": "a_back",
+        "area": 0.11209,
+        "box": [
+          174,
+          294,
+          340,
+          402
+        ],
+        "overlap": 0.5818,
+        "pixels": 8977,
+        "projected": [
+          180,
+          280,
+          328,
+          386
+        ],
+        "relative_to_anchor": 1.02,
+        "relative_to_peers": 0.999,
+        "status": "consistent",
+        "visibility": 0.73755
+      }
+    }
+  },
+  "inputs": {
+    "bible": "ad062a13eb85a3fe4d2e84b9f47020e9ccce11fce18b487b60d0ad636713bb48",
+    "character": "mara",
+    "guides": "63b5b2ca97f7a07695f487abd8900b16d51003685b7bbb25a651a40ff618400e",
+    "identity": "0a1666349a7bc9693ef3c8730a74f3310404c73f822d0be774711ce31848959d",
+    "originals": {
+      "a_back": "044ced656a2e3971c2d6fa40b2f89382020ba79b846b66aae830d6c085bb31cc",
+      "a_front": "7b5700d4a7ba327e9c4efe0ddadbfd33a0929b66f287cb43c5ef2e51ed39df8b",
+      "a_left": "93638ebb206716b656f617aab5a7744bb313816feb7bac23a5821ab9efdcc785",
+      "a_right": "ba936801e38a28b6a93c3be073a91a909894dcfb3a3bbd96d8867f663ad888fa",
+      "iso_front": "dfff81362e18168ee8b274e1f83a6780eb31f6931c3d94d5511b105375c97cf6",
+      "iso_rear": "2751eff06dcd83b724abbe6c961b22eda126afbf01e4bdf805da343fbd3c95b0",
+      "walk_front_f1_contact_L": "1cb2bc32187552f34dffbdeed4d47f152837cbe5504d742cd784cde04c2b803e",
+      "walk_front_f2_passing_L": "9aebce3d4660e3f149e35b7dd1e78aa057a6cae8cbb89c8aa2792ade0455b476",
+      "walk_front_f3_contact_R": "641a20821ba84195fae7c781fa2753b8713d60de636c800f0773de2e3b1d5a69",
+      "walk_front_f4_passing_R": "feb4f0de074b4597c7b34e00715f0e2089afb256be676439b8827d9ef032439e",
+      "walk_rear_f1_contact_L": "0edf0ab768f00141e3a01ceacdb639b236224220efa6500c62515694db92cf6e",
+      "walk_rear_f2_passing_L": "2138bb80d697bff0d14e783287ed7e28247077aca07cbdc6a387ead2f8893851",
+      "walk_rear_f3_contact_R": "9cff9319e307901acbc990e726cf3af98d8f2c93643eebb23a6e79cb346f75a4",
+      "walk_rear_f4_passing_R": "d269ba8d307003f074fda1efad4b00684a900bc2cce7aeddcec9e3d896646ec0"
+    },
+    "pipeline": {
+      "artwork/Art.cs": "8b9fc48c7f49955bd581d5281f74092cf400bcadcff03786858a563627ce92b3",
+      "artwork/Rose.cs": "a7d7e4d65463a886fcb012df41c06922a1a575d173cbcf56405b9cea65f21332",
+      "artwork/measure.ps1": "37944446dddc7aec7e9dea8e968f9c41e1a97b07aafc75929a70ae304187c30e",
+      "artwork/measure.py": "56065e2f2ed6fb1e9df420d50328d47182d23a1b80c6bb3598c6e56e5f1c6508",
+      "artwork/review.py": "92fe2ea29835376d4b253c1384478d4c3129d260ce4588cf3617ae06e768a0cb",
+      "artwork/rose.ps1": "44cb13255c99d979cc0e39946c60f2bac58a4d97016ed3ecdffe01cfed9ec6a4",
+      "artwork/sources.py": "99ba3fb7a1020151a873f2c4f9ed08c6964f5d4b5ba1f482a9581e3b97debe18",
+      "attachments/HandProps.cs": "bc3688927f8afc43fab920aafc184652373ef7b220c8612de62df6637906df85",
+      "attachments/probe.ps1": "d138adee357d925e5b49c697c604527ccfbed2fac9203afaf9d352e88647811f",
+      "attachments/stencils.json": "031064b76f2acfb601ffefab43411daaebd5b6d72faab8e9afc587fecee26968",
+      "audit_props.py": "d40a992bfd2f9a70c5e60edcc3139a07d0298486171d5461a9af54f002a600d3",
+      "compare_art.py": "dd3a91aabb10a50f3601e367d4ef26cf2d3c6f8a870a6d3b5f6b2d62ea77e137",
+      "hand_props.py": "0f1b6e7c586a152136a1d1c5c182edaa2a438546b213d7add7fa8b8e42d97ef4",
+      "visibility/Measure.cs": "da59dbf23c0c80a344cfc45f09dbaa95648434c8735332eab1eb9da1e520699b",
+      "visibility/compare.py": "9d8740ced4a82b2d920be4e924b73d3e8e458023293595b61047195d0ea8a469",
+      "visibility/wardrobe.py": "bcac5d9a539e15daa7c6bbbd56946b3ff38056551c85e29db7f69852b23734ee",
+      "visibility_pass.py": "fc48edfcc58b2cdfd7c38659238f0407226ba5b2ec7d6f7a39cfa43500a16f6c"
+    },
+    "plan": "759e5a46f263a57d6cf545decf09eb39f81013b36eb42a84f77350c65926325a",
+    "policy": "combined",
+    "validator": "504260761e1070735e12e6f188b64636310ccbbd8f95f8f43ae347fd7e618422",
+    "walks": "3f14442f8f500a81a65052334ce84b00f2805a37c756a64475bfebd198944d25",
+    "wardrobe": "a92db2fedf1e85ae194b12f091af2cd4dd39ac1ffebaeffde869bab953278662"
+  },
+  "patches": {},
+  "state": "EXPERIMENT_ONLY"
+}

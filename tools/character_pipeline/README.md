@@ -10,6 +10,8 @@ The [turnaround trial](trials/turnaround-01/README.md) compares walks with and w
 
 The [held object trial](trials/attachments-01/README.md) adds 22 registered cutouts and three proposed repairs to the offline regression suite. It shows the original art, exact change masks, hand details and unresolved frames.
 
+The [artwork comparison](trials/artwork-01/README.md) uses the [wardrobe layers](trials/wardrobe-01/README.md) to check the saved sprites. It covers four walks, catches conflicting reference details and isolates two possible repairs to Nell's rose.
+
 ## Run from the repository root
 
 ```powershell
@@ -151,6 +153,24 @@ python -B tools/character_pipeline/visibility_pass.py nell --wardrobe --live --l
 The worker checks its queue before each pose. `--wait` is the maximum number of seconds to wait for a free worker per pose. The default is zero. This wait applies only to a busy queue or low reported GPU memory. After an interruption, repeat the command to reuse completed poses and fetch jobs with confirmed tickets. An uncertain submission stops for inspection. Keep the earlier `--audit` comparisons on the five-layer pass.
 
 Look in the printed `tools/out/bakes/wardrobe/<id>/<hash>/` folder. The channel index in `visibility.json` identifies each layer's PNG, color channel and visible surface color. Use `--verify <folder> --wardrobe --sheet` with the same character ID to regenerate the chart offline. The sheet pairs each surface map with the current matching A-pose when available. Otherwise it uses a striped cutaway. A shared proxy receives a warning because equal depth cannot resolve its owner. An unmodeled hairstyle has no measured channel. Each percentage describes the projected geometry. Check the sprite separately for drift, substitutions or missing details.
+
+### Compare the rendered art
+
+From a fresh checkout, use the pinned artwork and wardrobe archives. Each command remeasures four A-poses and eight steps. The first run publishes a separate review folder. Repeat with `--verify` to check the stored audit, masks and candidate PNGs against a fresh computation.
+
+```powershell
+python -B tools/character_pipeline/compare_art.py nell --trial --sheet
+python -B tools/character_pipeline/compare_art.py nell --policy turnaround --trial --sheet
+python -B tools/character_pipeline/compare_art.py ivo --trial --sheet
+python -B tools/character_pipeline/compare_art.py mara --trial --sheet
+python -B tools/character_pipeline/compare_art.py nell --trial --verify
+```
+
+For a new walk omit `--trial`. The CLI verifies the cached bible and fitted walk offline. Supply its wardrobe ZIP from the preceding step with `--wardrobe PATH`. Without that option it looks for the pinned wardrobe archive for this character. Use `--pack` to save the verified input cutouts and their metadata under `tools/out/bakes/replays/`. Replay those inputs with `--archive PATH`, the same policy and matching wardrobe ZIP. The archive references any identical [hand fixtures](attachments/fixtures/expected.json) by their SHA-256 hashes.
+
+Look under `tools/out/bakes/artwork/<character>/<digest>/`. The audit records the input hashes, projected visibility, measured regions, decisions and any proposed changes. All rectangles are in 512-pixel sprite coordinates with exclusive right and bottom edges. The sheet highlights one feature per character. Read `frames` for every result, including uncertain and unscored details. `flags` is the shorter list to inspect first. A successful command verifies the computation. Art approval remains a separate decision.
+
+The [material profiles](artwork/measure.py) are keyed by the digest of the authored appearance. A new appearance needs calibration against known examples. Add a rule and regression controls for a new material before using it for repair. Unmeasured accessories stay unscored. The only stencil in this pass accepts the exact front donor from Nell's trial. It runs on copies and never updates reference routing, game art or other candidates.
 
 ## Generate a candidate set
 

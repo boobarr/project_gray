@@ -1,0 +1,1807 @@
+{
+  "checks": {},
+  "flags": [
+    {
+      "layer": "rose_in_hair",
+      "pose": "a_back",
+      "status": "possible_duplicate"
+    },
+    {
+      "layer": "woven_gift_basket",
+      "pose": "a_left",
+      "status": "inspect_visible_prop"
+    },
+    {
+      "layer": "oversized_wooden_spoon",
+      "pose": "a_right",
+      "status": "inspect_visible_prop"
+    },
+    {
+      "layer": "rose_in_hair",
+      "pose": "walk_front_f1_contact_L",
+      "status": "wrong_side"
+    },
+    {
+      "layer": "oversized_wooden_spoon",
+      "pose": "walk_front_f3_contact_R",
+      "status": "conflicting_art"
+    },
+    {
+      "layer": "oversized_wooden_spoon",
+      "pose": "walk_rear_f3_contact_R",
+      "status": "inspect_visible_prop"
+    }
+  ],
+  "frames": {
+    "a_back": {
+      "hair": {
+        "area": 0.0324,
+        "box": [
+          217,
+          124,
+          292,
+          201
+        ],
+        "overlap": 0.8889,
+        "pixels": 4199,
+        "projected": [
+          215,
+          124,
+          293,
+          189
+        ],
+        "status": "reference",
+        "visibility": 0.9399
+      },
+      "heart_shaped_patch": {
+        "box": null,
+        "pixels": 0,
+        "projected": null,
+        "status": "occluded",
+        "visibility": 0.0
+      },
+      "oversized_wooden_spoon": {
+        "grip": 0.82301,
+        "observed": "present",
+        "status": "consistent",
+        "visibility": 0.85064
+      },
+      "pants": {
+        "area": 0.08294,
+        "box": [
+          189,
+          316,
+          305,
+          455
+        ],
+        "overlap": 0.7611,
+        "pixels": 10749,
+        "projected": [
+          209,
+          332,
+          299,
+          467
+        ],
+        "status": "reference",
+        "visibility": 0.9292
+      },
+      "plain_wooden_buttons": {
+        "status": "occluded",
+        "visibility": 0.0
+      },
+      "rose_in_hair": {
+        "box": [
+          201,
+          134,
+          304,
+          180
+        ],
+        "east": {
+          "box": [
+            292,
+            149,
+            304,
+            163
+          ],
+          "pixels": 62
+        },
+        "expected": "east",
+        "overlap": 0.0588,
+        "pixels": 289,
+        "projected": [
+          283,
+          149,
+          294,
+          164
+        ],
+        "status": "possible_duplicate",
+        "visibility": 0.32075,
+        "west": {
+          "box": [
+            201,
+            134,
+            220,
+            151
+          ],
+          "pixels": 207
+        }
+      },
+      "sleep_mask_on_forehead": {
+        "box": null,
+        "pixels": 0,
+        "projected": null,
+        "status": "occluded",
+        "visibility": 0.0
+      },
+      "top": {
+        "area": 0.07456,
+        "box": [
+          203,
+          215,
+          298,
+          367
+        ],
+        "overlap": 0.5137,
+        "pixels": 9663,
+        "projected": [
+          151,
+          218,
+          357,
+          351
+        ],
+        "status": "reference",
+        "visibility": 0.97444
+      },
+      "woven_gift_basket": {
+        "grip": 0.83565,
+        "observed": "present",
+        "status": "consistent",
+        "visibility": 0.9367
+      }
+    },
+    "a_front": {
+      "hair": {
+        "area": 0.01009,
+        "box": [
+          226,
+          98,
+          305,
+          167
+        ],
+        "overlap": 0.4642,
+        "pixels": 1504,
+        "projected": [
+          227,
+          98,
+          305,
+          158
+        ],
+        "status": "reference",
+        "visibility": 0.56348
+      },
+      "heart_shaped_patch": {
+        "box": [
+          281,
+          247,
+          302,
+          268
+        ],
+        "overlap": 0.7445,
+        "pixels": 317,
+        "projected": [
+          279,
+          245,
+          297,
+          263
+        ],
+        "status": "consistent",
+        "visibility": 1.0
+      },
+      "oversized_wooden_spoon": {
+        "grip": 0.77497,
+        "observed": "present",
+        "status": "consistent",
+        "visibility": 0.85253
+      },
+      "pants": {
+        "area": 0.07112,
+        "box": [
+          219,
+          305,
+          320,
+          457
+        ],
+        "overlap": 0.8516,
+        "pixels": 10597,
+        "projected": [
+          218,
+          321,
+          312,
+          460
+        ],
+        "status": "reference",
+        "visibility": 0.89233
+      },
+      "plain_wooden_buttons": {
+        "status": "unscored",
+        "visibility": 1.0
+      },
+      "rose_in_hair": {
+        "box": [
+          223,
+          122,
+          243,
+          141
+        ],
+        "east": {
+          "box": null,
+          "pixels": 0
+        },
+        "expected": "west",
+        "overlap": 0.151,
+        "pixels": 284,
+        "projected": [
+          223,
+          136,
+          240,
+          156
+        ],
+        "status": "consistent",
+        "visibility": 0.9176,
+        "west": {
+          "box": [
+            223,
+            122,
+            243,
+            141
+          ],
+          "pixels": 284
+        }
+      },
+      "sleep_mask_on_forehead": {
+        "box": [
+          243,
+          125,
+          296,
+          146
+        ],
+        "overlap": 0.0059,
+        "pixels": 751,
+        "projected": [
+          234,
+          144,
+          296,
+          168
+        ],
+        "status": "consistent",
+        "visibility": 0.9866
+      },
+      "top": {
+        "area": 0.07369,
+        "box": [
+          219,
+          199,
+          320,
+          359
+        ],
+        "overlap": 0.5556,
+        "pixels": 10980,
+        "projected": [
+          157,
+          202,
+          373,
+          343
+        ],
+        "status": "reference",
+        "visibility": 0.95458
+      },
+      "woven_gift_basket": {
+        "grip": 0.83565,
+        "observed": "present",
+        "status": "consistent",
+        "visibility": 0.9367
+      }
+    },
+    "a_left": {
+      "hair": {
+        "area": 0.02843,
+        "box": [
+          214,
+          93,
+          308,
+          172
+        ],
+        "overlap": 0.8641,
+        "pixels": 4347,
+        "projected": [
+          232,
+          93,
+          307,
+          160
+        ],
+        "status": "reference",
+        "visibility": 0.85653
+      },
+      "heart_shaped_patch": {
+        "box": null,
+        "overlap": 0.2753,
+        "pixels": 0,
+        "projected": [
+          215,
+          234,
+          231,
+          253
+        ],
+        "status": "profile_review",
+        "visibility": 0.89493
+      },
+      "oversized_wooden_spoon": {
+        "grip": 0.0,
+        "observed": "overlapping_hands",
+        "status": "partial_view",
+        "visibility": 0.3293
+      },
+      "pants": {
+        "area": 0.02803,
+        "box": [
+          228,
+          321,
+          299,
+          449
+        ],
+        "overlap": 0.6889,
+        "pixels": 4286,
+        "projected": [
+          247,
+          337,
+          279,
+          466
+        ],
+        "status": "reference",
+        "visibility": 0.46173
+      },
+      "plain_wooden_buttons": {
+        "status": "occluded",
+        "visibility": 0.0
+      },
+      "rose_in_hair": {
+        "box": [
+          218,
+          133,
+          234,
+          146
+        ],
+        "overlap": 0.0,
+        "pixels": 152,
+        "projected": [
+          235,
+          119,
+          244,
+          126
+        ],
+        "status": "occluded",
+        "visibility": 0.06792
+      },
+      "sleep_mask_on_forehead": {
+        "box": [
+          203,
+          127,
+          223,
+          152
+        ],
+        "overlap": 0.0205,
+        "pixels": 267,
+        "projected": [
+          220,
+          128,
+          233,
+          155
+        ],
+        "status": "profile_review",
+        "visibility": 0.89329
+      },
+      "top": {
+        "area": 0.02993,
+        "box": [
+          199,
+          221,
+          299,
+          350
+        ],
+        "overlap": 0.2144,
+        "pixels": 4576,
+        "projected": [
+          219,
+          197,
+          302,
+          334
+        ],
+        "status": "reference",
+        "visibility": 0.82347
+      },
+      "woven_gift_basket": {
+        "grip": 0.9525,
+        "observed": "overlapping_hands",
+        "status": "inspect_visible_prop",
+        "visibility": 0.97145
+      }
+    },
+    "a_right": {
+      "hair": {
+        "area": 0.02406,
+        "box": [
+          221,
+          102,
+          306,
+          180
+        ],
+        "overlap": 0.7679,
+        "pixels": 3511,
+        "projected": [
+          218,
+          102,
+          291,
+          168
+        ],
+        "status": "reference",
+        "visibility": 0.79271
+      },
+      "heart_shaped_patch": {
+        "box": [
+          298,
+          250,
+          307,
+          258
+        ],
+        "overlap": 0.5328,
+        "pixels": 58,
+        "projected": [
+          296,
+          231,
+          308,
+          249
+        ],
+        "status": "profile_review",
+        "visibility": 0.43416
+      },
+      "oversized_wooden_spoon": {
+        "grip": 0.9375,
+        "observed": "overlapping_hands",
+        "status": "inspect_visible_prop",
+        "visibility": 0.8047
+      },
+      "pants": {
+        "area": 0.02059,
+        "box": [
+          227,
+          324,
+          297,
+          452
+        ],
+        "overlap": 0.5447,
+        "pixels": 3004,
+        "projected": [
+          245,
+          340,
+          277,
+          466
+        ],
+        "status": "reference",
+        "visibility": 0.7249
+      },
+      "plain_wooden_buttons": {
+        "status": "unscored",
+        "visibility": 0.56061
+      },
+      "rose_in_hair": {
+        "box": [
+          258,
+          145,
+          323,
+          169
+        ],
+        "overlap": 0.0,
+        "pixels": 76,
+        "projected": [
+          270,
+          140,
+          288,
+          159
+        ],
+        "status": "profile_review",
+        "visibility": 0.98872
+      },
+      "sleep_mask_on_forehead": {
+        "box": [
+          290,
+          149,
+          316,
+          172
+        ],
+        "overlap": 0.2833,
+        "pixels": 340,
+        "projected": [
+          290,
+          136,
+          303,
+          163
+        ],
+        "status": "profile_review",
+        "visibility": 0.89329
+      },
+      "top": {
+        "area": 0.02175,
+        "box": [
+          224,
+          225,
+          316,
+          353
+        ],
+        "overlap": 0.1506,
+        "pixels": 3174,
+        "projected": [
+          223,
+          204,
+          303,
+          337
+        ],
+        "status": "reference",
+        "visibility": 0.7771
+      },
+      "woven_gift_basket": {
+        "grip": 0.0,
+        "observed": "overlapping_hands",
+        "status": "check_occlusion",
+        "visibility": 0.0544
+      }
+    },
+    "walk_front_f1_contact_L": {
+      "hair": {
+        "anchor": "a_front",
+        "area": 0.01393,
+        "box": [
+          220,
+          127,
+          301,
+          199
+        ],
+        "overlap": 0.4836,
+        "pixels": 1776,
+        "projected": [
+          218,
+          127,
+          297,
+          194
+        ],
+        "relative_to_anchor": 1.38,
+        "relative_to_peers": 1.189,
+        "relative_width": 1.109,
+        "status": "consistent",
+        "visibility": 0.72299
+      },
+      "heart_shaped_patch": {
+        "box": [
+          275,
+          274,
+          297,
+          297
+        ],
+        "overlap": 0.3422,
+        "pixels": 342,
+        "projected": [
+          289,
+          264,
+          307,
+          283
+        ],
+        "status": "consistent",
+        "visibility": 0.93929
+      },
+      "oversized_wooden_spoon": {
+        "grip": 0.86432,
+        "observed": "present",
+        "status": "consistent",
+        "visibility": 0.84657
+      },
+      "pants": {
+        "anchor": "a_front",
+        "area": 0.05273,
+        "box": [
+          177,
+          318,
+          305,
+          442
+        ],
+        "overlap": 0.3878,
+        "pixels": 6720,
+        "projected": [
+          171,
+          334,
+          322,
+          467
+        ],
+        "relative_to_anchor": 0.741,
+        "relative_to_peers": 0.988,
+        "status": "consistent",
+        "visibility": 0.76156
+      },
+      "plain_wooden_buttons": {
+        "status": "unscored",
+        "visibility": 0.87879
+      },
+      "rose_in_hair": {
+        "box": [
+          289,
+          148,
+          306,
+          167
+        ],
+        "east": {
+          "box": [
+            289,
+            148,
+            306,
+            167
+          ],
+          "pixels": 219
+        },
+        "expected": "west",
+        "overlap": 0.0,
+        "pixels": 219,
+        "projected": [
+          232,
+          176,
+          251,
+          195
+        ],
+        "status": "wrong_side",
+        "visibility": 1.0,
+        "west": {
+          "box": null,
+          "pixels": 0
+        }
+      },
+      "sleep_mask_on_forehead": {
+        "box": [
+          246,
+          158,
+          295,
+          179
+        ],
+        "overlap": 0.0081,
+        "pixels": 551,
+        "projected": [
+          251,
+          177,
+          306,
+          204
+        ],
+        "status": "consistent",
+        "visibility": 0.99798
+      },
+      "top": {
+        "anchor": "a_front",
+        "area": 0.07055,
+        "box": [
+          207,
+          228,
+          305,
+          372
+        ],
+        "overlap": 0.6014,
+        "pixels": 8992,
+        "projected": [
+          201,
+          219,
+          311,
+          356
+        ],
+        "relative_to_anchor": 0.957,
+        "relative_to_peers": 1.101,
+        "status": "consistent",
+        "visibility": 0.86643
+      },
+      "woven_gift_basket": {
+        "grip": 0.21679,
+        "observed": "present",
+        "status": "partial_view",
+        "visibility": 0.43655
+      }
+    },
+    "walk_front_f2_passing_L": {
+      "hair": {
+        "anchor": "a_front",
+        "area": 0.01172,
+        "box": [
+          205,
+          105,
+          286,
+          176
+        ],
+        "overlap": 0.4118,
+        "pixels": 1684,
+        "projected": [
+          200,
+          105,
+          283,
+          175
+        ],
+        "relative_to_anchor": 1.161,
+        "relative_to_peers": 0.914,
+        "relative_width": 1.044,
+        "status": "consistent",
+        "visibility": 0.72302
+      },
+      "heart_shaped_patch": {
+        "box": [
+          262,
+          260,
+          283,
+          281
+        ],
+        "overlap": 0.3333,
+        "pixels": 329,
+        "projected": [
+          275,
+          252,
+          294,
+          271
+        ],
+        "status": "consistent",
+        "visibility": 0.9635
+      },
+      "oversized_wooden_spoon": {
+        "grip": 0.77525,
+        "observed": "present",
+        "status": "consistent",
+        "visibility": 0.84759
+      },
+      "pants": {
+        "anchor": "a_front",
+        "area": 0.05342,
+        "box": [
+          213,
+          309,
+          302,
+          454
+        ],
+        "overlap": 0.4387,
+        "pixels": 7673,
+        "projected": [
+          198,
+          325,
+          282,
+          458
+        ],
+        "relative_to_anchor": 0.751,
+        "relative_to_peers": 1.013,
+        "status": "consistent",
+        "visibility": 0.86097
+      },
+      "plain_wooden_buttons": {
+        "status": "unscored",
+        "visibility": 0.92537
+      },
+      "rose_in_hair": {
+        "box": [
+          202,
+          130,
+          222,
+          150
+        ],
+        "east": {
+          "box": null,
+          "pixels": 0
+        },
+        "expected": "west",
+        "overlap": 0.0,
+        "pixels": 286,
+        "projected": [
+          216,
+          157,
+          236,
+          176
+        ],
+        "status": "consistent",
+        "visibility": 1.0,
+        "west": {
+          "box": [
+            202,
+            130,
+            222,
+            150
+          ],
+          "pixels": 286
+        }
+      },
+      "sleep_mask_on_forehead": {
+        "box": [
+          227,
+          134,
+          276,
+          155
+        ],
+        "overlap": 0.001,
+        "pixels": 611,
+        "projected": [
+          236,
+          158,
+          293,
+          186
+        ],
+        "status": "consistent",
+        "visibility": 0.99596
+      },
+      "top": {
+        "anchor": "a_front",
+        "area": 0.0662,
+        "box": [
+          211,
+          208,
+          305,
+          363
+        ],
+        "overlap": 0.4929,
+        "pixels": 9509,
+        "projected": [
+          161,
+          206,
+          321,
+          347
+        ],
+        "relative_to_anchor": 0.898,
+        "relative_to_peers": 1.033,
+        "status": "consistent",
+        "visibility": 0.92812
+      },
+      "woven_gift_basket": {
+        "grip": 0.78223,
+        "observed": "present",
+        "status": "consistent",
+        "visibility": 0.90778
+      }
+    },
+    "walk_front_f3_contact_R": {
+      "hair": {
+        "anchor": "a_front",
+        "area": 0.01283,
+        "box": [
+          213,
+          111,
+          296,
+          185
+        ],
+        "overlap": 0.4115,
+        "pixels": 1785,
+        "projected": [
+          209,
+          111,
+          290,
+          179
+        ],
+        "relative_to_anchor": 1.271,
+        "relative_to_peers": 1.094,
+        "relative_width": 1.087,
+        "status": "consistent",
+        "visibility": 0.72824
+      },
+      "heart_shaped_patch": {
+        "box": [
+          271,
+          260,
+          292,
+          282
+        ],
+        "overlap": 0.4982,
+        "pixels": 323,
+        "projected": [
+          278,
+          254,
+          297,
+          274
+        ],
+        "status": "consistent",
+        "visibility": 0.98201
+      },
+      "oversized_wooden_spoon": {
+        "grip": 0.68922,
+        "observed": "duplicate",
+        "status": "conflicting_art",
+        "visibility": 0.84189
+      },
+      "pants": {
+        "anchor": "a_front",
+        "area": 0.05339,
+        "box": [
+          209,
+          307,
+          303,
+          450
+        ],
+        "overlap": 0.6467,
+        "pixels": 7428,
+        "projected": [
+          210,
+          323,
+          283,
+          466
+        ],
+        "relative_to_anchor": 0.751,
+        "relative_to_peers": 1.013,
+        "status": "consistent",
+        "visibility": 0.77029
+      },
+      "plain_wooden_buttons": {
+        "status": "unscored",
+        "visibility": 0.9697
+      },
+      "rose_in_hair": {
+        "box": [
+          212,
+          138,
+          233,
+          157
+        ],
+        "east": {
+          "box": null,
+          "pixels": 0
+        },
+        "expected": "west",
+        "overlap": 0.0,
+        "pixels": 289,
+        "projected": [
+          224,
+          161,
+          243,
+          180
+        ],
+        "status": "consistent",
+        "visibility": 1.0,
+        "west": {
+          "box": [
+            212,
+            138,
+            233,
+            157
+          ],
+          "pixels": 289
+        }
+      },
+      "sleep_mask_on_forehead": {
+        "box": [
+          236,
+          139,
+          289,
+          161
+        ],
+        "overlap": 0.0,
+        "pixels": 729,
+        "projected": [
+          244,
+          161,
+          300,
+          189
+        ],
+        "status": "consistent",
+        "visibility": 0.99598
+      },
+      "top": {
+        "anchor": "a_front",
+        "area": 0.06408,
+        "box": [
+          209,
+          213,
+          303,
+          359
+        ],
+        "overlap": 0.4904,
+        "pixels": 8916,
+        "projected": [
+          160,
+          208,
+          339,
+          343
+        ],
+        "relative_to_anchor": 0.87,
+        "relative_to_peers": 0.968,
+        "status": "consistent",
+        "visibility": 0.92133
+      },
+      "woven_gift_basket": {
+        "grip": 0.95734,
+        "observed": "present",
+        "status": "consistent",
+        "visibility": 0.9065
+      }
+    },
+    "walk_front_f4_passing_R": {
+      "hair": {
+        "anchor": "a_front",
+        "area": 0.01107,
+        "box": [
+          205,
+          98,
+          286,
+          170
+        ],
+        "overlap": 0.4016,
+        "pixels": 1650,
+        "projected": [
+          200,
+          98,
+          283,
+          168
+        ],
+        "relative_to_anchor": 1.097,
+        "relative_to_peers": 0.863,
+        "relative_width": 1.025,
+        "status": "consistent",
+        "visibility": 0.72302
+      },
+      "heart_shaped_patch": {
+        "box": [
+          268,
+          253,
+          290,
+          275
+        ],
+        "overlap": 0.3902,
+        "pixels": 345,
+        "projected": [
+          275,
+          244,
+          294,
+          263
+        ],
+        "status": "consistent",
+        "visibility": 0.9635
+      },
+      "oversized_wooden_spoon": {
+        "grip": 0.80479,
+        "observed": "present",
+        "status": "consistent",
+        "visibility": 0.84501
+      },
+      "pants": {
+        "anchor": "a_front",
+        "area": 0.04625,
+        "box": [
+          214,
+          301,
+          309,
+          452
+        ],
+        "overlap": 0.3044,
+        "pixels": 6891,
+        "projected": [
+          201,
+          317,
+          290,
+          461
+        ],
+        "relative_to_anchor": 0.65,
+        "relative_to_peers": 0.866,
+        "status": "consistent",
+        "visibility": 0.8649
+      },
+      "plain_wooden_buttons": {
+        "status": "unscored",
+        "visibility": 0.92537
+      },
+      "rose_in_hair": {
+        "box": [
+          202,
+          123,
+          222,
+          143
+        ],
+        "east": {
+          "box": null,
+          "pixels": 0
+        },
+        "expected": "west",
+        "overlap": 0.0,
+        "pixels": 283,
+        "projected": [
+          216,
+          150,
+          236,
+          169
+        ],
+        "status": "consistent",
+        "visibility": 1.0,
+        "west": {
+          "box": [
+            202,
+            123,
+            222,
+            143
+          ],
+          "pixels": 283
+        }
+      },
+      "sleep_mask_on_forehead": {
+        "box": [
+          228,
+          127,
+          276,
+          147
+        ],
+        "overlap": 0.001,
+        "pixels": 553,
+        "projected": [
+          236,
+          151,
+          293,
+          178
+        ],
+        "status": "consistent",
+        "visibility": 0.99596
+      },
+      "top": {
+        "anchor": "a_front",
+        "area": 0.05709,
+        "box": [
+          214,
+          201,
+          309,
+          355
+        ],
+        "overlap": 0.4701,
+        "pixels": 8506,
+        "projected": [
+          169,
+          198,
+          312,
+          339
+        ],
+        "relative_to_anchor": 0.775,
+        "relative_to_peers": 0.862,
+        "status": "consistent",
+        "visibility": 0.92602
+      },
+      "woven_gift_basket": {
+        "grip": 0.73902,
+        "observed": "present",
+        "status": "consistent",
+        "visibility": 0.90916
+      }
+    },
+    "walk_rear_f1_contact_L": {
+      "hair": {
+        "anchor": "a_back",
+        "area": 0.03085,
+        "box": [
+          203,
+          114,
+          281,
+          196
+        ],
+        "overlap": 0.8697,
+        "pixels": 4224,
+        "projected": [
+          198,
+          114,
+          277,
+          184
+        ],
+        "relative_to_anchor": 0.952,
+        "relative_to_peers": 0.887,
+        "relative_width": 1.012,
+        "status": "consistent",
+        "visibility": 0.97501
+      },
+      "heart_shaped_patch": {
+        "box": null,
+        "pixels": 0,
+        "projected": null,
+        "status": "occluded",
+        "visibility": 0.0
+      },
+      "oversized_wooden_spoon": {
+        "grip": 0.50688,
+        "observed": "present",
+        "status": "consistent",
+        "visibility": 0.85076
+      },
+      "pants": {
+        "anchor": "a_back",
+        "area": 0.0436,
+        "box": [
+          198,
+          303,
+          279,
+          446
+        ],
+        "overlap": 0.7074,
+        "pixels": 5969,
+        "projected": [
+          200,
+          319,
+          270,
+          461
+        ],
+        "relative_to_anchor": 0.526,
+        "relative_to_peers": 0.701,
+        "status": "consistent",
+        "visibility": 0.81171
+      },
+      "plain_wooden_buttons": {
+        "status": "occluded",
+        "visibility": 0.0
+      },
+      "rose_in_hair": {
+        "box": [
+          209,
+          128,
+          289,
+          174
+        ],
+        "east": {
+          "box": [
+            276,
+            128,
+            288,
+            140
+          ],
+          "pixels": 63
+        },
+        "expected": "east",
+        "overlap": 0.0,
+        "pixels": 81,
+        "projected": [
+          272,
+          141,
+          288,
+          160
+        ],
+        "status": "consistent",
+        "visibility": 0.73783,
+        "west": {
+          "box": [
+            209,
+            170,
+            210,
+            171
+          ],
+          "pixels": 1
+        }
+      },
+      "sleep_mask_on_forehead": {
+        "box": [
+          275,
+          169,
+          277,
+          173
+        ],
+        "overlap": 0.0588,
+        "pixels": 6,
+        "projected": [
+          257,
+          132,
+          280,
+          144
+        ],
+        "status": "occluded",
+        "visibility": 0.06739
+      },
+      "top": {
+        "anchor": "a_back",
+        "area": 0.05534,
+        "box": [
+          192,
+          202,
+          279,
+          357
+        ],
+        "overlap": 0.467,
+        "pixels": 7576,
+        "projected": [
+          150,
+          205,
+          325,
+          341
+        ],
+        "relative_to_anchor": 0.742,
+        "relative_to_peers": 0.959,
+        "status": "consistent",
+        "visibility": 0.96374
+      },
+      "woven_gift_basket": {
+        "grip": 0.77427,
+        "observed": "present",
+        "status": "consistent",
+        "visibility": 0.90729
+      }
+    },
+    "walk_rear_f2_passing_L": {
+      "hair": {
+        "anchor": "a_back",
+        "area": 0.03366,
+        "box": [
+          192,
+          116,
+          272,
+          198
+        ],
+        "overlap": 0.8281,
+        "pixels": 4559,
+        "projected": [
+          187,
+          116,
+          270,
+          188
+        ],
+        "relative_to_anchor": 1.039,
+        "relative_to_peers": 0.968,
+        "relative_width": 1.043,
+        "status": "consistent",
+        "visibility": 0.97639
+      },
+      "heart_shaped_patch": {
+        "box": null,
+        "pixels": 0,
+        "projected": null,
+        "status": "occluded",
+        "visibility": 0.0
+      },
+      "oversized_wooden_spoon": {
+        "grip": 0.72487,
+        "observed": "present",
+        "status": "consistent",
+        "visibility": 0.84717
+      },
+      "pants": {
+        "anchor": "a_back",
+        "area": 0.0622,
+        "box": [
+          173,
+          309,
+          275,
+          454
+        ],
+        "overlap": 0.5413,
+        "pixels": 8424,
+        "projected": [
+          188,
+          325,
+          276,
+          464
+        ],
+        "relative_to_anchor": 0.75,
+        "relative_to_peers": 1.095,
+        "status": "consistent",
+        "visibility": 0.87462
+      },
+      "plain_wooden_buttons": {
+        "status": "occluded",
+        "visibility": 0.0
+      },
+      "rose_in_hair": {
+        "box": [
+          199,
+          137,
+          277,
+          175
+        ],
+        "east": {
+          "box": [
+            263,
+            137,
+            277,
+            152
+          ],
+          "pixels": 111
+        },
+        "expected": "east",
+        "overlap": 0.2886,
+        "pixels": 206,
+        "projected": [
+          265,
+          144,
+          281,
+          164
+        ],
+        "status": "consistent",
+        "visibility": 0.74721,
+        "west": {
+          "box": [
+            199,
+            169,
+            201,
+            170
+          ],
+          "pixels": 2
+        }
+      },
+      "sleep_mask_on_forehead": {
+        "box": [
+          192,
+          170,
+          193,
+          174
+        ],
+        "overlap": 0.0,
+        "pixels": 4,
+        "projected": [
+          248,
+          134,
+          272,
+          147
+        ],
+        "status": "occluded",
+        "visibility": 0.06879
+      },
+      "top": {
+        "anchor": "a_back",
+        "area": 0.05769,
+        "box": [
+          183,
+          208,
+          275,
+          365
+        ],
+        "overlap": 0.4732,
+        "pixels": 7812,
+        "projected": [
+          157,
+          207,
+          298,
+          349
+        ],
+        "relative_to_anchor": 0.774,
+        "relative_to_peers": 1.042,
+        "status": "consistent",
+        "visibility": 0.96381
+      },
+      "woven_gift_basket": {
+        "grip": 0.56423,
+        "observed": "present",
+        "status": "consistent",
+        "visibility": 0.79423
+      }
+    },
+    "walk_rear_f3_contact_R": {
+      "hair": {
+        "anchor": "a_back",
+        "area": 0.03627,
+        "box": [
+          230,
+          133,
+          311,
+          213
+        ],
+        "overlap": 0.8911,
+        "pixels": 4469,
+        "projected": [
+          228,
+          133,
+          306,
+          201
+        ],
+        "relative_to_anchor": 1.12,
+        "relative_to_peers": 1.078,
+        "relative_width": 1.108,
+        "status": "consistent",
+        "visibility": 0.97708
+      },
+      "heart_shaped_patch": {
+        "box": null,
+        "pixels": 0,
+        "projected": null,
+        "status": "occluded",
+        "visibility": 0.0
+      },
+      "oversized_wooden_spoon": {
+        "grip": 0.84105,
+        "observed": "uncertain",
+        "status": "inspect_visible_prop",
+        "visibility": 0.83279
+      },
+      "pants": {
+        "anchor": "a_back",
+        "area": 0.05682,
+        "box": [
+          170,
+          315,
+          326,
+          449
+        ],
+        "overlap": 0.6947,
+        "pixels": 7000,
+        "projected": [
+          184,
+          331,
+          330,
+          462
+        ],
+        "relative_to_anchor": 0.685,
+        "relative_to_peers": 0.913,
+        "status": "consistent",
+        "visibility": 0.73605
+      },
+      "plain_wooden_buttons": {
+        "status": "occluded",
+        "visibility": 0.0
+      },
+      "rose_in_hair": {
+        "box": [
+          236,
+          146,
+          316,
+          194
+        ],
+        "east": {
+          "box": [
+            302,
+            146,
+            316,
+            160
+          ],
+          "pixels": 84
+        },
+        "expected": "east",
+        "overlap": 0.0,
+        "pixels": 96,
+        "projected": [
+          302,
+          161,
+          317,
+          180
+        ],
+        "status": "consistent",
+        "visibility": 0.74349,
+        "west": {
+          "box": [
+            236,
+            190,
+            237,
+            191
+          ],
+          "pixels": 1
+        }
+      },
+      "sleep_mask_on_forehead": {
+        "box": [
+          225,
+          178,
+          226,
+          179
+        ],
+        "overlap": 0.0,
+        "pixels": 1,
+        "projected": [
+          286,
+          151,
+          308,
+          163
+        ],
+        "status": "occluded",
+        "visibility": 0.06647
+      },
+      "top": {
+        "anchor": "a_back",
+        "area": 0.05107,
+        "box": [
+          207,
+          222,
+          299,
+          372
+        ],
+        "overlap": 0.4342,
+        "pixels": 6292,
+        "projected": [
+          212,
+          219,
+          319,
+          356
+        ],
+        "relative_to_anchor": 0.685,
+        "relative_to_peers": 0.885,
+        "status": "consistent",
+        "visibility": 0.9415
+      },
+      "woven_gift_basket": {
+        "grip": 0.0,
+        "observed": "uncertain",
+        "status": "check_occlusion",
+        "visibility": 0.03322
+      }
+    },
+    "walk_rear_f4_passing_R": {
+      "hair": {
+        "anchor": "a_back",
+        "area": 0.03478,
+        "box": [
+          173,
+          117,
+          256,
+          200
+        ],
+        "overlap": 0.8124,
+        "pixels": 4685,
+        "projected": [
+          177,
+          117,
+          258,
+          188
+        ],
+        "relative_to_anchor": 1.074,
+        "relative_to_peers": 1.033,
+        "relative_width": 1.086,
+        "status": "consistent",
+        "visibility": 0.97639
+      },
+      "heart_shaped_patch": {
+        "box": null,
+        "pixels": 0,
+        "projected": null,
+        "status": "occluded",
+        "visibility": 0.0
+      },
+      "oversized_wooden_spoon": {
+        "grip": 0.6801,
+        "observed": "present",
+        "status": "consistent",
+        "visibility": 0.85132
+      },
+      "pants": {
+        "anchor": "a_back",
+        "area": 0.0666,
+        "box": [
+          155,
+          308,
+          258,
+          458
+        ],
+        "overlap": 0.5967,
+        "pixels": 8970,
+        "projected": [
+          175,
+          324,
+          257,
+          469
+        ],
+        "relative_to_anchor": 0.803,
+        "relative_to_peers": 1.172,
+        "status": "consistent",
+        "visibility": 0.8704
+      },
+      "plain_wooden_buttons": {
+        "status": "occluded",
+        "visibility": 0.0
+      },
+      "rose_in_hair": {
+        "box": [
+          182,
+          136,
+          264,
+          177
+        ],
+        "east": {
+          "box": [
+            247,
+            136,
+            264,
+            154
+          ],
+          "pixels": 193
+        },
+        "expected": "east",
+        "overlap": 0.2388,
+        "pixels": 242,
+        "projected": [
+          253,
+          145,
+          270,
+          165
+        ],
+        "status": "consistent",
+        "visibility": 0.74721,
+        "west": {
+          "box": [
+            195,
+            174,
+            202,
+            176
+          ],
+          "pixels": 9
+        }
+      },
+      "sleep_mask_on_forehead": {
+        "box": [
+          252,
+          170,
+          254,
+          173
+        ],
+        "overlap": 0.0,
+        "pixels": 4,
+        "projected": [
+          237,
+          135,
+          261,
+          148
+        ],
+        "status": "occluded",
+        "visibility": 0.06879
+      },
+      "top": {
+        "anchor": "a_back",
+        "area": 0.05783,
+        "box": [
+          164,
+          213,
+          258,
+          364
+        ],
+        "overlap": 0.4409,
+        "pixels": 7789,
+        "projected": [
+          139,
+          207,
+          295,
+          348
+        ],
+        "relative_to_anchor": 0.776,
+        "relative_to_peers": 1.045,
+        "status": "consistent",
+        "visibility": 0.96495
+      },
+      "woven_gift_basket": {
+        "grip": 0.62169,
+        "observed": "present",
+        "status": "consistent",
+        "visibility": 0.9062
+      }
+    }
+  },
+  "inputs": {
+    "bible": "9b07978fd066f387e34779926fc96e64e981706d4b4396eb3a610c8c023b1bd1",
+    "character": "nell",
+    "guides": "3794d04ef357366ca3ed6ee6a6617a248d1cca7e7a4e264fd71319a241e394e3",
+    "identity": "d0c3b4f1b9ca196364fb906a85dbcd17606a498b4becdd706c124f1106c8e670",
+    "originals": {
+      "a_back": "ddb8eff7898e72a7e3006faa532cf5a0aedde8e9b7005b1d26e6b912c3dcbf16",
+      "a_front": "7b39b3892ffaab00a73429c4eac2e7f73a16610f67cbd7f2d90040347b439040",
+      "a_left": "53a714d6c30f138eefb181ea0c37d76c372ce8c6e68e47664aadaa82be5a69c8",
+      "a_right": "ee30a31405c78ec71cafacc83986ffe4983db8564d2add4c70da4470bca0df9d",
+      "iso_front": "e1a2a668ddb8938096e10474257f4655b474992e3bb6a2ec89eec923b210dbf6",
+      "iso_rear": "f1cee86d5fb3f084bb1507a44cb33ce0335d228d62f02cd0958bb3feb83bad5d",
+      "walk_front_f1_contact_L": "65dcd8aa43e62469a41ed48369cff9271d66e3deb888c933ab7ccd4c7ea07b3f",
+      "walk_front_f2_passing_L": "88f86e9554e6bbadbe0f5349c7342064a01488d90d261d165c1de8799e0314d6",
+      "walk_front_f3_contact_R": "83fc69a7ff2f2557e6d4e9f7828695cd0aee000a00231d33f4de3685a84660c5",
+      "walk_front_f4_passing_R": "49d8ea740657ba68c544d443a9b9c70ffdf43900c71153a1d93cc9e143e30335",
+      "walk_rear_f1_contact_L": "5fd575971608631440005bbadd9f92d70fed743308e5032490c9961a19f14ef6",
+      "walk_rear_f2_passing_L": "dfc88d85d15e22f3b515fce15607b3c3323b3f1fa23d215c19a51f7d9ecd8caf",
+      "walk_rear_f3_contact_R": "d4f648e18176769c3c17a938f4b29fa9d40918e46ac6d9330a6b8a8a9d6f2374",
+      "walk_rear_f4_passing_R": "2655044684eca40231fe2772ae4c626419b78fb70719d180cd2a4f507545e684"
+    },
+    "pipeline": {
+      "artwork/Art.cs": "8b9fc48c7f49955bd581d5281f74092cf400bcadcff03786858a563627ce92b3",
+      "artwork/Rose.cs": "a7d7e4d65463a886fcb012df41c06922a1a575d173cbcf56405b9cea65f21332",
+      "artwork/measure.ps1": "37944446dddc7aec7e9dea8e968f9c41e1a97b07aafc75929a70ae304187c30e",
+      "artwork/measure.py": "56065e2f2ed6fb1e9df420d50328d47182d23a1b80c6bb3598c6e56e5f1c6508",
+      "artwork/review.py": "92fe2ea29835376d4b253c1384478d4c3129d260ce4588cf3617ae06e768a0cb",
+      "artwork/rose.ps1": "44cb13255c99d979cc0e39946c60f2bac58a4d97016ed3ecdffe01cfed9ec6a4",
+      "artwork/sources.py": "99ba3fb7a1020151a873f2c4f9ed08c6964f5d4b5ba1f482a9581e3b97debe18",
+      "attachments/HandProps.cs": "bc3688927f8afc43fab920aafc184652373ef7b220c8612de62df6637906df85",
+      "attachments/probe.ps1": "d138adee357d925e5b49c697c604527ccfbed2fac9203afaf9d352e88647811f",
+      "attachments/stencils.json": "031064b76f2acfb601ffefab43411daaebd5b6d72faab8e9afc587fecee26968",
+      "audit_props.py": "d40a992bfd2f9a70c5e60edcc3139a07d0298486171d5461a9af54f002a600d3",
+      "compare_art.py": "dd3a91aabb10a50f3601e367d4ef26cf2d3c6f8a870a6d3b5f6b2d62ea77e137",
+      "hand_props.py": "0f1b6e7c586a152136a1d1c5c182edaa2a438546b213d7add7fa8b8e42d97ef4",
+      "visibility/Measure.cs": "da59dbf23c0c80a344cfc45f09dbaa95648434c8735332eab1eb9da1e520699b",
+      "visibility/compare.py": "9d8740ced4a82b2d920be4e924b73d3e8e458023293595b61047195d0ea8a469",
+      "visibility/wardrobe.py": "bcac5d9a539e15daa7c6bbbd56946b3ff38056551c85e29db7f69852b23734ee",
+      "visibility_pass.py": "fc48edfcc58b2cdfd7c38659238f0407226ba5b2ec7d6f7a39cfa43500a16f6c"
+    },
+    "plan": "f5e3f67056e253c42e68d7b30de8336922a7a8f3627f573685bc3991a3b64df3",
+    "policy": "turnaround",
+    "validator": "504260761e1070735e12e6f188b64636310ccbbd8f95f8f43ae347fd7e618422",
+    "walks": "413313db334107c463ff31fbf30fde7ceca0d98b6680467836cc3db81f3df9f4",
+    "wardrobe": "a12f9faad44e56df2e7c7028078b6f10918eb25172ce3f4c14da16e6be09119f"
+  },
+  "patches": {},
+  "state": "EXPERIMENT_ONLY"
+}

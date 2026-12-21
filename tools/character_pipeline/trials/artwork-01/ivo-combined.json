@@ -1,0 +1,1905 @@
+{
+  "checks": {},
+  "flags": [
+    {
+      "layer": "overstuffed_coin_purse",
+      "pose": "a_back",
+      "status": "possible_duplicate"
+    },
+    {
+      "layer": "overstuffed_coin_purse",
+      "pose": "walk_front_f1_contact_L",
+      "status": "possible_duplicate"
+    },
+    {
+      "layer": "overstuffed_coin_purse",
+      "pose": "walk_front_f2_passing_L",
+      "status": "possible_duplicate"
+    },
+    {
+      "layer": "overstuffed_coin_purse",
+      "pose": "walk_front_f3_contact_R",
+      "status": "possible_duplicate"
+    },
+    {
+      "layer": "overstuffed_coin_purse",
+      "pose": "walk_front_f4_passing_R",
+      "status": "possible_duplicate"
+    },
+    {
+      "layer": "overstuffed_coin_purse",
+      "pose": "walk_rear_f4_passing_R",
+      "status": "possible_duplicate"
+    }
+  ],
+  "frames": {
+    "a_back": {
+      "belt": {
+        "box": [
+          216,
+          235,
+          300,
+          268
+        ],
+        "overlap": 0.714,
+        "pixels": 1308,
+        "projected": [
+          221,
+          239,
+          295,
+          254
+        ],
+        "status": "partial_view",
+        "visibility": 0.4683
+      },
+      "hair": {
+        "area": 0.01418,
+        "box": [
+          228,
+          58,
+          286,
+          115
+        ],
+        "overlap": 0.7442,
+        "pixels": 2574,
+        "projected": [
+          221,
+          58,
+          295,
+          103
+        ],
+        "status": "reference",
+        "visibility": 0.93027
+      },
+      "hourglass_pendant": {
+        "box": null,
+        "pixels": 0,
+        "projected": null,
+        "status": "occluded",
+        "visibility": 0.0
+      },
+      "overstuffed_coin_purse": {
+        "box": [
+          196,
+          257,
+          316,
+          288
+        ],
+        "east": {
+          "box": [
+            288,
+            257,
+            316,
+            288
+          ],
+          "pixels": 791
+        },
+        "expected": "east",
+        "overlap": 0.7538,
+        "pixels": 1381,
+        "projected": [
+          285,
+          238,
+          313,
+          285
+        ],
+        "status": "possible_duplicate",
+        "visibility": 0.6382,
+        "west": {
+          "box": [
+            196,
+            257,
+            216,
+            288
+          ],
+          "pixels": 517
+        }
+      },
+      "pants": {
+        "area": 0.05693,
+        "box": [
+          210,
+          258,
+          295,
+          435
+        ],
+        "overlap": 0.6997,
+        "pixels": 10331,
+        "projected": [
+          219,
+          274,
+          297,
+          468
+        ],
+        "status": "reference",
+        "visibility": 0.9586
+      },
+      "polished_buckle": {
+        "box": null,
+        "pixels": 0,
+        "projected": null,
+        "rear_metal": {
+          "box": [
+            263,
+            241,
+            276,
+            249
+          ],
+          "open_rows": 0,
+          "pixels": 67
+        },
+        "status": "occluded",
+        "visibility": 0.0
+      },
+      "rolled_work_sleeves": {
+        "status": "unscored",
+        "visibility": 0.82609
+      },
+      "top": {
+        "area": 0.07237,
+        "box": [
+          137,
+          129,
+          367,
+          239
+        ],
+        "overlap": 0.7178,
+        "pixels": 13134,
+        "projected": [
+          146,
+          137,
+          370,
+          295
+        ],
+        "status": "reference",
+        "visibility": 0.91199
+      }
+    },
+    "a_front": {
+      "belt": {
+        "box": [
+          215,
+          242,
+          291,
+          271
+        ],
+        "overlap": 0.7917,
+        "pixels": 1207,
+        "projected": [
+          220,
+          242,
+          294,
+          256
+        ],
+        "status": "partial_view",
+        "visibility": 0.288
+      },
+      "hair": {
+        "area": 0.00575,
+        "box": [
+          227,
+          59,
+          288,
+          106
+        ],
+        "overlap": 0.4389,
+        "pixels": 1038,
+        "projected": [
+          220,
+          59,
+          294,
+          94
+        ],
+        "status": "reference",
+        "visibility": 0.61843
+      },
+      "hourglass_pendant": {
+        "box": [
+          251,
+          181,
+          268,
+          207
+        ],
+        "overlap": 0.6277,
+        "pixels": 259,
+        "projected": [
+          248,
+          185,
+          266,
+          204
+        ],
+        "status": "consistent",
+        "visibility": 1.0
+      },
+      "overstuffed_coin_purse": {
+        "box": [
+          199,
+          264,
+          269,
+          295
+        ],
+        "east": {
+          "box": null,
+          "pixels": 0
+        },
+        "expected": "west",
+        "overlap": 0.8089,
+        "pixels": 1082,
+        "projected": [
+          203,
+          245,
+          237,
+          291
+        ],
+        "status": "consistent",
+        "visibility": 0.92643,
+        "west": {
+          "box": [
+            199,
+            264,
+            228,
+            295
+          ],
+          "pixels": 847
+        }
+      },
+      "pants": {
+        "area": 0.04294,
+        "box": [
+          218,
+          259,
+          293,
+          423
+        ],
+        "overlap": 0.6156,
+        "pixels": 7756,
+        "projected": [
+          218,
+          275,
+          296,
+          465
+        ],
+        "status": "reference",
+        "visibility": 0.91821
+      },
+      "polished_buckle": {
+        "box": [
+          248,
+          247,
+          271,
+          265
+        ],
+        "overlap": 0.2821,
+        "pixels": 147,
+        "projected": [
+          245,
+          245,
+          269,
+          261
+        ],
+        "status": "consistent",
+        "visibility": 1.0
+      },
+      "rolled_work_sleeves": {
+        "status": "unscored",
+        "visibility": 0.82609
+      },
+      "top": {
+        "area": 0.05775,
+        "box": [
+          146,
+          136,
+          367,
+          247
+        ],
+        "overlap": 0.6706,
+        "pixels": 10431,
+        "projected": [
+          147,
+          139,
+          367,
+          296
+        ],
+        "status": "reference",
+        "visibility": 0.87725
+      }
+    },
+    "a_left": {
+      "belt": {
+        "box": [
+          225,
+          233,
+          254,
+          268
+        ],
+        "overlap": 0.5017,
+        "pixels": 476,
+        "projected": [
+          232,
+          238,
+          291,
+          254
+        ],
+        "status": "profile_review",
+        "visibility": 0.26288
+      },
+      "hair": {
+        "area": 0.00952,
+        "box": [
+          233,
+          58,
+          297,
+          113
+        ],
+        "overlap": 0.5657,
+        "pixels": 1728,
+        "projected": [
+          237,
+          58,
+          305,
+          101
+        ],
+        "status": "reference",
+        "visibility": 0.83156
+      },
+      "hourglass_pendant": {
+        "box": [
+          226,
+          175,
+          236,
+          197
+        ],
+        "overlap": 0.5192,
+        "pixels": 110,
+        "projected": [
+          222,
+          176,
+          233,
+          194
+        ],
+        "status": "profile_review",
+        "visibility": 0.56934
+      },
+      "overstuffed_coin_purse": {
+        "box": [
+          248,
+          257,
+          253,
+          288
+        ],
+        "overlap": 0.0,
+        "pixels": 88,
+        "projected": [
+          232,
+          250,
+          241,
+          273
+        ],
+        "status": "occluded",
+        "visibility": 0.03897
+      },
+      "pants": {
+        "area": 0.02199,
+        "box": [
+          233,
+          266,
+          283,
+          444
+        ],
+        "overlap": 0.6124,
+        "pixels": 3990,
+        "projected": [
+          252,
+          282,
+          278,
+          469
+        ],
+        "status": "reference",
+        "visibility": 0.77756
+      },
+      "polished_buckle": {
+        "box": [
+          281,
+          234,
+          285,
+          247
+        ],
+        "overlap": 0.019,
+        "pixels": 25,
+        "projected": [
+          225,
+          234,
+          232,
+          251
+        ],
+        "status": "profile_review",
+        "visibility": 0.90517
+      },
+      "rolled_work_sleeves": {
+        "status": "unscored",
+        "visibility": 0.29511
+      },
+      "top": {
+        "area": 0.02576,
+        "box": [
+          225,
+          136,
+          289,
+          236
+        ],
+        "overlap": 0.6706,
+        "pixels": 4674,
+        "projected": [
+          232,
+          138,
+          298,
+          289
+        ],
+        "status": "reference",
+        "visibility": 0.77093
+      }
+    },
+    "a_right": {
+      "belt": {
+        "box": [
+          247,
+          228,
+          276,
+          247
+        ],
+        "overlap": 0.2643,
+        "pixels": 397,
+        "projected": [
+          218,
+          236,
+          278,
+          252
+        ],
+        "status": "profile_review",
+        "visibility": 0.19825
+      },
+      "hair": {
+        "area": 0.00911,
+        "box": [
+          213,
+          55,
+          281,
+          110
+        ],
+        "overlap": 0.5493,
+        "pixels": 1677,
+        "projected": [
+          205,
+          55,
+          274,
+          98
+        ],
+        "status": "reference",
+        "visibility": 0.83156
+      },
+      "hourglass_pendant": {
+        "box": [
+          266,
+          168,
+          276,
+          192
+        ],
+        "overlap": 0.0,
+        "pixels": 120,
+        "projected": [
+          277,
+          174,
+          288,
+          192
+        ],
+        "status": "profile_review",
+        "visibility": 0.56934
+      },
+      "overstuffed_coin_purse": {
+        "box": [
+          222,
+          270,
+          223,
+          271
+        ],
+        "overlap": 0.0,
+        "pixels": 1,
+        "projected": [
+          255,
+          245,
+          278,
+          291
+        ],
+        "status": "profile_review",
+        "visibility": 0.59088
+      },
+      "pants": {
+        "area": 0.02207,
+        "box": [
+          219,
+          264,
+          269,
+          437
+        ],
+        "overlap": 0.6507,
+        "pixels": 4062,
+        "projected": [
+          232,
+          280,
+          258,
+          469
+        ],
+        "status": "reference",
+        "visibility": 0.7724
+      },
+      "polished_buckle": {
+        "box": [
+          270,
+          229,
+          277,
+          244
+        ],
+        "overlap": 0.0,
+        "pixels": 69,
+        "projected": [
+          278,
+          232,
+          285,
+          250
+        ],
+        "status": "profile_review",
+        "visibility": 0.90517
+      },
+      "rolled_work_sleeves": {
+        "status": "unscored",
+        "visibility": 0.29511
+      },
+      "top": {
+        "area": 0.02415,
+        "box": [
+          214,
+          128,
+          275,
+          230
+        ],
+        "overlap": 0.7004,
+        "pixels": 4445,
+        "projected": [
+          212,
+          136,
+          278,
+          282
+        ],
+        "status": "reference",
+        "visibility": 0.71379
+      }
+    },
+    "walk_front_f1_contact_L": {
+      "belt": {
+        "box": [
+          209,
+          258,
+          288,
+          278
+        ],
+        "overlap": 0.0987,
+        "pixels": 1023,
+        "projected": [
+          223,
+          244,
+          280,
+          268
+        ],
+        "status": "partial_view",
+        "visibility": 0.1104
+      },
+      "hair": {
+        "anchor": "a_front",
+        "area": 0.00815,
+        "box": [
+          217,
+          65,
+          286,
+          124
+        ],
+        "overlap": 0.492,
+        "pixels": 1431,
+        "projected": [
+          209,
+          65,
+          286,
+          112
+        ],
+        "relative_to_anchor": 1.418,
+        "relative_to_peers": 1.098,
+        "relative_width": 1.147,
+        "status": "consistent",
+        "visibility": 0.78419
+      },
+      "hourglass_pendant": {
+        "box": [
+          254,
+          196,
+          268,
+          221
+        ],
+        "overlap": 0.3086,
+        "pixels": 228,
+        "projected": [
+          259,
+          196,
+          277,
+          216
+        ],
+        "status": "consistent",
+        "visibility": 0.88043
+      },
+      "overstuffed_coin_purse": {
+        "box": [
+          190,
+          276,
+          322,
+          307
+        ],
+        "east": {
+          "box": [
+            281,
+            276,
+            289,
+            300
+          ],
+          "pixels": 167
+        },
+        "expected": "west",
+        "overlap": 0.6578,
+        "pixels": 1753,
+        "projected": [
+          201,
+          260,
+          240,
+          300
+        ],
+        "status": "possible_duplicate",
+        "visibility": 0.332,
+        "west": {
+          "box": [
+            190,
+            276,
+            222,
+            307
+          ],
+          "pixels": 935
+        }
+      },
+      "pants": {
+        "anchor": "a_front",
+        "area": 0.04381,
+        "box": [
+          158,
+          257,
+          338,
+          425
+        ],
+        "overlap": 0.4332,
+        "pixels": 7692,
+        "projected": [
+          153,
+          273,
+          318,
+          469
+        ],
+        "relative_to_anchor": 1.02,
+        "relative_to_peers": 1.134,
+        "status": "consistent",
+        "visibility": 0.81988
+      },
+      "polished_buckle": {
+        "box": [
+          247,
+          266,
+          264,
+          283
+        ],
+        "overlap": 0.0717,
+        "pixels": 113,
+        "projected": [
+          256,
+          253,
+          276,
+          270
+        ],
+        "status": "consistent",
+        "visibility": 1.0
+      },
+      "rolled_work_sleeves": {
+        "status": "unscored",
+        "visibility": 0.41085
+      },
+      "top": {
+        "anchor": "a_front",
+        "area": 0.04795,
+        "box": [
+          173,
+          147,
+          301,
+          266
+        ],
+        "overlap": 0.6611,
+        "pixels": 8418,
+        "projected": [
+          193,
+          142,
+          300,
+          297
+        ],
+        "relative_to_anchor": 0.83,
+        "relative_to_peers": 0.952,
+        "status": "consistent",
+        "visibility": 0.82335
+      }
+    },
+    "walk_front_f2_passing_L": {
+      "belt": {
+        "box": [
+          203,
+          250,
+          287,
+          281
+        ],
+        "overlap": 0.7698,
+        "pixels": 1487,
+        "projected": [
+          207,
+          246,
+          281,
+          272
+        ],
+        "status": "partial_view",
+        "visibility": 0.14749
+      },
+      "hair": {
+        "anchor": "a_front",
+        "area": 0.00739,
+        "box": [
+          212,
+          67,
+          278,
+          126
+        ],
+        "overlap": 0.4484,
+        "pixels": 1285,
+        "projected": [
+          203,
+          67,
+          281,
+          114
+        ],
+        "relative_to_anchor": 1.286,
+        "relative_to_peers": 0.971,
+        "relative_width": 1.103,
+        "status": "consistent",
+        "visibility": 0.78049
+      },
+      "hourglass_pendant": {
+        "box": [
+          246,
+          194,
+          260,
+          216
+        ],
+        "overlap": 0.2134,
+        "pixels": 213,
+        "projected": [
+          252,
+          200,
+          271,
+          219
+        ],
+        "status": "consistent",
+        "visibility": 0.92336
+      },
+      "overstuffed_coin_purse": {
+        "box": [
+          188,
+          280,
+          290,
+          311
+        ],
+        "east": {
+          "box": [
+            275,
+            280,
+            290,
+            302
+          ],
+          "pixels": 301
+        },
+        "expected": "west",
+        "overlap": 0.7202,
+        "pixels": 1288,
+        "projected": [
+          197,
+          261,
+          236,
+          308
+        ],
+        "status": "possible_duplicate",
+        "visibility": 0.97905,
+        "west": {
+          "box": [
+            188,
+            280,
+            216,
+            311
+          ],
+          "pixels": 720
+        }
+      },
+      "pants": {
+        "anchor": "a_front",
+        "area": 0.03862,
+        "box": [
+          185,
+          263,
+          277,
+          423
+        ],
+        "overlap": 0.5077,
+        "pixels": 6716,
+        "projected": [
+          205,
+          279,
+          276,
+          465
+        ],
+        "relative_to_anchor": 0.899,
+        "relative_to_peers": 0.997,
+        "status": "consistent",
+        "visibility": 0.88244
+      },
+      "polished_buckle": {
+        "box": [
+          240,
+          256,
+          259,
+          274
+        ],
+        "overlap": 0.0463,
+        "pixels": 126,
+        "projected": [
+          251,
+          258,
+          273,
+          275
+        ],
+        "status": "consistent",
+        "visibility": 1.0
+      },
+      "rolled_work_sleeves": {
+        "status": "unscored",
+        "visibility": 0.75474
+      },
+      "top": {
+        "anchor": "a_front",
+        "area": 0.05037,
+        "box": [
+          166,
+          146,
+          319,
+          257
+        ],
+        "overlap": 0.634,
+        "pixels": 8759,
+        "projected": [
+          164,
+          147,
+          319,
+          303
+        ],
+        "relative_to_anchor": 0.872,
+        "relative_to_peers": 1.016,
+        "status": "consistent",
+        "visibility": 0.84382
+      }
+    },
+    "walk_front_f3_contact_R": {
+      "belt": {
+        "box": [
+          249,
+          248,
+          296,
+          270
+        ],
+        "overlap": 0.1038,
+        "pixels": 565,
+        "projected": [
+          218,
+          237,
+          291,
+          260
+        ],
+        "status": "partial_view",
+        "visibility": 0.14002
+      },
+      "hair": {
+        "anchor": "a_front",
+        "area": 0.00761,
+        "box": [
+          224,
+          59,
+          293,
+          118
+        ],
+        "overlap": 0.4647,
+        "pixels": 1375,
+        "projected": [
+          217,
+          59,
+          292,
+          106
+        ],
+        "relative_to_anchor": 1.325,
+        "relative_to_peers": 1.025,
+        "relative_width": 1.131,
+        "status": "consistent",
+        "visibility": 0.78685
+      },
+      "hourglass_pendant": {
+        "box": [
+          254,
+          189,
+          269,
+          213
+        ],
+        "overlap": 0.2802,
+        "pixels": 220,
+        "projected": [
+          260,
+          191,
+          280,
+          210
+        ],
+        "status": "consistent",
+        "visibility": 0.93455
+      },
+      "overstuffed_coin_purse": {
+        "box": [
+          196,
+          266,
+          297,
+          297
+        ],
+        "east": {
+          "box": [
+            288,
+            266,
+            297,
+            295
+          ],
+          "pixels": 231
+        },
+        "expected": "west",
+        "overlap": 0.739,
+        "pixels": 1827,
+        "projected": [
+          205,
+          247,
+          242,
+          294
+        ],
+        "status": "possible_duplicate",
+        "visibility": 0.96327,
+        "west": {
+          "box": [
+            196,
+            266,
+            229,
+            297
+          ],
+          "pixels": 972
+        }
+      },
+      "pants": {
+        "anchor": "a_front",
+        "area": 0.0316,
+        "box": [
+          180,
+          251,
+          297,
+          433
+        ],
+        "overlap": 0.6078,
+        "pixels": 5707,
+        "projected": [
+          200,
+          267,
+          293,
+          469
+        ],
+        "relative_to_anchor": 0.736,
+        "relative_to_peers": 0.816,
+        "status": "consistent",
+        "visibility": 0.83902
+      },
+      "polished_buckle": {
+        "box": [
+          247,
+          256,
+          267,
+          273
+        ],
+        "overlap": 0.107,
+        "pixels": 124,
+        "projected": [
+          257,
+          247,
+          281,
+          264
+        ],
+        "status": "consistent",
+        "visibility": 1.0
+      },
+      "rolled_work_sleeves": {
+        "status": "unscored",
+        "visibility": 0.67041
+      },
+      "top": {
+        "anchor": "a_front",
+        "area": 0.05083,
+        "box": [
+          167,
+          140,
+          330,
+          257
+        ],
+        "overlap": 0.571,
+        "pixels": 9182,
+        "projected": [
+          164,
+          139,
+          343,
+          288
+        ],
+        "relative_to_anchor": 0.88,
+        "relative_to_peers": 1.026,
+        "status": "consistent",
+        "visibility": 0.84342
+      }
+    },
+    "walk_front_f4_passing_R": {
+      "belt": {
+        "box": [
+          204,
+          251,
+          288,
+          277
+        ],
+        "overlap": 0.4227,
+        "pixels": 1183,
+        "projected": [
+          209,
+          243,
+          281,
+          268
+        ],
+        "status": "partial_view",
+        "visibility": 0.14749
+      },
+      "hair": {
+        "anchor": "a_front",
+        "area": 0.00743,
+        "box": [
+          213,
+          68,
+          279,
+          126
+        ],
+        "overlap": 0.4444,
+        "pixels": 1285,
+        "projected": [
+          205,
+          68,
+          281,
+          114
+        ],
+        "relative_to_anchor": 1.292,
+        "relative_to_peers": 0.975,
+        "relative_width": 1.105,
+        "status": "consistent",
+        "visibility": 0.78049
+      },
+      "hourglass_pendant": {
+        "box": [
+          247,
+          191,
+          261,
+          218
+        ],
+        "overlap": 0.2292,
+        "pixels": 212,
+        "projected": [
+          252,
+          198,
+          271,
+          216
+        ],
+        "status": "consistent",
+        "visibility": 0.92336
+      },
+      "overstuffed_coin_purse": {
+        "box": [
+          190,
+          276,
+          291,
+          307
+        ],
+        "east": {
+          "box": [
+            276,
+            276,
+            291,
+            303
+          ],
+          "pixels": 351
+        },
+        "expected": "west",
+        "overlap": 0.7547,
+        "pixels": 1459,
+        "projected": [
+          199,
+          257,
+          237,
+          303
+        ],
+        "status": "possible_duplicate",
+        "visibility": 0.97905,
+        "west": {
+          "box": [
+            190,
+            276,
+            217,
+            307
+          ],
+          "pixels": 786
+        }
+      },
+      "pants": {
+        "anchor": "a_front",
+        "area": 0.03873,
+        "box": [
+          192,
+          259,
+          291,
+          424
+        ],
+        "overlap": 0.59,
+        "pixels": 6702,
+        "projected": [
+          212,
+          275,
+          286,
+          465
+        ],
+        "relative_to_anchor": 0.902,
+        "relative_to_peers": 1.003,
+        "status": "consistent",
+        "visibility": 0.88155
+      },
+      "polished_buckle": {
+        "box": [
+          241,
+          259,
+          260,
+          277
+        ],
+        "overlap": 0.0695,
+        "pixels": 120,
+        "projected": [
+          251,
+          254,
+          273,
+          271
+        ],
+        "status": "consistent",
+        "visibility": 1.0
+      },
+      "rolled_work_sleeves": {
+        "status": "unscored",
+        "visibility": 0.74915
+      },
+      "top": {
+        "anchor": "a_front",
+        "area": 0.04956,
+        "box": [
+          167,
+          148,
+          310,
+          261
+        ],
+        "overlap": 0.6547,
+        "pixels": 8577,
+        "projected": [
+          174,
+          146,
+          311,
+          298
+        ],
+        "relative_to_anchor": 0.858,
+        "relative_to_peers": 0.984,
+        "status": "consistent",
+        "visibility": 0.8431
+      }
+    },
+    "walk_rear_f1_contact_L": {
+      "belt": {
+        "box": [
+          215,
+          249,
+          297,
+          273
+        ],
+        "overlap": 0.7458,
+        "pixels": 1051,
+        "projected": [
+          216,
+          240,
+          287,
+          262
+        ],
+        "status": "partial_view",
+        "visibility": 0.30908
+      },
+      "hair": {
+        "anchor": "a_back",
+        "area": 0.01623,
+        "box": [
+          225,
+          70,
+          286,
+          133
+        ],
+        "overlap": 0.7531,
+        "pixels": 2781,
+        "projected": [
+          215,
+          70,
+          288,
+          121
+        ],
+        "relative_to_anchor": 1.144,
+        "relative_to_peers": 1.01,
+        "relative_width": 1.082,
+        "status": "consistent",
+        "visibility": 0.97704
+      },
+      "hourglass_pendant": {
+        "box": null,
+        "pixels": 0,
+        "projected": null,
+        "status": "occluded",
+        "visibility": 0.0
+      },
+      "overstuffed_coin_purse": {
+        "box": [
+          215,
+          265,
+          302,
+          296
+        ],
+        "east": {
+          "box": [
+            285,
+            268,
+            302,
+            296
+          ],
+          "pixels": 394
+        },
+        "expected": "east",
+        "overlap": 0.5067,
+        "pixels": 930,
+        "projected": [
+          273,
+          246,
+          306,
+          292
+        ],
+        "status": "consistent",
+        "visibility": 0.84473,
+        "west": {
+          "box": [
+            215,
+            272,
+            216,
+            273
+          ],
+          "pixels": 1
+        }
+      },
+      "pants": {
+        "anchor": "a_back",
+        "area": 0.04093,
+        "box": [
+          213,
+          262,
+          283,
+          439
+        ],
+        "overlap": 0.7198,
+        "pixels": 7015,
+        "projected": [
+          200,
+          272,
+          289,
+          466
+        ],
+        "relative_to_anchor": 0.719,
+        "relative_to_peers": 0.808,
+        "status": "consistent",
+        "visibility": 0.89939
+      },
+      "polished_buckle": {
+        "box": null,
+        "pixels": 0,
+        "projected": null,
+        "rear_metal": {
+          "box": [
+            258,
+            263,
+            263,
+            266
+          ],
+          "open_rows": 0,
+          "pixels": 8
+        },
+        "status": "occluded",
+        "visibility": 0.0
+      },
+      "rolled_work_sleeves": {
+        "status": "unscored",
+        "visibility": 0.58694
+      },
+      "top": {
+        "anchor": "a_back",
+        "area": 0.06079,
+        "box": [
+          162,
+          148,
+          334,
+          257
+        ],
+        "overlap": 0.6556,
+        "pixels": 10420,
+        "projected": [
+          164,
+          144,
+          338,
+          295
+        ],
+        "relative_to_anchor": 0.84,
+        "relative_to_peers": 1.069,
+        "status": "consistent",
+        "visibility": 0.90489
+      }
+    },
+    "walk_rear_f2_passing_L": {
+      "belt": {
+        "box": [
+          221,
+          245,
+          300,
+          281
+        ],
+        "overlap": 0.2998,
+        "pixels": 1126,
+        "projected": [
+          220,
+          247,
+          293,
+          272
+        ],
+        "status": "partial_view",
+        "visibility": 0.27996
+      },
+      "hair": {
+        "anchor": "a_back",
+        "area": 0.01627,
+        "box": [
+          228,
+          74,
+          289,
+          140
+        ],
+        "overlap": 0.7187,
+        "pixels": 2735,
+        "projected": [
+          217,
+          74,
+          293,
+          128
+        ],
+        "relative_to_anchor": 1.147,
+        "relative_to_peers": 1.013,
+        "relative_width": 1.093,
+        "status": "consistent",
+        "visibility": 0.97985
+      },
+      "hourglass_pendant": {
+        "box": null,
+        "pixels": 0,
+        "projected": null,
+        "status": "occluded",
+        "visibility": 0.0
+      },
+      "overstuffed_coin_purse": {
+        "box": [
+          202,
+          275,
+          305,
+          306
+        ],
+        "east": {
+          "box": [
+            288,
+            275,
+            305,
+            306
+          ],
+          "pixels": 436
+        },
+        "expected": "east",
+        "overlap": 0.7635,
+        "pixels": 1059,
+        "projected": [
+          276,
+          256,
+          310,
+          302
+        ],
+        "status": "consistent",
+        "visibility": 0.68383,
+        "west": {
+          "box": [
+            205,
+            296,
+            217,
+            306
+          ],
+          "pixels": 88
+        }
+      },
+      "pants": {
+        "anchor": "a_back",
+        "area": 0.0564,
+        "box": [
+          202,
+          265,
+          318,
+          438
+        ],
+        "overlap": 0.6412,
+        "pixels": 9480,
+        "projected": [
+          222,
+          281,
+          298,
+          468
+        ],
+        "relative_to_anchor": 0.991,
+        "relative_to_peers": 1.178,
+        "status": "consistent",
+        "visibility": 0.92432
+      },
+      "polished_buckle": {
+        "box": null,
+        "pixels": 0,
+        "projected": null,
+        "rear_metal": {
+          "box": null,
+          "open_rows": 0,
+          "pixels": 0
+        },
+        "status": "occluded",
+        "visibility": 0.0
+      },
+      "rolled_work_sleeves": {
+        "status": "unscored",
+        "visibility": 0.58227
+      },
+      "top": {
+        "anchor": "a_back",
+        "area": 0.05689,
+        "box": [
+          175,
+          147,
+          317,
+          264
+        ],
+        "overlap": 0.6668,
+        "pixels": 9564,
+        "projected": [
+          185,
+          150,
+          324,
+          304
+        ],
+        "relative_to_anchor": 0.786,
+        "relative_to_peers": 0.972,
+        "status": "consistent",
+        "visibility": 0.90337
+      }
+    },
+    "walk_rear_f3_contact_R": {
+      "belt": {
+        "box": [
+          211,
+          241,
+          290,
+          271
+        ],
+        "overlap": 0.8868,
+        "pixels": 1289,
+        "projected": [
+          206,
+          237,
+          267,
+          261
+        ],
+        "status": "partial_view",
+        "visibility": 0.24594
+      },
+      "hair": {
+        "anchor": "a_back",
+        "area": 0.01606,
+        "box": [
+          217,
+          58,
+          279,
+          124
+        ],
+        "overlap": 0.7184,
+        "pixels": 2914,
+        "projected": [
+          206,
+          58,
+          283,
+          112
+        ],
+        "relative_to_anchor": 1.132,
+        "relative_to_peers": 0.99,
+        "relative_width": 1.069,
+        "status": "consistent",
+        "visibility": 0.97911
+      },
+      "hourglass_pendant": {
+        "box": null,
+        "pixels": 0,
+        "projected": null,
+        "status": "occluded",
+        "visibility": 0.0
+      },
+      "overstuffed_coin_purse": {
+        "box": [
+          212,
+          271,
+          294,
+          302
+        ],
+        "east": {
+          "box": [
+            278,
+            271,
+            294,
+            298
+          ],
+          "pixels": 326
+        },
+        "expected": "east",
+        "overlap": 0.7456,
+        "pixels": 1127,
+        "projected": [
+          258,
+          258,
+          297,
+          292
+        ],
+        "status": "partial_view",
+        "visibility": 0.2276,
+        "west": {
+          "box": [
+            212,
+            289,
+            213,
+            292
+          ],
+          "pixels": 3
+        }
+      },
+      "pants": {
+        "anchor": "a_back",
+        "area": 0.04786,
+        "box": [
+          158,
+          253,
+          337,
+          426
+        ],
+        "overlap": 0.4454,
+        "pixels": 8686,
+        "projected": [
+          150,
+          269,
+          317,
+          465
+        ],
+        "relative_to_anchor": 0.841,
+        "relative_to_peers": 0.945,
+        "status": "consistent",
+        "visibility": 0.83255
+      },
+      "polished_buckle": {
+        "box": null,
+        "pixels": 0,
+        "projected": null,
+        "rear_metal": {
+          "box": [
+            267,
+            282,
+            269,
+            288
+          ],
+          "open_rows": 0,
+          "pixels": 10
+        },
+        "status": "occluded",
+        "visibility": 0.0
+      },
+      "rolled_work_sleeves": {
+        "status": "unscored",
+        "visibility": 0.39946
+      },
+      "top": {
+        "anchor": "a_back",
+        "area": 0.05437,
+        "box": [
+          170,
+          136,
+          309,
+          255
+        ],
+        "overlap": 0.7229,
+        "pixels": 9866,
+        "projected": [
+          189,
+          135,
+          297,
+          294
+        ],
+        "relative_to_anchor": 0.751,
+        "relative_to_peers": 0.929,
+        "status": "consistent",
+        "visibility": 0.89879
+      }
+    },
+    "walk_rear_f4_passing_R": {
+      "belt": {
+        "box": [
+          206,
+          242,
+          290,
+          278
+        ],
+        "overlap": 0.2781,
+        "pixels": 1349,
+        "projected": [
+          210,
+          244,
+          283,
+          268
+        ],
+        "status": "partial_view",
+        "visibility": 0.27996
+      },
+      "hair": {
+        "anchor": "a_back",
+        "area": 0.01565,
+        "box": [
+          218,
+          70,
+          279,
+          136
+        ],
+        "overlap": 0.7002,
+        "pixels": 2683,
+        "projected": [
+          207,
+          70,
+          283,
+          124
+        ],
+        "relative_to_anchor": 1.104,
+        "relative_to_peers": 0.965,
+        "relative_width": 1.082,
+        "status": "consistent",
+        "visibility": 0.97985
+      },
+      "hourglass_pendant": {
+        "box": null,
+        "pixels": 0,
+        "projected": null,
+        "status": "occluded",
+        "visibility": 0.0
+      },
+      "overstuffed_coin_purse": {
+        "box": [
+          187,
+          272,
+          302,
+          303
+        ],
+        "east": {
+          "box": [
+            278,
+            272,
+            302,
+            303
+          ],
+          "pixels": 608
+        },
+        "expected": "east",
+        "overlap": 0.9304,
+        "pixels": 1271,
+        "projected": [
+          266,
+          253,
+          302,
+          299
+        ],
+        "status": "possible_duplicate",
+        "visibility": 0.84393,
+        "west": {
+          "box": [
+            198,
+            272,
+            212,
+            292
+          ],
+          "pixels": 195
+        }
+      },
+      "pants": {
+        "anchor": "a_back",
+        "area": 0.05067,
+        "box": [
+          201,
+          261,
+          277,
+          436
+        ],
+        "overlap": 0.6206,
+        "pixels": 8684,
+        "projected": [
+          208,
+          277,
+          279,
+          471
+        ],
+        "relative_to_anchor": 0.89,
+        "relative_to_peers": 1.059,
+        "status": "consistent",
+        "visibility": 0.92248
+      },
+      "polished_buckle": {
+        "box": null,
+        "pixels": 0,
+        "projected": null,
+        "rear_metal": {
+          "box": [
+            251,
+            253,
+            260,
+            258
+          ],
+          "open_rows": 0,
+          "pixels": 32
+        },
+        "status": "occluded",
+        "visibility": 0.0
+      },
+      "rolled_work_sleeves": {
+        "status": "unscored",
+        "visibility": 0.5894
+      },
+      "top": {
+        "anchor": "a_back",
+        "area": 0.05851,
+        "box": [
+          160,
+          143,
+          323,
+          255
+        ],
+        "overlap": 0.6855,
+        "pixels": 10029,
+        "projected": [
+          168,
+          146,
+          321,
+          301
+        ],
+        "relative_to_anchor": 0.808,
+        "relative_to_peers": 1.028,
+        "status": "consistent",
+        "visibility": 0.9035
+      }
+    }
+  },
+  "inputs": {
+    "bible": "ebd87b327e9c3c5765b7517af46f606a20e3e9e1da5dd1e8ef47d67c2b6ba03a",
+    "character": "ivo",
+    "guides": "81287b7e22a57bc9a1c02eca6693ecfc3682cff393742fa77a8d5aef935a50bf",
+    "identity": "ed663c5fe4acad041daa44c3e0b66dcbb2661b6b276ad0451f083b5256c8dc43",
+    "originals": {
+      "a_back": "1360a678a854ae0646cc715fe474ce7cf8ffb50648745137f4291e9759e79084",
+      "a_front": "ee074092b213080918cedd1ee513c9726eb78008254d62e28960d9e654992cd2",
+      "a_left": "404c61a02656e20d309e52f63a0e74961acdb008b4c6334f7aff43eb96335527",
+      "a_right": "953ae12e7f5c36f8480384237cfe29541c992a188193682d02edb2f0b445d38c",
+      "iso_front": "fcf50103f5c383752623ee336052a7c22525e7c314f202428922b75700107d38",
+      "iso_rear": "3815f7867776a4af507e02982ee102db07ed2c6fa7c5dd64c00df8b287d6fd13",
+      "walk_front_f1_contact_L": "d31a6719e62dbcc36888725fec5275154bccfc12f83306b59b9aa6c996c958f9",
+      "walk_front_f2_passing_L": "559b1cfdadb336167fdfe6793f5c38e1180cd3c78b35aace5f81e927a2f98558",
+      "walk_front_f3_contact_R": "29ae23bd398bca542132d252a84d785fb05ee26dd717f601b5ca8d595e2f79a7",
+      "walk_front_f4_passing_R": "cd468133a6c2d6a37232cd2598aa03a3c446754b9e213c3190a4126ff636b7c3",
+      "walk_rear_f1_contact_L": "1093edf727199a1d56bbfe7744082332979d558c96f46479832b75fba17c6abe",
+      "walk_rear_f2_passing_L": "69e719537401885b2ec7a3def9ca90c9b607775aed0bc02640b6f88a75c0a25a",
+      "walk_rear_f3_contact_R": "61479173178595621752eb9674cda4f6f4e6a29782deabf2b3b06bfc7a158758",
+      "walk_rear_f4_passing_R": "b8e4393bcf1c1a575a6d0a5fb11dbef68e7964e4dc09178af57ec2f6ba0b8a88"
+    },
+    "pipeline": {
+      "artwork/Art.cs": "8b9fc48c7f49955bd581d5281f74092cf400bcadcff03786858a563627ce92b3",
+      "artwork/Rose.cs": "a7d7e4d65463a886fcb012df41c06922a1a575d173cbcf56405b9cea65f21332",
+      "artwork/measure.ps1": "37944446dddc7aec7e9dea8e968f9c41e1a97b07aafc75929a70ae304187c30e",
+      "artwork/measure.py": "56065e2f2ed6fb1e9df420d50328d47182d23a1b80c6bb3598c6e56e5f1c6508",
+      "artwork/review.py": "92fe2ea29835376d4b253c1384478d4c3129d260ce4588cf3617ae06e768a0cb",
+      "artwork/rose.ps1": "44cb13255c99d979cc0e39946c60f2bac58a4d97016ed3ecdffe01cfed9ec6a4",
+      "artwork/sources.py": "99ba3fb7a1020151a873f2c4f9ed08c6964f5d4b5ba1f482a9581e3b97debe18",
+      "attachments/HandProps.cs": "bc3688927f8afc43fab920aafc184652373ef7b220c8612de62df6637906df85",
+      "attachments/probe.ps1": "d138adee357d925e5b49c697c604527ccfbed2fac9203afaf9d352e88647811f",
+      "attachments/stencils.json": "031064b76f2acfb601ffefab43411daaebd5b6d72faab8e9afc587fecee26968",
+      "audit_props.py": "d40a992bfd2f9a70c5e60edcc3139a07d0298486171d5461a9af54f002a600d3",
+      "compare_art.py": "dd3a91aabb10a50f3601e367d4ef26cf2d3c6f8a870a6d3b5f6b2d62ea77e137",
+      "hand_props.py": "0f1b6e7c586a152136a1d1c5c182edaa2a438546b213d7add7fa8b8e42d97ef4",
+      "visibility/Measure.cs": "da59dbf23c0c80a344cfc45f09dbaa95648434c8735332eab1eb9da1e520699b",
+      "visibility/compare.py": "9d8740ced4a82b2d920be4e924b73d3e8e458023293595b61047195d0ea8a469",
+      "visibility/wardrobe.py": "bcac5d9a539e15daa7c6bbbd56946b3ff38056551c85e29db7f69852b23734ee",
+      "visibility_pass.py": "fc48edfcc58b2cdfd7c38659238f0407226ba5b2ec7d6f7a39cfa43500a16f6c"
+    },
+    "plan": "d5dee2d98728ce2fb0e2ee7340fed9387fd561de353d76ddb530fc0c73b0aea0",
+    "policy": "combined",
+    "validator": "504260761e1070735e12e6f188b64636310ccbbd8f95f8f43ae347fd7e618422",
+    "walks": "d43ba67672ed1747f4bc531c83f318c89122138bbcab767f3e62cad9db8b267f",
+    "wardrobe": "07d6e6463d0ac3b27fb9b9fe5cd8d4dfc99a41eea93497393fd2d1b621e74d31"
+  },
+  "patches": {},
+  "state": "EXPERIMENT_ONLY"
+}

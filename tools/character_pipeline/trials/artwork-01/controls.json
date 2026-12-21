@@ -1,0 +1,27 @@
+{
+  "walk_front_f1_contact_L.png": {
+    "character": "mara",
+    "manifest": "d84188ca64aa82c67488e116461cc8c41bc0be711bdf8eea7c866075e368a8c3",
+    "sha256": "3ca5c68a52f7da842bb64ed59bab195fbfa52bc4799ae77bdc7ffd8b887c2230"
+  },
+  "walk_rear_f1_contact_L.png": {
+    "character": "ivo",
+    "manifest": "ffb6f0624a5d09658d89d809c01528a69ec3be404e7c17d6c0ca4e3a648b59a4",
+    "sha256": "654bdc0d04efed5282fef57662eac18304dca9523553667c023b4fd075ce685e"
+  },
+  "walk_rear_f2_passing_L.png": {
+    "character": "ivo",
+    "manifest": "ffb6f0624a5d09658d89d809c01528a69ec3be404e7c17d6c0ca4e3a648b59a4",
+    "sha256": "e695f2fe4f6c31cf31fbdfbf0ae568991e2915e59633f165393f7d789881e0d4"
+  },
+  "walk_rear_f3_contact_R.png": {
+    "character": "ivo",
+    "manifest": "ffb6f0624a5d09658d89d809c01528a69ec3be404e7c17d6c0ca4e3a648b59a4",
+    "sha256": "90c693c0bdfe8747126fb0a0fa880fbc81021ec5a597663b628542ffd44cfa20"
+  },
+  "walk_rear_f4_passing_R.png": {
+    "character": "ivo",
+    "manifest": "ffb6f0624a5d09658d89d809c01528a69ec3be404e7c17d6c0ca4e3a648b59a4",
+    "sha256": "585c8a824f6949222648e2fde24f915a99a1804e9e7d0b8a9c8c9a5f81a9db91"
+  }
+}

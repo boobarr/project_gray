@@ -24,6 +24,7 @@ wanders around at random. The island shape is new every run.
 - [Held object checks and three localized repairs on Nell](tools/character_pipeline/trials/attachments-01/README.md)
 - [Body, grip and prop visibility on The Beast](tools/character_pipeline/trials/visibility-01/README.md)
 - [Hair, clothing and individual accessories across 36 poses](tools/character_pipeline/trials/wardrobe-01/README.md)
+- [Artwork checks on 44 cutouts and two proposed rose placements](tools/character_pipeline/trials/artwork-01/README.md)
 
 ## Tech
 
