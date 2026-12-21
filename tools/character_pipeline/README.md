@@ -1,6 +1,6 @@
 # Character pipeline
 
-The first offline step turns one JSON file per villager into a character profile, a list of planned art jobs and an example decision. It runs locally with Windows PowerShell and Python 3.10+ on PATH, using the Python standard library. It does not train a model, contact The Beast, render images or start the game.
+Each villager has one JSON definition. The offline compiler turns it into a profile, a list of art jobs and an example decision. The asset tools can then generate and check a candidate set of 13 transparent sprites. Nothing here changes the island or trains a model.
 
 ## Run from the repository root
 
@@ -8,11 +8,11 @@ The first offline step turns one JSON file per villager into a character profile
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/character_pipeline/check.ps1 -Write
 ```
 
-Omit `-Write` to check without publishing. Both modes verify the reference files, run the regression tests and validate every character. A failed check exits nonzero. The tests use a temporary directory under `tools/out/`.
+Use Windows PowerShell and Python 3.10+ on PATH. Omit `-Write` to check without publishing. Both modes verify the reference files, run the regression tests and validate every character offline. A failed check exits nonzero. Tests use a temporary directory under `tools/out/`.
 
 The write step saves one `character.json` per villager under `tools/out/characters/<id>/<sha256>/`. The folder name is the digest of the exact output bytes. Reruns check existing files before reusing them. Changed inputs produce a new version. A damaged file stops the build. Keep previous versions for comparisons.
 
-For the full portability test, run `python -B tools/character_pipeline/test_portability.py`. It copies only the pipeline and golden prompt file to a temporary workspace. A damaged guide and an invalid character must each prevent publication. The test then adds a valid character, compiles twice and compares the output bytes against the originals.
+For the full portability test, run `python -B tools/character_pipeline/test_portability.py`. It copies the pipeline, validator, engine version and golden prompt file to a temporary workspace. A damaged guide and an invalid character must each prevent publication. The test then adds a valid character, compiles twice and compares the output bytes against the originals.
 
 ## Author a character
 
@@ -25,7 +25,7 @@ Start with [Bram](characters/bram.json) or [Tilda](characters/tilda.json). They 
 | `soul` | Map each chosen trait to a visible detail from [choices.json](choices.json). The trial uses equal numbers of sins and virtues with a minimum of one each. Leave untouched pairs out. |
 | `mannerisms` | Select a walk from [poses.json](poses.json) and a greeting from the choices file. Any body can use either walk. |
 | `desire` and `attachments` | Select one desire and lists of things the villager loves and fears. Either list can be empty. |
-| `art` | Default seed and explicit exceptions by frame ID. The examples retain the three historical walk exceptions, including Tilda's seed 404. |
+| `art` | Default seed and explicit seed and denoise overrides by job ID. Standing views and walk phases both accept overrides. The examples record the choices made during art review. |
 
 ## Read the results
 
@@ -35,6 +35,53 @@ Start with [Bram](characters/bram.json) or [Tilda](characters/tilda.json). They 
 - `art_sha256` covers only the art plan. Changing the greeting or desire can change the example decision while keeping this digest identical. `inputs` records digests of the parsed JSON used by the compiler.
 
 The trial uses dimensions from the last saved guide renderer and a 25° island elevation for both poses and prompts. The cues, pairings and behavior rules are editable design examples. The historical renders predate these choices. Matching old seeds and denoise values does not imply identical pictures.
+
+## Generate a candidate set
+
+Run the offline checks above first. For new mannequin guides, use the [project's pinned Godot install](../../README.md#isolated-godot-install) with its `_sc_` marker and an active desktop. The [studio](studio/render.gd) is an asset generator with no game scene. It renders the actual joints, garment, camera and pose of each job. The projected height comes from the skull and boot geometry. Blank, clipped or duplicate guides stop the run.
+
+```powershell
+python -B tools/character_pipeline/bake.py bram tilda --guides
+python -B tools/character_pipeline/bake.py bram tilda --live --limit 32
+python -B tools/character_pipeline/bake.py bram tilda --verify
+python -B tools/character_pipeline/review.py bram
+python -B tools/character_pipeline/review.py tilda
+```
+
+Only `--live` permits workstation requests. Use the project ComfyUI server with the models named in [golden_prompts.json](../golden_prompts.json). The URL defaults to The Beast and can be set with `PGRAY_BEAST_URL`. The worker receives the visual prompt, image inputs and workflow. There is no cloud fallback. The cap counts new submissions across all requested characters, including retries. It defaults to 40. With `--limit 0` a live run can still fetch a previously submitted job. Use `--verify` for a fully offline check.
+
+- **Rendering.** Each graph references the guide and, when needed, a previously accepted raw identity image. Model filenames, the prompt, seed, sampler settings and image hashes determine reuse. Keep model files fixed under those names. A different workstation or model build can produce different pixels. Keep the raw results to reproduce an exact set.
+- **Validation.** The [validator](../validate_sprites.ps1) removes the backdrop, aligns the feet and checks coverage, clipping, residual gray, likely extra feet and height within 10% of the guide. It checks rear anchor height and palette against the front, then compares the remaining frames with the average of those two anchors. A failed frame gets a bounded sequence of alternate settings. Exhaustion stops the run.
+- **Animation.** Each direction needs four valid frames. Check the foot baseline, height variation and silhouette motion across adjacent frames, including 4 to 1, and opposite phases. A failed loop stops publication. Read its report under `tools/out/bakes/failures/`, change the relevant job override and rerun.
+- **Review.** Only a complete set gets a manifest. `--verify` reconstructs the plan from the current definition, checks receipts, hashes and published files, then reruns both loop checks. The contact sheets repeat the anchor beside each walk for comparison. Check the actual gait, facing, hands, costume, hair and trait details yourself. A numerical pass can miss an accessory moving to the other hand or a head turning the wrong way.
+
+### Compare alternatives without replacing any art
+
+For a verified set, try explicit seed and denoise pairs against the other three walk frames. Each `--frame` is tested independently. With `--live`, the maximum new submissions equal the number of frames times the number of takes. Omit it to review cached candidates offline.
+
+```powershell
+python -B tools/character_pipeline/review.py bram --frame walk_rear_f3_contact_R --take 79 0.55 --take 42 0.60 --live
+```
+
+The sheet shows the current frame first. A failed matte shows the raw input with a rejection label. Record the preferred seed and denoise under `art.overrides` in the character JSON. Run the bake again to check all the changes together. The original references below stay unchanged.
+
+### Resume and inspect
+
+All derived files live under the ignored `tools/out/bakes/` directory. Keep this directory with the working assets. Git contains the recipes, code and historical reference files.
+
+| Folder | Contents |
+| --- | --- |
+| `guides/<hash>/` | Pose request, PNGs, projected heights, Godot log and guide receipt |
+| `renders/<hash>/` | ComfyUI graph, submission receipt and original PNG |
+| `checks/<hash>/` | Inputs, validation report and a transparent PNG only on success |
+| `sets/<id>/<hash>/` | Thirteen transparent PNGs and a final `manifest.json` with the plan, all attempts, checksums and loop results |
+| `reviews/<id>/<hash>/` | `sheet.png` and named comparisons with JSON recording the source paths |
+
+After a budget stop or connection loss, rerun the same command. Completed work is checked before reuse. A saved prompt ID resumes polling on the original workstation. If `queue.json` has a client ID but no prompt ID, submission may have succeeded. The tool stops to prevent a duplicate. Match that client ID and graph in ComfyUI history or the queue. If found, record its `prompt_id` in the receipt. Only archive the incomplete receipt and retry after establishing that no job was submitted. A damaged completed artifact stops the bake. Restore it from a known copy before resuming.
+
+The state stays `AWAITING_ART_REVIEW`. For any integration on the island, follow the [full-game sign-off](../../AGENTS.md).
+
+Run `python -B tools/character_pipeline/test_replay.py bram tilda` after a bake to test recovery offline. It copies only the required guides, renders and validation receipts into a temporary workspace, rebuilds each set and requires a byte-identical manifest. It also confirms that replacing a published frame or a raw input with another valid PNG stops verification. All substitutions happen in the temporary copy.
 
 ## Bram and Tilda reference
 
@@ -59,4 +106,4 @@ Tilda's [third front walk frame](reference/walks/tall_braids_front/raw/f3_contac
 
 The guide renderer was edited after the saved guides. Its Tilda leg length is 1.22 while the character file says 0.84. Its camera elevation is 25 degrees despite the `iso35` filenames. Keep the saved guides until a single specification can reproduce the intended proportions and camera.
 
-The walk script can continue after failed validation. Future production runs must keep failed candidates separate from accepted frames. The standalone showcase draws its own grass and shadows. Only the production island can establish gameplay sign-off.
+The archived walk script could continue after failed validation. The new bake keeps failed candidates separate from accepted frames. The old standalone showcase draws its own grass and shadows. Only the production island can establish gameplay sign-off.

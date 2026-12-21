@@ -24,16 +24,24 @@ param(
     [switch]$Matte,
     [string]$OutDir = "",
     [switch]$Sequence,
+    [switch]$Loop,
+    [switch]$Biped,
     [int]$CanvasSize = 512,
     [int]$BottomPadPx = 28,
     [int]$MaxFootJitterPx = 2,
     [double]$MaxHeightDrift = 0.22,
     [double]$MinMotionDelta = 0.02,
     [double]$MaxHaloRatio = 0.35,
+    [int]$GuideHeight = 0,
+    [double]$MaxGuideDrift = 0.10,
+    [string]$Bible = "",
+    [double]$MaxBibleHeightDrift = 0.14,
+    [double]$MaxPaletteDistance = 0.35,
     [string]$ReportPath = ""
 )
 
 $ErrorActionPreference = "Stop"
+if ($Loop -and -not $Sequence) { throw "-Loop requires -Sequence" }
 
 # Compile tiny in-memory C# helper once per run for fast LockBits RGBA processing (~40ms/frame vs 15s in pure PS loops)
 $cs = @"
@@ -61,7 +69,8 @@ public class SpriteHygiene {
         public double BgG;
         public double BgB;
         public byte[] ForegroundMask;
-        public byte[] DownsampledRgb;
+        public double[] PaletteHist64;
+        public string[] DominantSwatches;
     }
 
     private static void EstimateBackdrop(byte[] bgra, int w, int h, int stride, out double bgR, out double bgG, out double bgB) {
@@ -152,7 +161,9 @@ public class SpriteHygiene {
 
                     // Match warm-gray studio wall OR optical floor cast shadow (backdrop * k with matching chromaticity)
                     bool wallMatch = (dist <= 30.0) || (dist <= 44.0 && step <= 16.0 && ratioSpread <= 0.065 && sat <= 24.0);
-                    bool shadowMatch = (ny > h * 0.50 && ratioSpread <= 0.105 && sat <= 28.0 && lumRatio >= 0.38 && lumRatio <= 1.06 && step <= 26.0 && (br - rr) <= 0.025);
+                    // Clay casts a warm penumbra. Follow only smooth, border-connected
+                    // changes so a similar color on the other side of a boot edge survives.
+                    bool shadowMatch = (ny > h * 0.52 && ratioSpread <= 0.155 && sat <= 34.0 && lumRatio >= 0.46 && lumRatio <= 1.06 && step <= 18.0 && (br - rr) <= 0.015);
 
                     if (wallMatch || shadowMatch) {
                         isBg[npos] = true;
@@ -184,13 +195,68 @@ public class SpriteHygiene {
                         double br = bgB > 1.0 ? b / bgB : 1.0;
                         double ratioSpread = Math.Max(rr, Math.Max(gr, br)) - Math.Min(rr, Math.Min(gr, br));
                         double lumRatio = bgLum > 1.0 ? lum / bgLum : 1.0;
-                        if (ratioSpread <= 0.115 && sat <= 28.0 && lumRatio >= 0.36 && lumRatio <= 1.06 && (br - rr) <= 0.025) {
+                        if (ratioSpread <= 0.095 && sat <= 26.0 && lumRatio >= 0.48 && lumRatio <= 1.06 && (br - rr) <= 0.005) {
                             peel.Add(pos);
                         }
                     }
                 }
                 if (peel.Count == 0) break;
                 foreach (int p in peel) isBg[p] = true;
+            }
+
+            // Interior enclosed studio-backdrop hole punch (removes trapped gray gaps between arms/torso or legs)
+            int[] holeVis = new int[w * h];
+            int maxHoleArea = (w * h) / 25; // <= 4% of image area
+            for (int y = 2; y < h - 2; y++) {
+                int row = y * stride;
+                for (int x = 2; x < w - 2; x++) {
+                    int pos = y * w + x;
+                    if (isBg[pos] || holeVis[pos] != 0) continue;
+                    int idx = row + x * 4;
+                    double b = buf[idx], g = buf[idx + 1], r = buf[idx + 2];
+                    double dist = Math.Sqrt((r - bgR) * (r - bgR) + (g - bgG) * (g - bgG) + (b - bgB) * (b - bgB));
+                    double sat = Math.Max(r, Math.Max(g, b)) - Math.Min(r, Math.Min(g, b));
+                    double lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                    double rr = bgR > 1.0 ? r / bgR : 1.0;
+                    double gr = bgG > 1.0 ? g / bgG : 1.0;
+                    double br = bgB > 1.0 ? b / bgB : 1.0;
+                    double ratioSpread = Math.Max(rr, Math.Max(gr, br)) - Math.Min(rr, Math.Min(gr, br));
+                    double lumRatio = bgLum > 1.0 ? lum / bgLum : 1.0;
+                    if (dist <= 24.0 && sat <= 12.0 && ratioSpread <= 0.055 && lumRatio >= 0.78 && lumRatio <= 1.10) {
+                        var hList = new List<int>();
+                        var hq = new Queue<int>();
+                        holeVis[pos] = 1;
+                        hq.Enqueue(pos);
+                        while (hq.Count > 0) {
+                            int cur = hq.Dequeue();
+                            hList.Add(cur);
+                            int cx = cur % w, cy = cur / w;
+                            for (int d = 0; d < 4; d++) {
+                                int nx = cx + dx[d], ny = cy + dy[d];
+                                if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
+                                int np = ny * w + nx;
+                                if (isBg[np] || holeVis[np] != 0) continue;
+                                int ni = ny * stride + nx * 4;
+                                double nb = buf[ni], ng = buf[ni + 1], nr = buf[ni + 2];
+                                double nd = Math.Sqrt((nr - bgR) * (nr - bgR) + (ng - bgG) * (ng - bgG) + (nb - bgB) * (nb - bgB));
+                                double nsat = Math.Max(nr, Math.Max(ng, nb)) - Math.Min(nr, Math.Min(ng, nb));
+                                double nlum = 0.299 * nr + 0.587 * ng + 0.114 * nb;
+                                double nrr = bgR > 1.0 ? nr / bgR : 1.0;
+                                double ngr = bgG > 1.0 ? ng / bgG : 1.0;
+                                double nbr = bgB > 1.0 ? nb / bgB : 1.0;
+                                double nsp = Math.Max(nrr, Math.Max(ngr, nbr)) - Math.Min(nrr, Math.Min(ngr, nbr));
+                                double nlr = bgLum > 1.0 ? nlum / bgLum : 1.0;
+                                if (nd <= 30.0 && nsat <= 14.0 && nsp <= 0.065 && nlr >= 0.74 && nlr <= 1.10) {
+                                    holeVis[np] = 1;
+                                    hq.Enqueue(np);
+                                }
+                            }
+                        }
+                        if (hList.Count >= 14 && hList.Count <= maxHoleArea) {
+                            foreach (int hp in hList) isBg[hp] = true;
+                        }
+                    }
+                }
             }
 
             // Keep largest foreground connected component(s) >= 0.2% area (drops stray floor specks)
@@ -267,6 +333,10 @@ public class SpriteHygiene {
                 throw new Exception("Matting produced empty foreground for " + srcPath);
             }
 
+            // Padding a truncated source would conceal a clipped limb or an incomplete head.
+            if (minX == 0 || minY == 0 || maxX == w - 1 || maxY == h - 1)
+                throw new Exception("Source silhouette touches the frame edge: " + srcPath);
+
             // Register character onto clean transparent canvas with deterministic foot-baseline anchor
             int bw = maxX - minX + 1;
             int bh = maxY - minY + 1;
@@ -306,21 +376,31 @@ public class SpriteHygiene {
                 FileName = System.IO.Path.GetFileName(path),
                 Width = w, Height = h,
                 MinX = w, MaxX = -1, MinY = h, MaxY = -1,
-                ForegroundMask = new byte[w * h]
+                ForegroundMask = new byte[w * h],
+                PaletteHist64 = new double[64]
             };
 
             int fgCount = 0;
             int edgeClip = 0;
             int perimCount = 0;
             int haloCount = 0;
+            double[] binSumR = new double[64];
+            double[] binSumG = new double[64];
+            double[] binSumB = new double[64];
+            int[] binCnt = new int[64];
 
             for (int y = 0; y < h; y++) {
                 int row = y * stride;
                 for (int x = 0; x < w; x++) {
-                    byte a = buf[row + x * 4 + 3];
+                    int idx = row + x * 4;
+                    byte a = buf[idx + 3];
                     if (a >= 128) {
                         m.ForegroundMask[y * w + x] = 1;
                         fgCount++;
+                        byte b = buf[idx], g = buf[idx + 1], r = buf[idx + 2];
+                        int bi = ((r >> 6) << 4) | ((g >> 6) << 2) | (b >> 6);
+                        binCnt[bi]++;
+                        binSumR[bi] += r; binSumG[bi] += g; binSumB[bi] += b;
                         if (x < m.MinX) m.MinX = x;
                         if (x > m.MaxX) m.MaxX = x;
                         if (y < m.MinY) m.MinY = y;
@@ -329,6 +409,30 @@ public class SpriteHygiene {
                     }
                 }
             }
+            if (fgCount > 0) {
+                for (int i = 0; i < 64; i++) m.PaletteHist64[i] = (double)binCnt[i] / fgCount;
+            }
+            // Top 5 distinct dominant foreground clay swatches
+            var binOrder = new List<int>();
+            for (int i = 0; i < 64; i++) if (binCnt[i] > 0) binOrder.Add(i);
+            binOrder.Sort((a, b) => binCnt[b].CompareTo(binCnt[a]));
+            var swatches = new List<string>();
+            var swRgb = new List<int[]>();
+            foreach (int bi in binOrder) {
+                int mr = (int)Math.Round(binSumR[bi] / binCnt[bi]);
+                int mg = (int)Math.Round(binSumG[bi] / binCnt[bi]);
+                int mb = (int)Math.Round(binSumB[bi] / binCnt[bi]);
+                bool tooClose = false;
+                foreach (var ex in swRgb) {
+                    if (Math.Abs(ex[0] - mr) + Math.Abs(ex[1] - mg) + Math.Abs(ex[2] - mb) < 42) { tooClose = true; break; }
+                }
+                if (!tooClose) {
+                    swRgb.Add(new int[] { mr, mg, mb });
+                    swatches.Add(string.Format("#{0:X2}{1:X2}{2:X2}", mr, mg, mb));
+                    if (swatches.Count >= 5) break;
+                }
+            }
+            m.DominantSwatches = swatches.ToArray();
 
             // Perimeter halo check (neutral bright studio-gray fringe right at alpha boundary)
             for (int y = 1; y < h - 1; y++) {
@@ -357,7 +461,7 @@ public class SpriteHygiene {
     }
 
     public static double MaskMotionDelta(FrameMetrics a, FrameMetrics b) {
-        if (a.Width != b.Width || a.Height != b.Height) return 1.0;
+        if (a.Width != b.Width || a.Height != b.Height) throw new Exception("Sequence canvas sizes differ");
         int union = 0, diff = 0;
         int n = a.ForegroundMask.Length;
         for (int i = 0; i < n; i++) {
@@ -366,6 +470,35 @@ public class SpriteHygiene {
             if (va != vb) diff++;
         }
         return union > 0 ? (double)diff / union : 0.0;
+    }
+
+    // A sustained third opaque span at ankle level is suspicious on a walking
+    // biped. Ignore thin edge noise and gaps smaller than a few pixels.
+    public static int ExtraFootRows(FrameMetrics m) {
+        int minWidth = Math.Max(4, m.BBoxHeight / 45);
+        int rowRun = 0, longest = 0;
+        for (int y = m.MaxY - m.BBoxHeight / 5; y <= m.MaxY; ++y) {
+            int count = 0, width = 0, gap = 0;
+            for (int x = m.MinX; x <= m.MaxX + 3; ++x) {
+                if (x <= m.MaxX && m.ForegroundMask[y * m.Width + x] != 0) {
+                    ++width;
+                    gap = 0;
+                } else if (++gap >= 3) {
+                    if (width >= minWidth) ++count;
+                    width = 0;
+                }
+            }
+            rowRun = count > 2 ? rowRun + 1 : 0;
+            longest = Math.Max(longest, rowRun);
+        }
+        return longest;
+    }
+
+    public static double PaletteL1Distance(double[] h1, double[] h2) {
+        if (h1 == null || h2 == null || h1.Length != h2.Length) throw new Exception("Invalid palette histogram");
+        double sum = 0.0;
+        for (int i = 0; i < h1.Length; i++) sum += Math.Abs(h1[i] - h2[i]);
+        return 0.5 * sum;
     }
 }
 "@
@@ -386,11 +519,12 @@ if ($InputPaths.Count -gt 0) {
         }
     }
 } elseif ($InputDir) {
-    $files = Get-ChildItem $InputDir -Filter "*.png" | Sort-Object Name | ForEach-Object { $_.FullName }
+    $files = @(Get-ChildItem $InputDir -Filter "*.png" | Sort-Object Name | ForEach-Object { $_.FullName })
 } else {
     throw "Provide -InputPaths or -InputDir"
 }
 if ($files.Count -eq 0) { throw "No PNG files found to validate." }
+if ($Sequence -and $files.Count -lt 2) { throw "A sequence requires at least two frames." }
 
 $evalFiles = @()
 if ($Matte) {
@@ -406,12 +540,36 @@ if ($Matte) {
     $evalFiles = $files
 }
 
+$bibleObj = $null
+$bibleCanonH = 0.0
+$bibleHist = $null
+if ($Bible) {
+    $bibleObj = Get-Content (Resolve-Path $Bible).Path -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($bibleObj.pixel_ground_truth -and $bibleObj.pixel_ground_truth.canonical_bbox_height_px) {
+        $bibleCanonH = [double]$bibleObj.pixel_ground_truth.canonical_bbox_height_px
+    }
+    if ($bibleObj.palette -and $bibleObj.palette.histogram_64) {
+        $bibleHist = [double[]]($bibleObj.palette.histogram_64 | ForEach-Object { [double]$_ })
+    }
+    if ($bibleCanonH -le 0 -or $bibleHist.Count -ne 64) { throw "Invalid character reference height or palette" }
+}
+
 $metricsList = @()
 $failures = @()
+$biblePerFrame = @()
 
 foreach ($ef in $evalFiles) {
     $m = [SpriteHygiene]::Inspect($ef)
     $metricsList += $m
+    if ($Biped -and $m.BBoxHeight -gt 0) {
+        $extra = [SpriteHygiene]::ExtraFootRows($m)
+        if ($extra -ge [math]::Max(5, [int]($m.BBoxHeight / 40))) {
+            $failures += "$($m.FileName): possible third foot across $extra rows"
+        }
+    }
+    if ($GuideHeight -gt 0 -and [math]::Abs($m.BBoxHeight - $GuideHeight) / $GuideHeight -gt $MaxGuideDrift) {
+        $failures += "$($m.FileName): silhouette height $($m.BBoxHeight)px outside tolerance of ${GuideHeight}px pose guide"
+    }
 
     if ($m.AlphaCoverage -lt 0.03 -or $m.AlphaCoverage -gt 0.80) {
         $failures += "$($m.FileName): alpha coverage $([math]::Round($m.AlphaCoverage*100,2))% outside [3%, 80%]"
@@ -422,6 +580,21 @@ foreach ($ef in $evalFiles) {
     if ($m.HaloRatio -gt $MaxHaloRatio) {
         $failures += "$($m.FileName): studio-gray halo bleed $([math]::Round($m.HaloRatio*100,1))% exceeds $([math]::Round($MaxHaloRatio*100,1))%"
     }
+    $bhDrift = $null
+    $palDist = $null
+    if ($bibleCanonH -gt 0.0) {
+        $bhDrift = [math]::Abs($m.BBoxHeight - $bibleCanonH) / $bibleCanonH
+        if ($bhDrift -gt $MaxBibleHeightDrift) {
+            $failures += "$($m.FileName): height $($m.BBoxHeight)px drifted $([math]::Round($bhDrift*100,1))% from Bible canonical $([math]::Round($bibleCanonH,0))px (max $([math]::Round($MaxBibleHeightDrift*100,1))%)"
+        }
+    }
+    if ($bibleHist) {
+        $palDist = [SpriteHygiene]::PaletteL1Distance($m.PaletteHist64, $bibleHist)
+        if ($palDist -gt $MaxPaletteDistance) {
+            $failures += "$($m.FileName): palette drift $([math]::Round($palDist*100,1))% exceeds Bible max $([math]::Round($MaxPaletteDistance*100,1))%"
+        }
+    }
+    $biblePerFrame += [PSCustomObject]@{ height_drift = $bhDrift; palette_dist = $palDist }
 }
 
 $seqStats = $null
@@ -442,31 +615,50 @@ if ($Sequence -and $metricsList.Count -ge 2) {
     }
 
     $deltas = @()
-    for ($i = 0; $i -lt ($metricsList.Count - 1); $i++) {
-        $d = [SpriteHygiene]::MaskMotionDelta($metricsList[$i], $metricsList[$i + 1])
+    $pairCount = if ($Loop) { $metricsList.Count } else { $metricsList.Count - 1 }
+    for ($i = 0; $i -lt $pairCount; $i++) {
+        $nextIndex = ($i + 1) % $metricsList.Count
+        $d = [SpriteHygiene]::MaskMotionDelta($metricsList[$i], $metricsList[$nextIndex])
         $deltas += [math]::Round($d, 4)
         if ($d -lt $MinMotionDelta) {
-            $failures += "Frozen/near-duplicate frames $($metricsList[$i].FileName) -> $($metricsList[$i+1].FileName): motion delta $([math]::Round($d*100,2))% < $([math]::Round($MinMotionDelta*100,2))%"
+            $failures += "Frozen/near-duplicate frames $($metricsList[$i].FileName) -> $($metricsList[$nextIndex].FileName): motion delta $([math]::Round($d*100,2))% < $([math]::Round($MinMotionDelta*100,2))%"
         }
     }
 
+    $opposite = @()
+    if ($Loop -and $metricsList.Count -eq 4) {
+        for ($i = 0; $i -lt 2; $i++) {
+            $d = [SpriteHygiene]::MaskMotionDelta($metricsList[$i], $metricsList[$i+2])
+            $opposite += [math]::Round($d, 4)
+            if ($d -lt $MinMotionDelta) {
+                $failures += "Near-duplicate opposite walk phases $($i+1) and $($i+3)"
+            }
+        }
+    }
     $seqStats = [PSCustomObject]@{
         foot_jitter_px = $footJitter
         height_drift   = [math]::Round($heightDrift, 4)
         motion_deltas  = $deltas
+        opposite_deltas = $opposite
     }
 }
 
-$frameSummaries = $metricsList | ForEach-Object {
+$frameSummaries = for ($fi = 0; $fi -lt $metricsList.Count; $fi++) {
+    $m = $metricsList[$fi]
+    $bf = $biblePerFrame[$fi]
     [PSCustomObject]@{
-        file            = $_.FileName
-        width           = $_.Width
-        height          = $_.Height
-        alpha_coverage  = [math]::Round($_.AlphaCoverage, 4)
-        bbox            = @($_.MinX, $_.MinY, $_.BBoxWidth, $_.BBoxHeight)
-        foot_baseline_y = $_.MaxY
-        edge_clip_px    = $_.EdgeClipPixels
-        halo_ratio      = [math]::Round($_.HaloRatio, 4)
+        file               = $m.FileName
+        width              = $m.Width
+        height             = $m.Height
+        alpha_coverage     = [math]::Round($m.AlphaCoverage, 4)
+        bbox               = @($m.MinX, $m.MinY, $m.BBoxWidth, $m.BBoxHeight)
+        foot_baseline_y    = $m.MaxY
+        edge_clip_px       = $m.EdgeClipPixels
+        halo_ratio         = [math]::Round($m.HaloRatio, 4)
+        dominant_swatches  = $m.DominantSwatches
+        palette_hist_64    = @($m.PaletteHist64 | ForEach-Object { [math]::Round($_, 5) })
+        bible_height_drift = if ($null -ne $bf.height_drift) { [math]::Round($bf.height_drift, 4) } else { $null }
+        bible_palette_dist = if ($null -ne $bf.palette_dist) { [math]::Round($bf.palette_dist, 4) } else { $null }
     }
 }
 

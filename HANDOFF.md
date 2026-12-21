@@ -1,6 +1,6 @@
 # Project Gray: Handoff
 
-**Update, December 21, 2026.** Start with the [creator design](docs/character-creation.md) and [offline character pipeline](tools/character_pipeline/README.md). The point budget below is an earlier design. The pipeline compiles definitions and render plans for Bram and Tilda. The next production step is to consume those plans and validate each completed frame before accepting it. The game still uses its original placeholder. Follow [AGENTS.md](AGENTS.md) for current gameplay sign-off.
+**Update, December 21, 2026.** Start with the [creator design](docs/character-creation.md) and [character pipeline](tools/character_pipeline/README.md). The point budget below is an earlier design. The new CLI builds mannequin guides, renders missing sprites on The Beast, checks the mattes and walk loops, and saves candidate sets for art review. Run `python -B tools/character_pipeline/bake.py bram tilda --verify` to check the current local sets offline. Inspect the review sheets for changes to props, hairstyle and gait. The game still uses its original placeholder. Follow [AGENTS.md](AGENTS.md) for gameplay sign-off.
 
 Status as of 2026-12-19. This file is for whoever picks up this project next, human or AI. Read it all before acting.
 

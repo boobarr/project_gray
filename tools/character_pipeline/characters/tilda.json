@@ -24,8 +24,13 @@
   "art": {
     "seed": 101,
     "overrides": {
-      "walk_front_f1_contact_L": { "seed": 138, "denoise": 0.64 },
-      "walk_front_f3_contact_R": { "seed": 404, "denoise": 0.64 }
+      "iso_front": { "seed": 101, "denoise": 0.68 },
+      "walk_front_f1_contact_L": { "seed": 404, "denoise": 0.64 },
+      "walk_front_f2_passing_L": { "seed": 101, "denoise": 0.55 },
+      "walk_front_f3_contact_R": { "seed": 404, "denoise": 0.64 },
+      "walk_front_f4_passing_R": { "seed": 101, "denoise": 0.55 },
+      "walk_rear_f2_passing_L": { "seed": 101, "denoise": 0.60 },
+      "walk_rear_f4_passing_R": { "seed": 101, "denoise": 0.60 }
     }
   }
 }

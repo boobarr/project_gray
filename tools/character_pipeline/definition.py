@@ -11,6 +11,7 @@ BODY = ("torso_h chest_rx chest_rz belly_rx belly_rz sh_bar_w sh_bar_r neck_h ne
 JOINTS = "l_hip l_knee r_hip r_knee l_sh r_sh l_el r_el lean twist"
 PHASES = ("f1_contact_L", "f2_passing_L", "f3_contact_R", "f4_passing_R")
 DIRECTIONS = ("front", "rear")
+STANDING = ("iso_front", "iso_rear", "front", "side", "back")
 
 
 def require(condition, message):
@@ -146,8 +147,9 @@ def validate_character(person, choices, poses):
     fields(art, "seed overrides", "art")
     require(isinstance(art["overrides"], dict), "art.overrides must be an object")
     jobs = {f"walk_{view}_{phase}" for view in DIRECTIONS for phase in PHASES}
+    jobs.update(STANDING)
     for job, override in art["overrides"].items():
-        require(job in jobs, f"Unknown walk frame {job!r}")
+        require(job in jobs, f"Unknown pose {job!r}")
         fields(override, "seed denoise", job)
         d = override["denoise"]
         require(type(d) in (int, float) and 0 < d <= 1, f"Invalid denoise for {job}")

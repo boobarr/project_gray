@@ -58,6 +58,17 @@ def art_plan(person, poses, models):
     half = [walk["contact"], walk["passing"]]
     cycle = dict(zip(PHASES, half + [mirror(pose) for pose in half], strict=True))
     cues = [person["soul"][trait].replace("_", " ") for trait in sorted(person["soul"])]
+    # Reinforce the mannequin silhouette in the text conditioning, especially for
+    # the first frame where there is no identity image yet.
+    shape = []
+    if rig["belly_rx"] > rig["torso_h"] * 0.55:
+        shape.append("broad round belly and stout build")
+    elif rig["chest_rx"] < rig["torso_h"] * 0.32:
+        shape.append("very slender narrow build")
+    if rig["leg_len"] > rig["torso_h"] * 1.35:
+        shape.append("extremely tall with long thin legs and arms")
+    elif rig["leg_len"] < rig["torso_h"] * 0.8:
+        shape.append("short thick legs")
     views = {
         "iso_front": (32, "front three-quarter"),
         "iso_rear": (148, "rear three-quarter"),
@@ -70,12 +81,13 @@ def art_plan(person, poses, models):
     def add_job(name, view, pose, anchor, denoise):
         yaw, facing = views[view]
         elevation = camera["island_elevation" if view.startswith("iso_") else "turntable_elevation"]
-        description = [appearance["skin"], appearance["hair"], appearance["clothes"], *cues]
+        description = [*shape, appearance["skin"], appearance["hair"], appearance["clothes"], *cues]
         if view not in ("iso_rear", "back"):
             description.append(appearance["face"])
         action = "standing at rest" if pose == "neutral" else "walking mid-stride"
-        subject = "same clay villager as the reference" if anchor else "clay villager"
-        prompt = ", ".join(["pgray_clay", f"{facing} view from {elevation} degrees above",
+        subject = "exact same adult clay villager as the reference" if anchor else "adult clay villager"
+        angle = "elevated isometric" if view.startswith("iso_") else "turnaround"
+        prompt = ", ".join(["pgray_clay", f"{angle} {facing} view from {elevation} degrees above",
                             subject, action, *description, "isolated on a seamless light gray background"])
         override = settings["overrides"].get(name, {})
         jobs.append({

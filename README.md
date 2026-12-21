@@ -17,7 +17,7 @@ wanders around at random. The island shape is new every run.
 ## Character development
 
 - [Sins and virtues creator proposal](docs/character-creation.md)
-- [Offline character authoring, checks and art references](tools/character_pipeline/README.md)
+- [Character authoring, mannequin guides, sprite generation and review](tools/character_pipeline/README.md)
 
 ## Tech
 

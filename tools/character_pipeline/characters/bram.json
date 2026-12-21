@@ -23,7 +23,11 @@
   "art": {
     "seed": 42,
     "overrides": {
-      "walk_front_f1_contact_L": { "seed": 79, "denoise": 0.64 }
+      "iso_front": { "seed": 42, "denoise": 0.55 },
+      "walk_front_f1_contact_L": { "seed": 79, "denoise": 0.64 },
+      "walk_front_f4_passing_R": { "seed": 79, "denoise": 0.64 },
+      "walk_rear_f3_contact_R": { "seed": 116, "denoise": 0.64 },
+      "walk_rear_f4_passing_R": { "seed": 42, "denoise": 0.55 }
     }
   }
 }

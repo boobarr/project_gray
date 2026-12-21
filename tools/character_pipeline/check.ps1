@@ -4,6 +4,8 @@ $ErrorActionPreference = 'Stop'
 & (Join-Path $PSScriptRoot 'verify_reference.ps1')
 & python -B (Join-Path $PSScriptRoot 'test_pipeline.py')
 if ($LASTEXITCODE -ne 0) { throw 'Character pipeline tests failed' }
+& python -B (Join-Path $PSScriptRoot 'test_bake.py')
+if ($LASTEXITCODE -ne 0) { throw 'Sprite bake tests failed' }
 
 $build = Join-Path $PSScriptRoot 'build.py'
 if ($Write) {

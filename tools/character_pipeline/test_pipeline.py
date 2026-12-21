@@ -168,7 +168,7 @@ class CreatorTests(unittest.TestCase):
             self.assertEqual(left["l_hip"], right["r_hip"])
             self.assertEqual(left["twist"], -right["twist"])
 
-    def test_archived_seeds_and_denoise(self):
+    def test_archived_seeds_and_intentional_pose_adjustments(self):
         with (ROOT / "reference/renders.csv").open(encoding="utf-8", newline="") as stream:
             rows = list(csv.DictReader(stream))
         for key, original in (("bram", "heavy_mohawk"), ("tilda", "tall_braids")):
@@ -184,6 +184,12 @@ class CreatorTests(unittest.TestCase):
                 else:
                     continue
                 expected[job_id] = (int(row["seed"]), float(row["denoise"]), int(row["steps"]))
+            if key == "bram":
+                # The old 0.86 master exceeded the new rig's height by 48%.
+                self.assertEqual(expected["iso_front"], (42, 0.86, 6))
+            for job_id, override in self.person(key)["art"]["overrides"].items():
+                self.assertIn(job_id, expected)
+                expected[job_id] = (override["seed"], override["denoise"], 6)
             actual = {j["id"]: (j["seed"], j["denoise"], plan["render"]["steps"]) for j in plan["jobs"]}
             self.assertEqual(actual, expected)
 

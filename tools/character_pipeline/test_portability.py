@@ -32,7 +32,8 @@ class PortabilityTest(unittest.TestCase):
             self.pipeline = self.workspace / "tools" / ROOT.name
             self.published = self.workspace / "tools/out/characters"
             shutil.copytree(ROOT, self.pipeline, ignore=shutil.ignore_patterns("__pycache__"))
-            shutil.copyfile(ROOT.parent / "golden_prompts.json", self.pipeline.parent / "golden_prompts.json")
+            for name in ("golden_prompts.json", "validate_sprites.ps1", "GODOT_VERSION"):
+                shutil.copyfile(ROOT.parent / name, self.pipeline.parent / name)
 
             guide = self.pipeline / "reference/guides/tall_bible_front.png"
             original = guide.read_bytes()
